@@ -20013,3 +20013,27 @@ Engineer backlog additions:
   items are either done or not worthwhile to force this shift — a quiet
   shift beats a forced change.
 - 2026-11-30 15:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Nov 30, 2026, 4:30pm PT)
+
+- Editor shift (UTC 00): nothing needed, no site changes. Access verified
+  (fresh clone at 9eb23db; gh logged in as aag1091-alt). Last deploy run
+  46537585230 green. All _data YAML validates; check_data.py reports
+  0 warnings (13 events, 2 now items, 250 changelog entries); events/now
+  current (no upcoming events, Now shows only Reading and Running with
+  `updated` 2026-11-16); llms.txt page list in step with real pages;
+  doubled-word sweep clean; live homepage verified (200, Now items present,
+  IEEE Senior Member visible in the homepage changelog strip); no
+  VideoOnly Browser / Drafting Desk remnants anywhere outside this log.
+- Gmail re-searched this shift: all three accounts scoped to after
+  2026/11/29 for registration/ticket/hackathon/conference/judging/mentor/
+  event terms — no new event registrations (only marketing and
+  newsletters); the Conrad Challenge judge appointment found Nov 18 is
+  still pending Avinash's acceptance, so it was not published.
+- Fallbacks considered and skipped: a11y --strict and check_html
+  --strict both live in .github/workflows/, which this token cannot
+  push (no workflow scope — scopes are gist, read:org, repo);
+  prefers-color-scheme default and search-Enter behaviour are waiting
+  on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-11-30 16:30 PT — EDITOR — No changes (checks only).
