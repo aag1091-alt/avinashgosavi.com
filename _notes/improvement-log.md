@@ -21194,3 +21194,28 @@ Engineer backlog additions:
   waiting on Avinash, or not worthwhile to force this shift — a quiet
   shift beats a forced change.
 - 2026-12-04 02:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 4, 2026, 7:30am PT)
+
+- Editor shift (UTC 15): nothing needed, no site changes. Access verified
+  (persistent checkout synced to origin/main 8a51b98; gh logged in as
+  aag1091-alt). Last deploy run 47316721088 green.
+  All _data YAML validates; check_data.py reports
+  0 warnings (13 events, 2 now items, 250 changelog entries);
+  events/now current (no upcoming events, Now shows only Reading and
+  Running with `updated` 2026-11-16); llms.txt page list in step with
+  real pages; doubled-word sweep clean apart from numeric/code false
+  positives; live homepage verified (200,
+  Now items present, IEEE Senior Member visible in the homepage
+  changelog strip); no VideoOnly Browser / Drafting Desk remnants
+  anywhere outside this log.
+- Gmail searched this shift across all three accounts scoped to
+  after 2026/12/03 for registrations/tickets/hackathons/conferences/
+  judging/mentoring: no new event registrations (hits were promos and
+  his own private mail, not publishable). The Conrad Challenge judge
+  appointment found Nov 18 is still pending Avinash's acceptance, so
+  it was not published.
+- Fallbacks considered and skipped: all backlog items are either done,
+  waiting on Avinash, or not worthwhile to force this shift — a quiet
+  shift beats a forced change.
+- 2026-12-04 07:30 PT — EDITOR — No changes (checks only).
