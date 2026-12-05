@@ -21618,3 +21618,30 @@ Engineer backlog additions:
   are closed and all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-05 10:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 5, 2026, 11:30am PT)
+
+- Engineer shift (UTC 19): nothing needed, no site changes. Access verified
+  (persistent checkout synced to origin/main d333593; gh logged in as
+  aag1091-alt). Last deploy run 47554197165 green. All _data YAML validates;
+  check_data.py reports 0 warnings (13 events, 2 now items, 250 changelog
+  entries); events/now current (no upcoming events, Now shows only Reading
+  and Running with `updated` 2026-11-16); live /llms.txt verified in step
+  with real pages; live homepage 200 (Now items present, IEEE Senior Member
+  visible in the homepage changelog strip); doubled-word sweep clean apart
+  from numeric/code false positives; no VideoOnly Browser / Drafting Desk
+  remnants anywhere outside this log.
+- Engineer-specific checks unchanged: 32 diagram includes,
+  29 focus-visible and 7 prefers-reduced-motion occurrences in style.css,
+  theme-color/color-scheme already in the default layout.
+- Gmail was not re-searched this shift — today's 07:30 PT editor shift
+  searched all accounts scoped to after 2026/12/04 and found no new
+  event registrations; the Conrad Challenge judge appointment found
+  Nov 18 is still pending Avinash's acceptance, so it was not published.
+- Fallbacks considered and skipped: a11y --strict and check_html --strict
+  both live in .github/workflows/, which this token cannot push (no workflow
+  scope — scopes are gist, read:org, repo); prefers-color-scheme default
+  and search-Enter behaviour are waiting on Avinash; all diagram ideas
+  are closed and all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-05 11:30 PT — ENGINEER — No changes (checks only).
