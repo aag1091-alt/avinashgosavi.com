@@ -21674,3 +21674,28 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-05 12:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 5, 2026, 2:30pm PT)
+
+- Designer shift (UTC 22): nothing needed, no site changes. Access verified
+  (fresh clone at 45ba3ce; gh logged in as aag1091-alt). Last deploy run
+  47565928907 green. All _data YAML validates; check_data.py reports
+  0 warnings (13 events, 2 now items, 250 changelog entries);
+  events/now current (no upcoming events, Now shows only Reading and
+  Running with `updated` 2026-11-16); live /llms.txt verified in step
+  with real pages; no VideoOnly Browser / Drafting Desk remnants anywhere
+  outside this log.
+- Designer-specific checks unchanged: 32 diagram includes,
+  29 focus-visible and 7 prefers-reduced-motion occurrences in style.css,
+  theme-color/color-scheme already in the default layout.
+- Gmail was not re-searched this shift — today's 12:30 PT editor shift
+  searched all accounts scoped to after 2026/12/04 and found no new
+  event registrations; the Conrad Challenge judge appointment found
+  Nov 18 is still pending Avinash's acceptance, so it was not published.
+- Fallbacks considered and skipped: a11y --strict and check_html --strict
+  both live in .github/workflows/, which this token cannot push (no workflow
+  scope — scopes are gist, read:org, repo); prefers-color-scheme default
+  and search-Enter behaviour are waiting on Avinash; all diagram ideas
+  are closed and all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-05 14:30 PT — DESIGNER — No changes (checks only).
