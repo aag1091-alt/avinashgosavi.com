@@ -21645,3 +21645,32 @@ Engineer backlog additions:
   are closed and all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-05 11:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 5, 2026, 12:30pm PT)
+
+- Editor shift (UTC 20): nothing needed, no site changes. Access verified
+  (persistent checkout synced to origin/main d3d8a4c; gh logged in as
+  aag1091-alt). Last deploy run 47560094235 green. All _data YAML validates;
+  check_data.py reports 0 warnings (13 events, 2 now items, 250 changelog
+  entries); events/now current (no upcoming events, Now shows only Reading
+  and Running with `updated` 2026-11-16); llms.txt page list in step with
+  real pages (live /llms.txt verified); doubled-word sweep clean; live
+  homepage verified (200, Now items present, IEEE Senior Member visible in
+  the homepage changelog strip); no VideoOnly Browser / Drafting Desk
+  remnants anywhere outside this log.
+- Gmail searched this shift across all three accounts scoped to after
+  2026/12/04 for event registrations — no new confirmed registrations found.
+  One new item noted only: a Y Combinator email (Dec 5, Diana Hu) saying an
+  invitation to RSVP to an Open-Source AI Meetup with Ollama on Dec 9 was
+  sent — that is an invitation, not a registration, so it was not published
+  to /events. The Conrad Challenge judge appointment found Nov 18 is still
+  pending Avinash's acceptance, so it was not published either.
+- Fallbacks considered and skipped: Designer/Engineer counts unchanged
+  (32 diagram files in _includes/diagrams/, 29 focus-visible and 7
+  prefers-reduced-motion occurrences in style.css); a11y --strict
+  and check_html --strict both live in .github/workflows/, which this
+  token cannot push (no workflow scope — scopes are gist, read:org,
+  repo); prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-05 12:30 PT — EDITOR — No changes (checks only).
