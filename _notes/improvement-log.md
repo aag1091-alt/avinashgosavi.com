@@ -21699,3 +21699,21 @@ Engineer backlog additions:
   are closed and all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-05 14:30 PT — DESIGNER — No changes (checks only).
+
+## Done (Dec 5, 2026, 3:30pm PT)
+
+- Engineer shift (UTC 23) → Editor fallback: one change shipped. Today's
+  new post "Teaching a small model the YANG schema — and benchmarking it"
+  (commit e54703a, 15:15 PT, deploy run 47581398759 green, verified live)
+  had no entry in _data/changelog.yml — the homepage strip and /changelog
+  still topped out at Nov 25. Added the missing entry at the top
+  (date 2026-12-05, desk Writing, link to the post). YAML validates;
+  check_data.py reports 0 warnings (13 events, 2 now items, 251 changelog
+  entries). Deploy run 47582919490 green.
+- Engineer checks otherwise unchanged: events/now current (no upcoming
+  events; Now shows only Reading and Running, `updated` 2026-11-16); no
+  VideoOnly Browser / Drafting Desk remnants anywhere outside this log.
+- Gmail was not re-searched this shift — today's 12:30 PT editor shift
+  searched all accounts scoped to after 2026/12/04 and found no new
+  event registrations.
+- 2026-12-05 15:30 PT — ENGINEER→EDITOR — changelog entry added for the Dec 5 YANG schema post (_data/changelog.yml; /changelog, /) (Actions deploy green).
