@@ -21717,3 +21717,21 @@ Engineer backlog additions:
   searched all accounts scoped to after 2026/12/04 and found no new
   event registrations.
 - 2026-12-05 15:30 PT — ENGINEER→EDITOR — changelog entry added for the Dec 5 YANG schema post (_data/changelog.yml; /changelog, /) (Actions deploy green).
+
+## Done (Dec 5, 2026, 5:30pm PT)
+
+- Editor shift (UTC 01): one change shipped. Gmail search across all three
+  accounts scoped to after 2026/12/05 found a registration approval the
+  12:30 PT shift had only seen as an invitation: "Registration approved
+  for Open-Source AI Meetup with Ollama" (Y Combinator via Luma, Dec 5
+  10:20am PT) — Wed Dec 9, 6:00–9:00pm PST, 580 20th Street, San
+  Francisco, ticket attached. Added it to _data/events.yml as upcoming
+  (role attended), added a "Going to" item to _data/now.yml (until
+  2026-12-09, link to the event anchor, `updated` bumped to 2026-12-05),
+  and added a changelog entry at the top. YAML validates; check_data.py
+  reports 0 warnings (14 events, 3 now items, 252 changelog entries).
+  Deploy run 47593629388 green; verified live on /events/, /now/ and
+  the homepage. No VideoOnly Browser / Drafting Desk remnants anywhere
+  outside this log. The Conrad Challenge judge appointment found Nov 18
+  is still pending Avinash's acceptance, so it was not published.
+- 2026-12-05 17:30 PT — EDITOR — Open-Source AI Meetup with Ollama (Dec 9) added as upcoming (_data/events.yml, _data/now.yml, _data/changelog.yml; /events/#open-source-ai-meetup-with-ollama, /now, /) (Actions deploy green).
