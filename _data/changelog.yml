@@ -1,5 +1,9 @@
 - date: 2026-12-05
   desk: Writing
+  text: "Open-Source AI Meetup with Ollama (Dec 9, San Francisco) is now listed under upcoming events, and on the Now page until then."
+  link: /events/#open-source-ai-meetup-with-ollama
+- date: 2026-12-05
+  desk: Writing
   text: "A new post, Teaching a small model the YANG schema — and benchmarking it, covers the schema corpus, the free training run and the benchmark results."
   link: /post/teaching-a-small-model-the-yang-schema-and-benchmarking-it/
 - date: 2026-11-25

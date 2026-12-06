@@ -2,6 +2,12 @@
 # role: attended | judge | mentor | hacker | speaker   status: upcoming | past
 # recap: optional URL of a blog post about the event
 # end_date: optional last day of a multi-day event (upcoming rows show "Happening now" between date and end_date)
+- name: Open-Source AI Meetup with Ollama
+  date: 2026-12-09
+  when: Dec 9, 2026
+  location: 580 20th Street, San Francisco
+  role: attended
+  status: upcoming
 - name: HackUMass XIV
   date: 2026-11-15
   when: Nov 15, 2026
