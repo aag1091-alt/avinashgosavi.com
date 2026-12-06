@@ -21906,3 +21906,31 @@ Engineer backlog additions:
   are closed and all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-06 01:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 6, 2026, 2:30am PT)
+
+- Editor shift (UTC 10): nothing needed, no site changes. Access verified
+  (repo-fresh checkout at origin/main 8648c34; gh logged in as
+  aag1091-alt). Last deploy run 47633582690 green. All _data YAML validates;
+  check_data.py reports 0 warnings (14 events, 3 now items, 252 changelog
+  entries); events/now current (Open-Source AI Meetup with Ollama Dec 9
+  upcoming; Now `updated` 2026-12-05 with the Going to item until Dec 9);
+  live homepage 200 (Now items present, Dec 5 YANG post in Recent Writing);
+  live /llms.txt includes the Dec 5 YANG post and is in step with real
+  pages; doubled-word sweep clean (3 hits, all code/numbers, not prose);
+  no VideoOnly Browser / Drafting Desk remnants anywhere outside this log.
+- Gmail searched this shift across all three accounts scoped to after
+  2026/12/05 for event registrations — no new event registrations found
+  (only the already-published Ollama meetup approval plus unrelated
+  newsletter/marketing matches); the Conrad Challenge judge appointment
+  found Nov 18 is still pending Avinash's acceptance, so it was not
+  published.
+- Fallbacks considered and skipped: Designer/Engineer counts unchanged
+  (32 diagram files in _includes/diagrams/, 29 focus-visible and 7
+  prefers-reduced-motion occurrences in style.css); a11y --strict
+  and check_html --strict both live in .github/workflows/, which this
+  token cannot push (no workflow scope — scopes are gist, read:org,
+  repo); prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-06 02:30 PT — EDITOR — No changes (checks only).
