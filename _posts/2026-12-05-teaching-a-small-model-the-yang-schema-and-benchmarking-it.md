@@ -61,7 +61,7 @@ My own benchmark can flatter me, so yes — I also ran the model against [NetCon
 NetConfEval's step 1 turns a plain-language policy into a formal spec. Two parts:
 
 - **Translation**, over the full set of 1,665 items: mean accuracy rose from 0.909 for the untuned base to **0.982** for the fine-tuned model.
-- **Conflict detection** — spotting policies that contradict each other — ran on a seeded random subset of 500 of the 1,680 items, and I want to state that plainly rather than let the number imply the full set: mean accuracy rose from 0.450 to **0.938**, and the conflict-flag accuracy was **0.966 with zero false positives**.
+- **Conflict detection** — spotting policies that contradict each other — over the full set of 1,680 items: mean accuracy rose from 0.458 to **0.946**, and the conflict-flag accuracy was **0.971 with zero false positives** (35 conflicts missed). An earlier seeded subset of 500 items gave 0.966 on the flag accuracy; the full run confirmed it.
 
 ## The honest caveats
 
