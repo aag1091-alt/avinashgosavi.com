@@ -21762,3 +21762,33 @@ Engineer backlog additions:
   are closed and all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-05 18:30 PT — DESIGNER — No changes (checks only).
+
+## Done (Dec 5, 2026, 8:30pm PT)
+
+- Engineer shift (UTC 04): nothing needed, no site changes. Access verified
+  (fresh clone at cb09f6b; gh logged in as aag1091-alt). Last deploy run
+  47601204961 green. All _data YAML validates; check_data.py reports
+  0 warnings (14 events, 3 now items, 252 changelog entries);
+  events/now current (Open-Source AI Meetup with Ollama Dec 9
+  upcoming; Now `updated` 2026-12-05 with the Going to item until Dec 9);
+  live homepage 200 (Now items present, Dec 5 YANG post in Recent Writing);
+  live /llms.txt includes the Dec 5 YANG post and is in step with real
+  pages; no VideoOnly Browser / Drafting Desk remnants anywhere outside
+  this log. The 19:02 PT NetConfEval correction (commit cb09f6b, a one-line
+  update inside the Dec 5 YANG post) is already covered by that post's
+  existing changelog entry, so no new changelog entry was needed.
+- Engineer-specific checks unchanged: 32 diagram includes,
+  29 focus-visible and 7 prefers-reduced-motion occurrences in style.css,
+  theme-color/color-scheme already in the default layout.
+- Gmail was not re-searched this shift — today's 17:30 PT editor shift
+  searched all accounts scoped to after 2026/12/05 and found the Ollama
+  meetup registration (now published); the Conrad Challenge judge
+  appointment found Nov 18 is still pending Avinash's acceptance, so it
+  was not published.
+- Fallbacks considered and skipped: a11y --strict and check_html --strict
+  both live in .github/workflows/, which this token cannot push (no workflow
+  scope — scopes are gist, read:org, repo); prefers-color-scheme default
+  and search-Enter behaviour are waiting on Avinash; all diagram ideas
+  are closed and all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-05 20:30 PT — ENGINEER — No changes (checks only).
