@@ -23270,3 +23270,31 @@ Engineer backlog additions:
   are either done or not worthwhile to force this shift — a quiet shift
   beats a forced change.
 - 2026-12-09 08:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 9, 2026, 9:30am PT)
+
+- Designer shift (UTC 17): nothing needed, no site changes. Access verified
+  (fresh clone at 5e2ff84; gh logged in as aag1091-alt). Last deploy run
+  48350258958 green. All _data YAML validates; check_data.py reports
+  0 warnings (14 events, 3 now items, 253 changelog entries); events/now
+  current (Open-Source AI Meetup with Ollama Dec 9 upcoming today, 6–9pm PT;
+  Now `updated` 2026-12-05 with the Going to item until Dec 9); live homepage
+  verified (200, Now items present, Dec 5 YANG post in Recent Writing);
+  live /llms.txt includes the Dec 5 YANG post and is in step with
+  real pages; doubled-word sweep clean (only code/numbers); no VideoOnly
+  Browser / Drafting Desk remnants anywhere outside this log.
+- Designer-specific checks unchanged: 32 diagram includes in
+  _includes/diagrams/, 29 focus-visible and 7 prefers-reduced-motion
+  occurrences in style.css.
+- Gmail was not re-searched this shift — the Dec 9 08:30 PT editor shift
+  searched all accounts scoped to after 2026/12/08 and found no new event
+  registrations beyond a reminder for the already-listed Dec 9 Ollama
+  meetup. The Dec 9 meetup moves to past on a shift after it happens
+  (Dec 9 evening PT); attendance stays as listed from its registration.
+- Fallbacks considered and skipped: a11y --strict and check_html --strict
+  both live in .github/workflows/, which this token cannot push (no workflow
+  scope — scopes are gist, read:org, repo); prefers-color-scheme default
+  and search-Enter behaviour are waiting on Avinash; all other backlog items
+  are either done or not worthwhile to force this shift — a quiet shift
+  beats a forced change.
+- 2026-12-09 09:30 PT — DESIGNER — No changes (checks only).
