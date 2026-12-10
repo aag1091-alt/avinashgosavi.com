@@ -23455,3 +23455,30 @@ Engineer backlog additions:
   are either done or not worthwhile to force this shift — a quiet shift
   beats a forced change.
 - 2026-12-09 20:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 9, 2026, 9:30pm PT)
+
+- Editor shift (UTC 05): one change shipped. Access verified (fresh clone
+  at d0009e9; gh logged in as aag1091-alt). The Open-Source AI Meetup with
+  Ollama (Dec 9, 6–9pm PT) ended at 9pm PT, so it moved from upcoming to
+  past in _data/events.yml (role attended, as listed from its
+  registration), the "Going to" item came off _data/now.yml (`updated`
+  bumped to 2026-12-09, leaving Reading and Running), and a changelog
+  entry was added at the top. YAML validates; check_data.py reports
+  0 warnings (14 events, 2 now items, 254 changelog entries). Commit
+  0677c9c; deploy run 48480196769 green; verified live on /events/
+  (no upcoming events, meetup at the top of Past) and /now/ (Going to
+  gone). Live homepage verified (200) before the change; live /llms.txt
+  includes the Dec 5 YANG post and is in step with real pages;
+  doubled-word sweep clean; no VideoOnly Browser / Drafting Desk
+  remnants anywhere outside this log.
+- Gmail was not re-searched this shift — the Dec 9 16:30 PT editor shift
+  searched all accounts scoped to after 2026/12/08 and found no new event
+  registrations beyond the already-listed Dec 9 Ollama meetup.
+- Fallbacks considered and skipped: a11y --strict and check_html --strict
+  both live in .github/workflows/, which this token cannot push (no workflow
+  scope — scopes are gist, read:org, repo); prefers-color-scheme default
+  and search-Enter behaviour are waiting on Avinash; all other backlog items
+  are either done or not worthwhile to force this shift — a quiet shift
+  beats a forced change.
+- 2026-12-09 21:30 PT — EDITOR — Open-Source AI Meetup with Ollama moved to past events and off the Now list (_data/events.yml, _data/now.yml, _data/changelog.yml; /events/#open-source-ai-meetup-with-ollama, /now) (Actions deploy green).
