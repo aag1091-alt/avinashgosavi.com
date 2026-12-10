@@ -7,7 +7,7 @@
   when: Dec 9, 2026
   location: 580 20th Street, San Francisco
   role: attended
-  status: upcoming
+  status: past
 - name: HackUMass XIV
   date: 2026-11-15
   when: Nov 15, 2026
