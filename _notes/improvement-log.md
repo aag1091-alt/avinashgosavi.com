@@ -23598,3 +23598,30 @@ Engineer backlog additions:
   items are either done or not worthwhile to force this shift — a quiet
   shift beats a forced change.
 - 2026-12-10 05:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 10, 2026, 6:30am PT)
+
+- Engineer shift (UTC 14): nothing needed, no site changes. Access verified
+  (persistent checkout pulled to a0d491e; gh logged in as aag1091-alt).
+  Last deploy run 48557260401 green. All _data YAML validates; check_data.py reports
+  0 warnings (14 events, 2 now items, 254 changelog entries); events/now
+  current (no upcoming events; Open-Source AI Meetup with Ollama in past
+  after the Dec 9 21:30 shift moved it; Now `updated` 2026-12-09 with
+  Reading and Running only); live homepage verified (200, Now items present,
+  Dec 5 YANG post in Recent Writing, Dec 9 changelog strip present);
+  live /llms.txt includes the Dec 5 YANG post and is in step with real pages;
+  doubled-word sweep clean; no VideoOnly Browser / Drafting Desk
+  remnants anywhere outside this log.
+- Gmail was not re-searched this shift — the Dec 10 03:30 PT editor
+  shift searched all accounts and found no new event registrations
+  since Dec 7 (SF Ruby Meetup Dec 15 and Concord Ruby Dec 12 remain
+  invitations only, so neither was added).
+- Fallbacks considered and skipped: Designer/Engineer checks unchanged
+  (diagram, focus-visible and prefers-reduced-motion work already done);
+  a11y --strict and check_html --strict both live in
+  .github/workflows/, which this token cannot push (no workflow scope —
+  scopes are gist, read:org, repo); prefers-color-scheme default and
+  search-Enter behaviour are waiting on Avinash; all other backlog items
+  are either done or not worthwhile to force this shift — a quiet shift
+  beats a forced change.
+- 2026-12-10 06:30 PT — ENGINEER — No changes (checks only).
