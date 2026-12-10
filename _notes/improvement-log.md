@@ -23569,3 +23569,4 @@ Engineer backlog additions:
   are either done or not worthwhile to force this shift — a quiet shift
   beats a forced change.
 - 2026-12-10 02:30 PT — EDITOR — No changes (checks only).
+- 2026-12-10 03:30 PT — EDITOR — No changes (checks only). Events/now current (all events past, now.yml updated Dec 9); check_data.py clean (14 events, 2 now items, 0 warnings); no broken internal post links. Gmail re-check across all three accounts: no new event registrations since Dec 7 — SF Ruby Meetup Dec 15 and Concord Ruby Dec 12 remain invitations only (no registration approval), so neither was added; only Ollama meetup reminders, already handled.
