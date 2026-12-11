@@ -23680,3 +23680,32 @@ Engineer backlog additions:
   items are either done or not worthwhile to force this shift — a quiet
   shift beats a forced change.
 - 2026-12-10 15:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 10, 2026, 4:30pm PT)
+
+- Editor shift (UTC 00): nothing needed, no site changes. Access verified
+  (fresh clone at 55decca; gh logged in as aag1091-alt). Last deploy run
+  48673265381 green. All _data YAML validates; check_data.py reports
+  0 warnings (14 events, 2 now items, 254 changelog entries); events/now
+  current (no upcoming events; Open-Source AI Meetup with Ollama in past
+  after the Dec 9 21:30 shift moved it; Now `updated` 2026-12-09 with
+  Reading and Running only); live homepage verified (200, Now items
+  present, Dec 5 YANG post in Recent Writing, Dec 9 changelog strip
+  present); repo llms.txt page list in step with real pages; doubled-word
+  sweep clean apart from numeric/code false positives in the Rena and
+  VaultMem Part 2 posts; no VideoOnly Browser / Drafting Desk remnants
+  anywhere outside this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/07 for registration / Luma / SF Ruby terms: no new event
+  registrations — SF Ruby Meetup Dec 15 remains an invitation only
+  (Dec 5 invite from Irina Nazarova, Sentry HQ), so it was not added;
+  only Ollama meetup reminders, already handled.
+- Fallbacks considered and skipped: Designer/Engineer checks unchanged
+  (32 diagram includes, focus-visible and prefers-reduced-motion work
+  already done); a11y --strict and check_html --strict both live in
+  .github/workflows/, which this token cannot push (no workflow scope —
+  scopes are gist, read:org, repo); prefers-color-scheme default and
+  search-Enter behaviour are waiting on Avinash; all other backlog items
+  are either done or not worthwhile to force this shift — a quiet shift
+  beats a forced change.
+- 2026-12-10 16:30 PT — EDITOR — No changes (checks only).
