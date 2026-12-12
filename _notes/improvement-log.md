@@ -23954,3 +23954,18 @@ Engineer backlog additions:
   are either done or not worthwhile to force this shift — a quiet shift
   beats a forced change.
 - 2026-12-11 23:30 PT — DESIGNER — No changes (checks only).
+
+## Done (Dec 12, 2026, 3:30am PT)
+
+- Editor shift (UTC 11): nothing needed, no site changes. Access verified
+  (fresh clone at 87c8244; gh logged in as aag1091-alt).
+  Last deploy run 48947359327 green; live homepage 200.
+  All _data YAML validates; check_data.py reports 0 warnings (14 events,
+  2 now items, 254 changelog entries); events/now current (no upcoming
+  events; Now `updated` 2026-12-09 with Reading and Running only);
+  no VideoOnly Browser / Drafting Desk remnants outside this log;
+  doubled-word sweep clean.
+- Gmail searched all three accounts scoped to after 2026/12/11 for
+  registrations/tickets/meetups: no new event registrations (SF Ruby
+  Meetup Dec 15 remains an invitation only, so it was not added).
+- 2026-12-12 03:30 PT — EDITOR — No changes (checks only).
