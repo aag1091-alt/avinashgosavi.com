@@ -64,6 +64,15 @@
       links:
         - label: Program committee
           url: https://sensys27ae.hotcrp.com/users/pc?sort=aff
+    - title: Program Committee — HPCA 2027 Artifact Evaluation
+      year: 2027
+      detail: >-
+        Serving on the Artifact Evaluation program committee for
+        HPCA 2027, reviewing the artifacts behind the conference's
+        computer architecture research — listed as Cisco Systems.
+      links:
+        - label: Program committee
+          url: https://hpca2027ae.hotcrp.com/users/pc?sort=aff
     - title: Hackathon judge — HackUMass XIV
       year: 2026
       detail: Selected to judge at UMass Amherst's student hackathon.
