@@ -24148,3 +24148,34 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-12 19:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 12, 2026, 8:30pm PT)
+
+- Engineer shift (UTC 04) — Engineer/Designer checks found nothing
+  worthwhile, so the shift fell through to Editor: HPCA 2027 Artifact
+  Evaluation program committee membership added to /achievements/,
+  mirroring the SenSys 2027 entry added Dec 7. Source opened this run:
+  the official committee list at
+  hpca2027ae.hotcrp.com/users/pc?sort=aff shows "Avinash Gosavi —
+  Cisco Systems". Changelog entry added at the top (255 entries).
+  Access verified (at d46e030; gh logged in as aag1091-alt).
+  All _data YAML validates; check_data.py reports 0 warnings
+  (14 events, 2 now items, 255 changelog entries); events/now current
+  (no upcoming events; Open-Source AI Meetup with Ollama in past;
+  Now `updated` 2026-12-09 with Reading and Running only); live
+  homepage verified (200, Dec 5 YANG post present); live /llms.txt
+  in step with real pages and includes the Dec 5 YANG post;
+  doubled-word sweep clean; no VideoOnly Browser / Drafting Desk
+  remnants anywhere outside this log. Deploy run 49067035823 green.
+- Gmail was not re-searched this shift — the Dec 12 12:30 PT editor
+  shift searched all accounts scoped to after 2026/12/11 and found no
+  new event registrations (SF Ruby Meetup Dec 15 remains an
+  invitation only, so it was not added).
+- Fallbacks considered and skipped: Designer/Engineer checks unchanged
+  (32 diagram includes, 29 focus-visible and 7
+  prefers-reduced-motion occurrences in style.css); a11y --strict
+  and check_html --strict both live in .github/workflows/, which
+  this token cannot push (no workflow scope); prefers-color-scheme
+  default and search-Enter behaviour are waiting on Avinash; all
+  other backlog items are either done or not worthwhile to force.
+- 2026-12-12 20:30 PT — ENGINEER→EDITOR — HPCA 2027 Artifact Evaluation program committee added to /achievements/ (Actions deploy green).
