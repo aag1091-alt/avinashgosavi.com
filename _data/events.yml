@@ -2,6 +2,13 @@
 # role: attended | judge | mentor | hacker | speaker   status: upcoming | past
 # recap: optional URL of a blog post about the event
 # end_date: optional last day of a multi-day event (upcoming rows show "Happening now" between date and end_date)
+- name: Conrad Challenge
+  date: 2027-01-18
+  end_date: 2027-02-01
+  when: Jan 18–Feb 1, 2027
+  location: Online
+  role: judge
+  status: upcoming
 - name: AI Native Holiday Social with MongoDB x Temporal x Persona
   date: 2026-12-15
   when: Dec 15, 2026

@@ -8,6 +8,12 @@ items:
       Dec 15 in San Francisco.
     link: /events/#ai-native-holiday-social-with-mongodb-x-temporal-x-persona
     until: 2026-12-15
+  - label: Judging
+    text: >-
+      Conrad Challenge Innovation Stage judging, online
+      Jan 18–Feb 1, 2027.
+    link: /events/#conrad-challenge
+    until: 2027-02-01
   - label: Reading
     text: >-
       Papers on memory for AI agents — plain-language summaries of them are
