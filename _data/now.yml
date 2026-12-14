@@ -1,7 +1,13 @@
 # Shown on /now and (first 4) on the homepage. Update `updated` when editing.
 # until: YYYY-MM-DD (optional) - the item disappears the day after (dated events).
-updated: 2026-12-09
+updated: 2026-12-14
 items:
+  - label: Going to
+    text: >-
+      AI Native Holiday Social with MongoDB x Temporal x Persona on
+      Dec 15 in San Francisco.
+    link: /events/#ai-native-holiday-social-with-mongodb-x-temporal-x-persona
+    until: 2026-12-15
   - label: Reading
     text: >-
       Papers on memory for AI agents — plain-language summaries of them are

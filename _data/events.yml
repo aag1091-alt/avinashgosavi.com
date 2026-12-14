@@ -2,6 +2,12 @@
 # role: attended | judge | mentor | hacker | speaker   status: upcoming | past
 # recap: optional URL of a blog post about the event
 # end_date: optional last day of a multi-day event (upcoming rows show "Happening now" between date and end_date)
+- name: AI Native Holiday Social with MongoDB x Temporal x Persona
+  date: 2026-12-15
+  when: Dec 15, 2026
+  location: Kona's, San Francisco, CA
+  role: attended
+  status: upcoming
 - name: Open-Source AI Meetup with Ollama
   date: 2026-12-09
   when: Dec 9, 2026
