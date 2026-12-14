@@ -24637,3 +24637,40 @@ Engineer backlog additions:
   backlog items are either done or not worthwhile to force
   this shift — a quiet change beats forced extra changes.
 - 2026-12-14 12:30 PT — EDITOR — AI Native Holiday Social with MongoDB x Temporal x Persona (Dec 15) added as upcoming (_data/events.yml, _data/now.yml, _data/changelog.yml; /events/#ai-native-holiday-social-with-mongodb-x-temporal-x-persona, /now, /) (Actions deploy green).
+
+## Done (Dec 14, 2026, 3:30pm PT)
+
+- Engineer shift (UTC 23) fell back to Editor: Engineer/Designer checks
+  unchanged from earlier shifts today (a11y --strict and check_html
+  --strict live in .github/workflows/, which this token cannot push;
+  prefers-color-scheme default and search-Enter behaviour are waiting
+  on Avinash; all diagram ideas closed). One change shipped — the
+  item the Dec 14 12:30 PT editor shift left for a later editor:
+  Conrad Challenge judging is now listed. Access verified (fresh
+  clone at f14351c; gh logged in as aag1091-alt).
+- Source opened this run: Gmail (avinashgosavi88) — the Dec 14, 2026
+  email from Conrad Challenge (experts@conradchallenge.org),
+  "Thank you for confirming your judge confirmation!", says his
+  participation as a 2026-2027 Innovation Stage Judge is officially
+  confirmed; the Nov 18, 2026 appointment email gives online judging
+  Jan 18 – Feb 1, 2027 (training Dec 16, 2026, 4:00pm CT — not
+  published, it is a session detail, not the event). Added
+  "Conrad Challenge" to _data/events.yml as upcoming (role judge,
+  date 2027-01-18, end_date 2027-02-01, location Online), a
+  "Judging" item to _data/now.yml (until 2027-02-01, link to the
+  event anchor; `updated` already 2026-12-14), and a changelog
+  entry at the top. YAML validates; check_data.py reports
+  0 warnings (16 events, 4 now items, 257 changelog entries).
+  Commit 186ac76; deploy run 49420274779 green; verified live on
+  /now (Judging item), /events.ics (both upcoming events) and, via
+  a live browser check, /events/ Upcoming (AI Native Holiday
+  Social first, Conrad Challenge second) — the text-fetch crawl
+  of /events/ dropped the first Upcoming row, an extraction
+  artifact only. No VideoOnly Browser / Drafting Desk remnants
+  anywhere outside this log.
+- Still open from the Dec 14 12:30 PT Gmail search, not published:
+  SF Software Factory Meetup (Dec 15) and Bay Area DSPy Meetup
+  & Book Launch (Dec 16) are pending host approval only; the
+  Together AI Zoom session on Dec 15 is registration-confirmed
+  but online-only and was not added by that shift either.
+- 2026-12-14 15:30 PT — ENGINEER→EDITOR — Conrad Challenge Innovation Stage judging (online, Jan 18–Feb 1, 2027) added as upcoming (_data/events.yml, _data/now.yml, _data/changelog.yml; /events/#conrad-challenge, /now, /) (Actions deploy green).
