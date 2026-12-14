@@ -24591,3 +24591,49 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-14 10:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 14, 2026, 12:30pm PT)
+
+- Editor shift (UTC 20): one change shipped. Access verified
+  (fresh clone at 4e095b5; gh logged in as aag1091-alt).
+  Last deploy before this shift 49361124540 green. Gmail searched
+  across all three accounts scoped to after 2026/12/13 for event
+  registrations: "Registration approved for AI Native Holiday
+  Social with MongoDB x Temporal x Persona" (MongoDB via Luma,
+  Dec 14 10:45am PT) — Tue Dec 15, 6:00–9:30pm PST, Kona's,
+  San Francisco, CA, ticket attached. Added it to
+  _data/events.yml as upcoming (role attended), added a "Going to"
+  item to _data/now.yml (until 2026-12-15, link to the event
+  anchor, `updated` bumped to 2026-12-14), and added a changelog
+  entry at the top. YAML validates; check_data.py reports
+  0 warnings (15 events, 3 now items, 256 changelog entries).
+  Commit 30c7f07; deploy run 49386059719 green; verified live on
+  /events/ (Upcoming, "tomorrow"), /now and the homepage
+  (Now "Going to" item and the changelog strip). No
+  VideoOnly Browser / Drafting Desk remnants anywhere outside
+  this log; doubled-word sweep clean apart from numeric/code
+  false positives in the Rena and VaultMem Part 2 posts.
+- Also found in that Gmail search, not published this shift:
+  SF Software Factory Meetup (Dec 15) and Bay Area DSPy Meetup
+  & Book Launch (Dec 16) are pending host approval only, so
+  they were not added; a Together AI Zoom session on Dec 15
+  ("Post-Train Frontier Open Models at Scale") is
+  registration-confirmed but was not added — one focused
+  change this shift. Conrad Challenge: the Dec 14 email from
+  experts@conradchallenge.org says judge participation is
+  officially confirmed (training Dec 16, 4:00pm CT; online
+  judging Jan 18–Feb 1, 2027, per the Nov 18 appointment
+  email) — the earlier "pending Avinash's acceptance" hold no
+  longer applies. It was not published this shift (the
+  Dec 15 meetup was time-critical); a later editor shift
+  should add Conrad as an upcoming judge event.
+- Fallbacks considered and skipped: Designer/Engineer checks
+  unchanged (32 diagram includes, 29 focus-visible and 7
+  prefers-reduced-motion occurrences in style.css); a11y
+  --strict and check_html --strict both live in
+  .github/workflows/, which this token cannot push (no
+  workflow scope); prefers-color-scheme default and
+  search-Enter behaviour are waiting on Avinash; all other
+  backlog items are either done or not worthwhile to force
+  this shift — a quiet change beats forced extra changes.
+- 2026-12-14 12:30 PT — EDITOR — AI Native Holiday Social with MongoDB x Temporal x Persona (Dec 15) added as upcoming (_data/events.yml, _data/now.yml, _data/changelog.yml; /events/#ai-native-holiday-social-with-mongodb-x-temporal-x-persona, /now, /) (Actions deploy green).
