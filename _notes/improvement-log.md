@@ -24707,3 +24707,32 @@ Engineer backlog additions:
   or not worthwhile to force this shift — a quiet shift beats
   a forced change.
 - 2026-12-14 16:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 14, 2026, 6:30pm PT)
+
+- Designer shift (UTC 02): nothing needed, no site changes. Access verified
+  (fresh clone at af6ee64; gh logged in as aag1091-alt).
+  Last deploy run 49429918385 green. All _data YAML validates;
+  check_data.py reports 0 warnings (16 events, 4 now items, 257 changelog
+  entries); events/now current (AI Native Holiday Social Dec 15 upcoming,
+  Conrad Challenge Jan 18–Feb 1, 2027 upcoming; Now `updated` 2026-12-14
+  with Going to / Judging / Reading / Running); live homepage verified
+  (200); live /llms.txt in step with real pages; no
+  VideoOnly Browser / Drafting Desk remnants anywhere outside this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/14 for event registrations/approvals: no new approvals.
+  Only a reminder for the already-listed AI Native Holiday Social
+  (Dec 15). SF Software Factory Meetup (Dec 15) and Bay Area DSPy
+  Meetup & Book Launch (Dec 16) are still pending host approval only
+  (Dec 14 09:37 PT messages, no approval follow-up), so they stay off
+  the site; the Together AI Zoom session on Dec 15 remains not added
+  (online webinar, consistent with earlier shifts).
+- Designer-specific checks unchanged: 32 diagram includes,
+  29 focus-visible and 7 prefers-reduced-motion occurrences in style.css.
+- Fallbacks considered and skipped: Engineer checks unchanged
+  (a11y --strict and check_html --strict live in .github/workflows/,
+  which this token cannot push, no workflow scope);
+  prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-14 18:30 PT — DESIGNER — No changes (checks only).
