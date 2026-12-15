@@ -24866,3 +24866,36 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-15 09:30 PT — DESIGNER — No changes (checks only).
+
+## Done (Dec 15, 2026, 10:30am PT)
+
+- Engineer shift (UTC 18): nothing needed, no site changes. Access verified
+  (fresh clone at 74bde99; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-15 09:30 PT, so no overlap skip.
+  All _data YAML validates; check_data.py reports 0 warnings (16 events,
+  4 now items, 257 changelog entries, today 2026-12-15 PT); events/now
+  current (AI Native Holiday Social Dec 15 is today and still correctly
+  upcoming, Conrad Challenge Jan 18–Feb 1, 2027 upcoming; Now `updated`
+  2026-12-14 with Going to / Judging / Reading / Running); live homepage
+  verified (200, Now strip shows both upcoming items); last deploy run
+  49603450397 green; doubled-word sweep clean; no VideoOnly Browser /
+  Drafting Desk remnants anywhere outside this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/14 for event registrations/approvals: no new approvals.
+  Only the already-known reminders — AI Native Holiday Social
+  (Dec 14 18:00 PT) and the Together AI Zoom session one-hour reminder
+  (Dec 15 08:01 PT, "Post-Train Frontier Open Models at Scale"), which
+  remains not added — a one-hour online webinar, consistent with
+  earlier shifts that left it off /events. SF Software Factory Meetup
+  (Dec 15) and Bay Area DSPy Meetup & Book Launch (Dec 16) are still
+  pending host approval only (Dec 14 09:37 PT messages, no approval
+  follow-up), so they stay off the site.
+- Engineer checks unchanged: 32 diagram includes, 29 focus-visible
+  and 7 prefers-reduced-motion occurrences in style.css; accent text
+  uses var(--accent-ink, ...) with plain --accent only on
+  borders/underlines; a11y --strict and check_html --strict live in
+  .github/workflows/, which this token cannot push (no workflow
+  scope); prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-15 10:30 PT — ENGINEER — No changes (checks only).
