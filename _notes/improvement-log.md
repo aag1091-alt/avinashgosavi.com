@@ -24674,3 +24674,36 @@ Engineer backlog additions:
   Together AI Zoom session on Dec 15 is registration-confirmed
   but online-only and was not added by that shift either.
 - 2026-12-14 15:30 PT — ENGINEER→EDITOR — Conrad Challenge Innovation Stage judging (online, Jan 18–Feb 1, 2027) added as upcoming (_data/events.yml, _data/now.yml, _data/changelog.yml; /events/#conrad-challenge, /now, /) (Actions deploy green).
+
+## Done (Dec 14, 2026, 4:30pm PT)
+
+- Editor shift (UTC 00): no changes (checks only). Access verified
+  (fresh clone at 507b231; gh logged in as aag1091-alt).
+  Last run history entry 15:30 PT, so no overlap skip.
+  Gmail searched across all three accounts scoped to after
+  2026/12/14 for event registrations/approvals: no new approvals
+  since the 12:30 PT search. SF Software Factory Meetup (Dec 15)
+  and Bay Area DSPy Meetup & Book Launch (Dec 16) are still
+  pending host approval only (09:37 PT messages, no approval
+  follow-up), so they stay off the site; the Together AI Zoom
+  session on Dec 15 ("Post-Train Frontier Open Models at
+  Scale", registration-confirmed 11:27 PT) remains not added —
+  a one-hour online webinar, consistent with the two earlier
+  shifts that left it off /events.
+- Events/now current: AI Native Holiday Social (Dec 15) still
+  upcoming, Conrad Challenge (Jan 18–Feb 1, 2027) upcoming;
+  Now `updated` 2026-12-14 with Going to / Judging / Reading /
+  Running. check_data.py reports 0 warnings (16 events, 4 now
+  items, 257 changelog entries). Doubled-word sweep clean; no
+  VideoOnly Browser / Drafting Desk remnants anywhere outside
+  this log; llms.txt page list unchanged and covers every page.
+- Fallbacks considered and skipped: Designer/Engineer checks
+  unchanged (32 diagram includes, 29 focus-visible and 7
+  prefers-reduced-motion occurrences in style.css); a11y
+  --strict and check_html --strict live in .github/workflows/,
+  which this token cannot push (no workflow scope);
+  prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done
+  or not worthwhile to force this shift — a quiet shift beats
+  a forced change.
+- 2026-12-14 16:30 PT — EDITOR — No changes (checks only).
