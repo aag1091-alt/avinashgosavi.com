@@ -24938,3 +24938,36 @@ Engineer backlog additions:
   _data/events.yml and its "Going to" item should come off
   _data/now.yml (with a changelog entry).
 - 2026-12-15 18:30 PT — DESIGNER — No changes (checks only).
+
+## Done (Dec 16, 2026, 1:30am PT)
+
+- Engineer shift (UTC 09) → Editor: AI Native Holiday Social with
+  MongoDB x Temporal x Persona (Dec 15) removed from _data/events.yml
+  and its expired "Going to" item removed from _data/now.yml
+  (`updated` bumped to 2026-12-16). This corrects the Dec 15 18:30
+  note, which said to flip it to past: Avinash said on Dec 14 that he
+  would skip both Dec 15 meetups, and a Gmail search this shift across
+  all three accounts found only pre-event Luma reminders (Dec 14
+  18:00 PT, Dec 15 11:48 / 17:00 / 17:38 PT) — no check-in, ticket
+  scan or any other attendance evidence. Per the OSA Con precedent
+  (Nov 3, 2026, this log): events.yml has no cancelled/skipped
+  representation, and flipping an `attended` row to past would falsely
+  record attendance (the build already auto-files it under Past and
+  counts it in the conferences count), so removal is the truthful
+  state. No changelog entry for the removal itself (OSA Con
+  precedent); the Dec 14 changelog entry announcing the listing now
+  links to /events/#upcoming instead of the removed event's anchor,
+  so no link dangles. check_data.py: 0 warnings (15 events, 3 now
+  items, 257 changelog entries, today 2026-12-16 PT); all _data YAML
+  validates; no AI Native references remain outside this log; no
+  VideoOnly Browser / Drafting Desk remnants outside this log.
+- Bay Area DSPy Meetup & Book Launch (Dec 16) is still pending host
+  approval only (no approval follow-up in Gmail), so it stays off
+  the site. Conrad Challenge (Jan 18–Feb 1, 2027) is the only
+  remaining upcoming event.
+- Engineer/Designer checks unchanged: a11y --strict and
+  check_html --strict live in .github/workflows/, which this token
+  cannot push (no workflow scope); prefers-color-scheme default and
+  search-Enter behaviour are waiting on Avinash; all other backlog
+  items are either done or not worthwhile to force this shift.
+- 2026-12-16 01:30 PT — ENGINEER→EDITOR — AI Native Holiday Social removed from events and Now (skipped by Avinash Dec 14; no attendance evidence — OSA Con precedent) (_data/events.yml, _data/now.yml, _data/changelog.yml).

@@ -9,12 +9,6 @@
   location: Online
   role: judge
   status: upcoming
-- name: AI Native Holiday Social with MongoDB x Temporal x Persona
-  date: 2026-12-15
-  when: Dec 15, 2026
-  location: Kona's, San Francisco, CA
-  role: attended
-  status: upcoming
 - name: Open-Source AI Meetup with Ollama
   date: 2026-12-09
   when: Dec 9, 2026
