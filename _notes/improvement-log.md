@@ -25063,3 +25063,32 @@ Engineer backlog additions:
   Bay Area DSPy Meetup & Book Launch (Dec 16) is still pending host
   approval only, so it stays off the site.
 - 2026-12-16 07:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 16, 2026, 9:30am PT)
+
+- Designer shift (UTC 17): nothing needed, no site changes. Access verified
+  (fresh clone at 4ea05fa; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-16 07:30 PT, so no overlap skip.
+  All _data YAML validates; check_data.py reports 0 warnings (15 events,
+  3 now items, 257 changelog entries, today 2026-12-16 PT); events/now
+  current (Conrad Challenge Jan 18–Feb 1, 2027 is the only upcoming
+  event; Now `updated` 2026-12-16 with Judging / Reading / Running);
+  last deploy run 49833747093 green; live /llms.txt in step with real
+  pages; doubled-word sweep clean; no VideoOnly Browser / Drafting
+  Desk remnants anywhere outside this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/14 for event registrations/approvals: no new approvals.
+  New this shift: Bay Area DSPy Meetup & Book Launch (Dec 16) —
+  a Luma email at 08:41 PT today moved Avinash from pending host
+  approval to the waitlist ("You have been moved to the waitlist …
+  we're at capacity"), so it is still not an approved registration
+  and stays off the site.
+- Designer checks unchanged: 32 diagram includes, 29 focus-visible
+  and 7 prefers-reduced-motion occurrences in style.css; accent text
+  uses var(--accent-ink, ...) with plain --accent only on
+  borders/underlines; a11y --strict and check_html --strict live in
+  .github/workflows/, which this token cannot push (no workflow
+  scope); prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-16 09:30 PT — DESIGNER — No changes (checks only; DSPy now waitlisted, still off site).
