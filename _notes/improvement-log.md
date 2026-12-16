@@ -24899,3 +24899,42 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-15 10:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 15, 2026, 6:30pm PT)
+
+- Designer shift (UTC 02): nothing needed, no site changes. Access verified
+  (fresh clone at f9f7938; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-15 10:30 PT, so no overlap skip.
+  All _data YAML validates; check_data.py reports 0 warnings (16 events,
+  4 now items, 257 changelog entries, today 2026-12-15 PT); events/now
+  current (AI Native Holiday Social Dec 15 is tonight, 6:00–9:30pm, and
+  still correctly upcoming, Conrad Challenge Jan 18–Feb 1, 2027 upcoming;
+  Now `updated` 2026-12-14 with Going to / Judging / Reading / Running);
+  live homepage and /now verified (200, Now strip shows both upcoming
+  items); live /events.ics lists both upcoming events (the text-fetch
+  crawl of /events/ dropped the first Upcoming row again — an extraction
+  artifact only, as noted Dec 14); last deploy run 49615979886 green;
+  live /llms.txt in step with real pages; doubled-word sweep clean apart
+  from code false positives in the Rena and VaultMem Part 2 posts; no
+  VideoOnly Browser / Drafting Desk remnants anywhere outside this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/14 for event registrations/approvals: no new approvals.
+  Only reminders for the already-listed AI Native Holiday Social
+  (Dec 15 11:48 PT, 17:00 PT and 17:38 PT). SF Software Factory Meetup
+  (Dec 15) and Bay Area DSPy Meetup & Book Launch (Dec 16) are still
+  pending host approval only (no approval follow-up), so they stay off
+  the site; the Together AI Zoom session on Dec 15 remains not added —
+  a one-hour online webinar, consistent with earlier shifts.
+- Designer checks unchanged: 32 diagram includes, 29 focus-visible
+  and 7 prefers-reduced-motion occurrences in style.css; accent text
+  uses var(--accent-ink, ...) with plain --accent only on
+  borders/underlines; a11y --strict and check_html --strict live in
+  .github/workflows/, which this token cannot push (no workflow
+  scope); prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- Note for the next shift: AI Native Holiday Social (Dec 15) ends
+  tonight, so on Dec 16 it should move upcoming -> past in
+  _data/events.yml and its "Going to" item should come off
+  _data/now.yml (with a changelog entry).
+- 2026-12-15 18:30 PT — DESIGNER — No changes (checks only).
