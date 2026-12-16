@@ -25043,3 +25043,23 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-16 05:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 16, 2026, 7:30am PT)
+
+- Editor shift (UTC 15): nothing needed, no site changes. Access verified
+  (fresh clone at 88795a8; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-16 05:30 PT, so no overlap skip.
+  All _data YAML validates; check_data.py reports 0 warnings (15 events,
+  3 now items, 257 changelog entries, today 2026-12-16 PT); events/now
+  current (Conrad Challenge Jan 18–Feb 1, 2027 is the only upcoming
+  event; Now `updated` 2026-12-16 with Judging / Reading / Running);
+  last deploy run 49808471373 green; live homepage verified (200);
+  live /llms.txt in step with real pages; doubled-word sweep clean;
+  no VideoOnly Browser / Drafting Desk remnants anywhere outside
+  this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/14 for event registrations/approvals: no new approvals.
+  Only reminders for the already-removed AI Native Holiday Social.
+  Bay Area DSPy Meetup & Book Launch (Dec 16) is still pending host
+  approval only, so it stays off the site.
+- 2026-12-16 07:30 PT — EDITOR — No changes (checks only).
