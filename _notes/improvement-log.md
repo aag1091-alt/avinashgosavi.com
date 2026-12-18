@@ -25351,3 +25351,33 @@ Engineer backlog additions:
   messages (Dec 17) are immigration-related, so they stay off the
   site under the privacy rule regardless.
 - 2026-12-17 17:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 17, 2026, 8:30pm PT)
+
+- Engineer shift (UTC 04): nothing needed, no site changes. Access verified
+  (fresh clone at be5fc5d; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-17 17:30 PT, so no overlap skip.
+  All _data YAML validates; check_data.py reports 0 warnings (15 events,
+  3 now items, 257 changelog entries, today 2026-12-17 PT); events/now
+  current (Conrad Challenge Jan 18-Feb 1, 2027 is the only upcoming
+  event; Now `updated` 2026-12-16 with Judging / Reading / Running);
+  last deploy run 50201870560 green; live homepage and /llms.txt
+  verified in step with real pages; doubled-word sweep clean;
+  no VideoOnly Browser / Drafting Desk remnants anywhere outside
+  this log.
+- Gmail re-searched this shift across all three accounts scoped to
+  after 2026/12/16 for event registrations/approvals: no new approvals.
+  The H-1B Founder Pathway (Dec 18) registration is still pending
+  host approval only, and under Avinash's Dec 17 direction to skip
+  further meetups it stays off the site. O1 Immigration Update host
+  messages (Dec 17) are immigration-related, so they stay off the
+  site under the privacy rule regardless.
+- Engineer checks unchanged: 32 diagram includes, 29 focus-visible
+  and 7 prefers-reduced-motion occurrences in style.css; accent text
+  uses var(--accent-ink, ...) with plain --accent only on
+  borders/underlines; a11y --strict and check_html --strict live in
+  .github/workflows/, which this token cannot push (no workflow
+  scope); prefers-color-scheme default and search-Enter behaviour are
+  waiting on Avinash; all other backlog items are either done or not
+  worthwhile to force this shift — a quiet shift beats a forced change.
+- 2026-12-17 20:30 PT — ENGINEER — No changes (checks only).
