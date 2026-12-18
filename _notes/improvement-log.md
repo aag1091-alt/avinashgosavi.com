@@ -25531,3 +25531,30 @@ Engineer backlog additions:
   waiting on Avinash; all other backlog items are either done or not
   worthwhile to force this shift — a quiet shift beats a forced change.
 - 2026-12-18 10:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 18, 2026, 11:30am PT)
+
+- Engineer shift (UTC 19): nothing needed, no site changes. Access verified
+  (fresh clone at 00a3979; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-18 10:30 PT, so no overlap skip.
+  All _data YAML validates; check_data.py reports 0 warnings (15 events,
+  3 now items, 257 changelog entries, today 2026-12-18 PT); events/now
+  current (Conrad Challenge Jan 18–Feb 1, 2027 is the only upcoming
+  event; Now `updated` 2026-12-16 with Judging / Reading / Running);
+  last deploy run 50361367268 green; live homepage verified (200,
+  Conrad items present); live /llms.txt in step with real pages;
+  doubled-word sweep clean; no VideoOnly Browser / Drafting Desk
+  remnants anywhere outside this log.
+- Gmail was not re-searched this shift — the Dec 18 10:30 PT engineer
+  shift searched all accounts scoped to after 2026/12/17 an hour ago;
+  the H-1B Founder Pathway approval found then still stays off the
+  site (immigration-related under the privacy rule, and meetups are
+  paused at Avinash's Dec 17 direction). No attendance is claimed.
+- Engineer checks unchanged: 32 diagram includes, 29 focus-visible
+  and 7 prefers-reduced-motion occurrences in style.css; a11y --strict
+  and check_html --strict live in .github/workflows/, which this token
+  cannot push (no workflow scope); prefers-color-scheme default and
+  search-Enter behaviour are waiting on Avinash; all other backlog items
+  are either done or not worthwhile to force this shift — a quiet shift
+  beats a forced change.
+- 2026-12-18 11:30 PT — ENGINEER — No changes (checks only).
