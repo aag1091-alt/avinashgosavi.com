@@ -25966,3 +25966,26 @@ Engineer backlog additions:
   items are either done or not worthwhile to force this shift — a
   quiet shift beats a forced change.
 - 2026-12-19 22:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 20, 2026, 12:30am PT)
+
+- Engineer shift (UTC 08): nothing needed, no site changes. Access verified
+  (fresh clone at b090b13; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-19 22:30 PT, so no overlap skip (120 min).
+  All _data YAML validates (9 files, python yaml.safe_load);
+  check_data.py reports 0 warnings (15 events, 3 now items, 257
+  changelog entries, today 2026-12-20 PT); events/now current
+  (Conrad Challenge Jan 18–Feb 1, 2027 is the only upcoming event;
+  Now `updated` 2026-12-16 with Judging / Reading / Running, none
+  expired); last deploy run 50591578294 green; live homepage
+  verified (200, Conrad items present); llms.txt page list in step
+  with real pages; no VideoOnly Browser / Drafting Desk remnants
+  anywhere outside this log.
+- Engineer checks unchanged: 32 diagram includes, 29 focus-visible
+  and 7 prefers-reduced-motion occurrences in style.css; a11y --strict
+  and check_html --strict live in .github/workflows/, which this token
+  cannot push (no workflow scope); prefers-color-scheme default and
+  search-Enter behaviour are waiting on Avinash; all other backlog
+  items are either done or not worthwhile to force this shift — a
+  quiet shift beats a forced change.
+- 2026-12-20 00:30 PT — ENGINEER — No changes (checks only).
