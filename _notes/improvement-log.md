@@ -26285,3 +26285,27 @@ Engineer backlog additions:
   or not worthwhile to force this shift — a quiet shift beats a
   forced change.
 - 2026-12-21 11:30 PT — ENGINEER — No changes (checks only).
+
+## Done (Dec 21, 2026, 1:30pm PT)
+
+- Editor shift (UTC 21): added the missing changelog entry for Avinash's
+  own new post "Training a model with Tinker" (published today at
+  /post/training-a-model-with-tinker/, commit 50890996354 deploy green),
+  which had no entry in _data/changelog.yml — the top entry was still
+  2026-12-14. New entry dated 2026-12-21 at the top, desk Writing,
+  linking the post; text taken only from the post itself. Access verified
+  (fresh clone at fce3997; gh logged in as aag1091-alt). Last run history
+  entry 2026-12-21 11:30 PT, so no overlap skip (120 min).
+  All _data YAML validates (python yaml.safe_load); check_data.py
+  reports 0 warnings (15 events, 3 now items, 258 changelog entries,
+  today 2026-12-21 PT); events/now current (Conrad Challenge
+  Jan 18–Feb 1, 2027 is the only upcoming event; Now `updated`
+  2026-12-16 with Judging / Reading / Running, none expired);
+  llms.txt lists posts dynamically, so the new post is included;
+  no VideoOnly Browser / Drafting Desk remnants. Deploy run
+  50903917133 for the changelog commit (b1df826) green.
+- Note: the Dec 21 12:30 PT shift left a local blocked-run note in
+  the goal workspace claiming an execution-risk block and did not
+  push a log entry; this shift found GitHub access and repo
+  operations working normally with no such block.
+- 2026-12-21 13:30 PT — EDITOR — changelog entry for the new Training a model with Tinker post (/changelog/, /post/training-a-model-with-tinker/) (Actions deploy green).
