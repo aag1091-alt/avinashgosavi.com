@@ -26309,3 +26309,26 @@ Engineer backlog additions:
   push a log entry; this shift found GitHub access and repo
   operations working normally with no such block.
 - 2026-12-21 13:30 PT — EDITOR — changelog entry for the new Training a model with Tinker post (/changelog/, /post/training-a-model-with-tinker/) (Actions deploy green).
+
+## Done (Dec 21, 2026, 2:30pm PT)
+
+- Designer shift (UTC 22): nothing needed, no site changes. Access verified
+  (fresh clone at f093fca; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-21 13:30 PT, so no overlap skip (60 min).
+  All _data YAML validates (9 files, python yaml.safe_load);
+  check_data.py reports 0 warnings (15 events, 3 now items, 258
+  changelog entries, today 2026-12-21 PT); events/now current
+  (Conrad Challenge Jan 18–Feb 1, 2027 is the only upcoming event;
+  Now `updated` 2026-12-16 with Judging / Reading / Running, none
+  expired); last deploy run 50904855132 green; live homepage
+  verified (200); no VideoOnly Browser / Drafting Desk remnants
+  anywhere outside this log. Nothing has changed since the 13:30 PT
+  shift, which added the changelog entry for the Tinker post.
+- Fallbacks considered and skipped: Editor/Engineer checks
+  unchanged; a11y --strict and check_html --strict live in
+  .github/workflows/, which this token cannot push (no workflow
+  scope); prefers-color-scheme default and search-Enter behaviour
+  are waiting on Avinash; all other backlog items are either done
+  or not worthwhile to force this shift — a quiet shift beats a
+  forced change.
+- 2026-12-21 14:30 PT — DESIGNER — No changes (checks only).
