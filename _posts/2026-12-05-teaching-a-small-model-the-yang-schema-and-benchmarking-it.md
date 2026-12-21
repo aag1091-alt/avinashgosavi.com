@@ -65,7 +65,7 @@ NetConfEval's step 1 turns a plain-language policy into a formal spec. Two parts
 
 ## The honest caveats
 
-Schema-valid is not device-accepted. These scores grade schema- and spec-level judgements — does this obey the rules on paper — not what a live switch does when the config lands. That gap is real, and closing it is later work. The frozen benchmark also has a small 8-item held-out slice, and the model went 4 out of 8 on it; small numbers swing wildly, but it's in the record, so here it is. And this is a personal research project, built in public — not a product, and not my employer's work.
+Schema-valid is not device-accepted. These scores grade schema- and spec-level judgements — does this obey the rules on paper — not what a live switch does when the config lands. That gap is real, and closing it is later work. The frozen benchmark also has a small 8-item held-out slice, and the model went 4 out of 8 on it; small numbers swing wildly, but it's in the record, so here it is.
 
 ## What's next
 
