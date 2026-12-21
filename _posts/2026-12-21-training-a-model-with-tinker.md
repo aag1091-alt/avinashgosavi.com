@@ -12,8 +12,6 @@ This is the third post in this series. The [prework post](/post/building-a-purpo
 
 Short answer: I don't own a training GPU, I didn't rent one for this line of work, and the runs in this post cost **$0**. I train on [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/sdk-cheatsheet/index.md), the hosted training service from Thinking Machines Lab. My laptop runs a Python loop; Tinker's GPUs run the model. If you can write Python and make a JSONL file, you can do the same thing. This post walks through every step we took, with the real numbers and code, plus a small starter repo so you can copy the shape of it.
 
-This is a personal research project, built in public — not a product, and not my employer's work.
-
 ## The pipeline, in one picture
 
 {% include diagrams/netconfig-publish-pipeline.html %}
