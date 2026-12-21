@@ -1,0 +1,48 @@
+<figure class="diagram">
+<svg viewBox="0 0 360 660" role="img" aria-labelledby="publish-pipe-title publish-pipe-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="publish-pipe-title">The NetConfig publish pipeline, end to end</title>
+  <desc id="publish-pipe-desc">First, facts are extracted from the IOS XE YANG schema with pyang. Training records are generated from those facts and every verdict is verified with yangson; anything unverified is dropped. The verified records are frozen into a snapshot with a hash, so a run can be repeated exactly. The snapshot is trained on Tinker's free tier as a LoRA adapter on Inkling 2 Mini, at zero dollars. Before anything is published, the checkpoint is benchmarked on a frozen test set and on the external NetConfEval benchmark. Only then is the adapter downloaded and published on Hugging Face with its scores and caveats on the model card, and tried live in the public demo repo.</desc>
+  <defs>
+    <marker id="publish-pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-pill" x="22" y="8" width="268" height="40" rx="20"/>
+  <text class="dg-body" x="156" y="33" text-anchor="middle">Start: the YANG schema itself</text>
+  <line class="dg-line" x1="156" y1="48" x2="156" y2="68" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-box" x="22" y="70" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="94" text-anchor="middle">1. Generate + verify data</text>
+  <text class="dg-note" x="156" y="112" text-anchor="middle">pyang extracts the facts,</text>
+  <text class="dg-note" x="156" y="127" text-anchor="middle">yangson verifies every label</text>
+  <line class="dg-line" x1="156" y1="134" x2="156" y2="154" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-box" x="22" y="156" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="180" text-anchor="middle">2. Freeze a snapshot</text>
+  <text class="dg-note" x="156" y="198" text-anchor="middle">hashed, held-outs kept separate</text>
+  <text class="dg-note" x="156" y="213" text-anchor="middle">final corpus: 239,139 train records</text>
+  <line class="dg-line" x1="156" y1="220" x2="156" y2="240" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-box" x="22" y="242" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="266" text-anchor="middle">3. Train on Tinker — $0</text>
+  <text class="dg-note" x="156" y="284" text-anchor="middle">LoRA rank 32, batch 32, 1 epoch</text>
+  <text class="dg-note" x="156" y="299" text-anchor="middle">learning rate 5.4e-4, linear decay</text>
+  <line class="dg-line" x1="156" y1="306" x2="156" y2="326" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-box" x="22" y="328" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="352" text-anchor="middle">4. Bench before you publish</text>
+  <text class="dg-note" x="156" y="370" text-anchor="middle">frozen bench v1 (217 items)</text>
+  <text class="dg-note" x="156" y="385" text-anchor="middle">+ external NetConfEval</text>
+  <line class="dg-line" x1="156" y1="392" x2="156" y2="412" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-box" x="22" y="414" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="438" text-anchor="middle">5. Download the adapter</text>
+  <text class="dg-note" x="156" y="456" text-anchor="middle">standard PEFT format, 1.48 GB</text>
+  <text class="dg-note" x="156" y="471" text-anchor="middle">434 tensors, rank / alpha 32</text>
+  <line class="dg-line" x1="156" y1="478" x2="156" y2="498" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-box" x="22" y="500" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="524" text-anchor="middle">6. Publish + demo</text>
+  <text class="dg-note" x="156" y="542" text-anchor="middle">Hugging Face model card with</text>
+  <text class="dg-note" x="156" y="557" text-anchor="middle">scores and caveats, then a live demo</text>
+  <line class="dg-line" x1="156" y1="564" x2="156" y2="584" marker-end="url(#publish-pipe-arrow)"/>
+  <rect class="dg-pill" x="22" y="586" width="268" height="40" rx="20"/>
+  <text class="dg-body" x="156" y="611" text-anchor="middle">Anyone can download and try it</text>
+  <text class="dg-note" x="156" y="646" text-anchor="middle">later checkpoints ship as folders, never new repos</text>
+</svg>
+<figcaption>The full path from schema to a published model. The training step is the cheap, easy middle — the work that matters is verified data before it, and honest benchmarking after it.</figcaption>
+</figure>

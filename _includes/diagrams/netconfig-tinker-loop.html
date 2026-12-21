@@ -1,0 +1,44 @@
+<figure class="diagram">
+<svg viewBox="0 0 360 596" role="img" aria-labelledby="tinker-loop-title tinker-loop-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="tinker-loop-title">How training on Tinker works</title>
+  <desc id="tinker-loop-desc">Your laptop holds only the training script and the data in JSONL format. No GPU is needed locally. The script calls Tinker, a hosted training service from Thinking Machines, which creates a LoRA training client for the base model Inkling 2 Mini. The base model stays frozen on Tinker's GPUs; only the small LoRA adapter is trainable. The training loop repeats two calls per batch: forward_backward computes the loss and gradients, and optim_step applies them. At the end, save_state stores a checkpoint on Tinker, which you can download and publish as a standard PEFT adapter on Hugging Face.</desc>
+  <defs>
+    <marker id="tinker-loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-pill" x="22" y="8" width="268" height="40" rx="20"/>
+  <text class="dg-body" x="156" y="33" text-anchor="middle">Your laptop — no GPU needed</text>
+  <line class="dg-line" x1="156" y1="48" x2="156" y2="68" marker-end="url(#tinker-loop-arrow)"/>
+  <rect class="dg-box" x="22" y="70" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="94" text-anchor="middle">1. Your script + your data</text>
+  <text class="dg-note" x="156" y="112" text-anchor="middle">a Python loop and a JSONL file</text>
+  <text class="dg-note" x="156" y="127" text-anchor="middle">of prompt → answer examples</text>
+  <line class="dg-line" x1="156" y1="134" x2="156" y2="154" marker-end="url(#tinker-loop-arrow)"/>
+  <rect class="dg-box" x="22" y="156" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="180" text-anchor="middle">2. Call Tinker</text>
+  <text class="dg-note" x="156" y="198" text-anchor="middle">create_lora_training_client(</text>
+  <text class="dg-note" x="156" y="213" text-anchor="middle">base_model, rank=32)</text>
+  <line class="dg-line" x1="156" y1="220" x2="156" y2="240" marker-end="url(#tinker-loop-arrow)"/>
+  <rect class="dg-box" x="22" y="242" width="268" height="78" rx="8"/>
+  <text class="dg-strong" x="156" y="266" text-anchor="middle">3. On Tinker's GPUs</text>
+  <text class="dg-note" x="156" y="284" text-anchor="middle">base model: frozen, never changes</text>
+  <text class="dg-note" x="156" y="299" text-anchor="middle">LoRA adapter: the only part that learns</text>
+  <text class="dg-note" x="156" y="314" text-anchor="middle">about 1.5 GB on top of the base</text>
+  <line class="dg-line" x1="156" y1="320" x2="156" y2="340" marker-end="url(#tinker-loop-arrow)"/>
+  <rect class="dg-box" x="22" y="342" width="268" height="78" rx="8"/>
+  <text class="dg-strong" x="156" y="366" text-anchor="middle">4. The loop, per batch</text>
+  <text class="dg-note" x="156" y="384" text-anchor="middle">forward_backward(batch)</text>
+  <text class="dg-note" x="156" y="399" text-anchor="middle">→ optim_step() — repeat for 1 epoch</text>
+  <text class="dg-note" x="156" y="414" text-anchor="middle">loss only on the answer tokens</text>
+  <line class="dg-line" x1="156" y1="420" x2="156" y2="440" marker-end="url(#tinker-loop-arrow)"/>
+  <rect class="dg-box" x="22" y="442" width="268" height="64" rx="8"/>
+  <text class="dg-strong" x="156" y="466" text-anchor="middle">5. Save the checkpoint</text>
+  <text class="dg-note" x="156" y="484" text-anchor="middle">save_state() → a tinker:// path</text>
+  <text class="dg-note" x="156" y="499" text-anchor="middle">download it when you're ready</text>
+  <line class="dg-line" x1="156" y1="506" x2="156" y2="526" marker-end="url(#tinker-loop-arrow)"/>
+  <rect class="dg-pill" x="22" y="528" width="268" height="40" rx="20"/>
+  <text class="dg-body" x="156" y="553" text-anchor="middle">Publish: a PEFT adapter on Hugging Face</text>
+</svg>
+<figcaption>How Tinker training works: your machine runs the loop, Tinker's GPUs run the model. You train a small LoRA adapter, not the whole model — and you never have to own, rent, or configure a GPU yourself.</figcaption>
+</figure>
