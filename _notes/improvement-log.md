@@ -26205,3 +26205,33 @@ Engineer backlog additions:
   or not worthwhile to force this shift — a quiet shift beats a
   forced change.
 - 2026-12-21 07:30 PT — EDITOR — No changes (checks only).
+
+## Done (Dec 21, 2026, 8:30am PT)
+
+- Editor shift (UTC 16): nothing needed, no site changes. Access verified
+  (fresh clone at 4f27560; gh logged in as aag1091-alt).
+  Last run history entry 2026-12-21 07:30 PT, so no overlap skip (60 min).
+  All _data YAML validates (9 files, python yaml.safe_load);
+  check_data.py reports 0 warnings (15 events, 3 now items, 257
+  changelog entries, today 2026-12-21 PT); events/now current
+  (Conrad Challenge Jan 18–Feb 1, 2027 is the only upcoming event;
+  Now `updated` 2026-12-16 with Judging / Reading / Running, none
+  expired); last deploy run 50836227171 green; live homepage
+  verified (200); llms.txt page list in step with real pages;
+  no VideoOnly Browser / Drafting Desk remnants anywhere outside
+  this log. The 07:30 PT shift's Gmail check (after Dec 20, all
+  3 accounts) found no new event registrations, and nothing has
+  changed since.
+- Note: the Dec 20 17:30–21:30 PT and Dec 21 00:30 PT shifts left
+  local blocked-run notes in the goal workspace claiming an
+  execution-risk block and did not push log entries; this shift
+  found GitHub access and repo operations working normally with
+  no such block.
+- Fallbacks considered and skipped: Designer/Engineer checks
+  unchanged; a11y --strict and check_html --strict live in
+  .github/workflows/, which this token cannot push (no workflow
+  scope); prefers-color-scheme default and search-Enter behaviour
+  are waiting on Avinash; all other backlog items are either done
+  or not worthwhile to force this shift — a quiet shift beats a
+  forced change.
+- 2026-12-21 08:30 PT — EDITOR — No changes (checks only).
