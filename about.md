@@ -6,14 +6,16 @@ title: About
 
 # About Avinash Gosavi
 
-Hi, I'm Avinash Gosavi! I live in the San Francisco Bay Area and work as a Staff Software Engineer at Cisco Meraki. My journey in software development started in 2011 with Ruby, a language that has remained my favorite ever since. In 2014, I moved to the U.S. to pursue my Master's in Computer Science at Old Dominion University—Go Monarchs! I've called the Bay Area home since 2019.
+I'm a Staff Software Engineer at Cisco Meraki in the San Francisco Bay Area. I work on the APIs that bring Catalyst switches, wireless devices, and routers under Meraki cloud management.
 
-I publish [NetConfig](/netconfig/) as [aag1091 on Hugging Face](https://huggingface.co/aag1091). It's my independent research into small models for network configuration and incident response. You can [read my analysis of 432 decisions](/post/netconfig-recovery-verification/) or [test an agent on GitHub](https://github.com/aag1091-alt/netconfig-openenv).
+I started writing Ruby in 2011. It's still my favorite language. In 2014, I moved to the U.S. for a master's in computer science at Old Dominion University. Go Monarchs!
 
-Outside of work, I'm an avid Arsenal fan and love exploring coffee and food spots in the area. Lately, I've also developed an interest in Lego and board games.
+These days I'm curious about how small a model can be and still configure a network correctly. I test that question with [NetConfig](/netconfig/). I also build [private memory for AI agents](/post/vaultmem-encrypted-memory-for-ai-agents/) and [voice apps](/post/daylog-security-architecture/).
 
-At Cisco Meraki I've spent five years bringing Cisco Catalyst switches, wireless and routers under Meraki cloud management, and building the APIs that pull it all together. Off hours I build privacy-first AI tools — [encrypted memory for agents](/post/vaultmem-encrypted-memory-for-ai-agents/), [local-first voice apps](/post/daylog-security-architecture/) — and [read papers](/paper-tldr/) on how memory works, in brains and in machines.
+Away from the keyboard, I follow Arsenal, play board games, build Lego sets, and hunt for good coffee around the Bay Area.
 
-This site is where I share that work: [projects](/projects/), [writing](/blog/), the [papers](/research/) and [talks](/talks/) that shaped my thinking, and the [conferences](/events/) I keep showing up to. There's something about coding that never gets boring for me.
+## Work and community
 
-**Ways to work together:** I'm happy to pair, review a design, judge a hackathon, or talk about agent memory, API design at scale, or Rails architecture. Reach out — you can find me at most places under **@aag1091**.
+I'm an IEEE Senior Member and have served as a hackathon judge. You can browse my [work history](/experience/), [achievements](/achievements/), [talks I recommend](/talks/), and [tools I use](/uses/).
+
+Find me on [GitHub](https://github.com/aag1091-alt) or [LinkedIn](https://www.linkedin.com/in/aag1091/).

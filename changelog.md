@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: default
 title: Changelog
 permalink: /changelog/

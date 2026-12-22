@@ -1,0 +1,9 @@
+{% assign essays = site.posts | where_exp: "p", "p.series != 'paper-tldr'" %}
+<ul class="writing-list">
+  {% for entry in essays limit: include.count %}
+  <li>
+    <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%b %-d, %Y" }}</time>
+    <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+  </li>
+  {% endfor %}
+</ul>

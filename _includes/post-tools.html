@@ -25,68 +25,6 @@
       }
     }
   }
-  // Back-to-top button on long posts (appears after scrolling 1.5 screens)
-  if(toc){
-    var top=document.createElement('a');
-    top.href='#'; top.className='back-to-top'; top.hidden=true;
-    top.setAttribute('aria-label','Back to top'); top.textContent='\u2191 Top';
-    top.addEventListener('click',function(ev){
-      ev.preventDefault();
-      var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({top:0,behavior:still?'auto':'smooth'});
-      var h1=document.querySelector('h1'); if(h1){ h1.setAttribute('tabindex','-1'); h1.focus({preventScroll:true}); }
-    });
-    document.body.appendChild(top);
-    var ticking=false;
-    window.addEventListener('scroll',function(){
-      if(ticking) return; ticking=true;
-      requestAnimationFrame(function(){ top.hidden=window.scrollY<window.innerHeight*1.5; ticking=false; });
-    },{passive:true});
-  }
-  // Long posts remember the last section you reached (this browser only) and offer to jump
-  // back to it on your next visit. Finishing the post or going back above the first heading clears it.
-  if(toc){
-    var RK='post_resume', path=location.pathname, secs=root.querySelectorAll('h2[id], h3[id]');
-    var load=function(){ try{ return JSON.parse(localStorage.getItem(RK))||{}; }catch(e){ return {}; } };
-    var save=function(m){ try{ localStorage.setItem(RK,JSON.stringify(m)); }catch(e){} };
-    var saved=load()[path];
-    if(saved&&!location.hash&&secs.length&&saved.id!==secs[0].id){
-      var target=document.getElementById(saved.id);
-      if(target&&root.contains(target)){
-        var note=document.createElement('p'); note.className='resume-reading';
-        var go=document.createElement('a'); go.href='#'+saved.id;
-        go.textContent='Pick up where you left off: “'+target.textContent.replace(/#$/,'').trim()+'” →';
-        var x=document.createElement('button'); x.type='button'; x.className='resume-dismiss';
-        x.setAttribute('aria-label','Dismiss'); x.textContent='×';
-        var drop=function(){ var m=load(); delete m[path]; save(m); note.remove(); };
-        go.addEventListener('click',function(){ note.remove(); });
-        x.addEventListener('click',drop);
-        note.appendChild(go); note.appendChild(x);
-        toc.parentNode.insertBefore(note,toc);
-      }
-    }
-    if(secs.length){
-      var rt=null;
-      window.addEventListener('scroll',function(){
-        clearTimeout(rt);
-        rt=setTimeout(function(){
-          var line=window.innerHeight*0.3, id=null;
-          secs.forEach(function(h){ if(h.getBoundingClientRect().top<=line) id=h.id; });
-          var m=load(), end=root.getBoundingClientRect().bottom<=window.innerHeight;
-          if(!id||end){ if(!m[path]) return; delete m[path]; }
-          else {
-            if(m[path]&&m[path].id===id) return;
-            m[path]={id:id,t:Date.now()};
-            // keep the 30 most recent posts, nothing older than 60 days
-            var keys=Object.keys(m).filter(function(k){ return m[k]&&Date.now()-m[k].t<5184e6; })
-              .sort(function(a,b){ return m[b].t-m[a].t; }).slice(0,30), k2={};
-            keys.forEach(function(k){ k2[k]=m[k]; }); m=k2;
-          }
-          save(m);
-        },400);
-      },{passive:true});
-    }
-  }
   // Heading anchor links (kramdown gives h2/h3 ids)
   root.querySelectorAll('h2[id], h3[id]').forEach(function(h){
     var a=document.createElement('a');
@@ -202,90 +140,21 @@
       if('ResizeObserver' in window){ var ro=new ResizeObserver(fit); imgs.forEach(function(i){ ro.observe(i); }); }
     }
   }
-  // Link previews: hovering or focusing a link to a glossary term shows its definition
-  // (fetched once from the glossary page); a link to another post shows that post's title,
-  // summary and date (from /search.json, fetched once). Touch taps just follow the link.
-  (function(){
-    var G='/post/agent-memory-glossary/';
-    if(!window.fetch||!window.DOMParser) return;
-    var isTerm=function(a){ return a.pathname===G&&a.hash.length>1; };
-    var links=[].filter.call(root.querySelectorAll('a[href]'),function(a){
-      if(a.origin!==location.origin||a.pathname===location.pathname) return false;
-      return isTerm(a)||(a.pathname.indexOf('/post/')===0&&!(a.pathname===G&&a.hash.length>1));
+  // Video facades (.video-embed > a.video-play): swap in the YouTube iframe only on click,
+  // so the page makes no YouTube requests until the reader asks for the video.
+  root.querySelectorAll('a.video-play[data-embed]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
+      e.preventDefault();
+      var f=document.createElement('iframe');
+      f.src=a.dataset.embed+'?autoplay=1';
+      f.title=a.dataset.title||'Video';
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen=true;
+      a.replaceWith(f); f.focus();
     });
-    if(!links.length) return;
-    var gl=null, sl=null, posts=null, tip=null, owner=null, want=null, hideT=0;
-    var get=function(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){ return r.ok?r.text():''; }); };
-    var loadG=function(){
-      if(!gl) gl=get(G).then(function(t){ return new DOMParser().parseFromString(t,'text/html'); },function(){ return null; });
-      return gl;
-    };
-    var loadS=function(){
-      if(!sl) sl=get('/search.json').then(function(t){
-        posts={}; (JSON.parse(t||'[]')||[]).forEach(function(i){ if(i.type==='Post') posts[i.url]=i; });
-      }).catch(function(){ posts={}; });
-      return sl;
-    };
-    var cut=function(t,n){ t=(t||'').replace(/\s+/g,' ').trim(); return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'\u2026':t; };
-    var resolve=function(a){
-      if(isTerm(a)) return loadG().then(function(doc){
-        var p=doc&&doc.getElementById(decodeURIComponent(a.hash.slice(1)));
-        if(!p||!p.classList.contains('glossary-term')) return null;
-        var b=p.querySelector('strong'), term=b?b.textContent.trim():'';
-        var text=p.textContent.replace(/\s+/g,' ').trim();
-        if(term&&text.indexOf(term)===0) text=text.slice(term.length).trim();
-        return {term:term,text:cut(text,260)};
-      });
-      return loadS().then(function(){
-        var i=posts[a.pathname]||posts[a.pathname+'/']; if(!i) return null;
-        return {term:i.title,text:cut(i.desc,200),meta:i.date};
-      });
-    };
-    var prime=function(a){ if(isTerm(a)) loadG(); else loadS(); };
-    var place=function(a){
-      var r=a.getBoundingClientRect(), vw=document.documentElement.clientWidth;
-      var w=Math.min(352,vw-32); tip.style.width=w+'px';
-      var left=Math.max(16,Math.min(r.left,vw-w-16));
-      var h=tip.offsetHeight, below=r.bottom+8+h<=window.innerHeight||r.top<h+8;
-      tip.style.left=(left+window.scrollX)+'px';
-      tip.style.top=((below?r.bottom+8:r.top-8-h)+window.scrollY)+'px';
-    };
-    var hide=function(){
-      clearTimeout(hideT); want=null;
-      if(tip){ tip.hidden=true; }
-      if(owner){ owner.removeAttribute('aria-describedby'); owner=null; }
-    };
-    var show=function(a){
-      clearTimeout(hideT); want=a;
-      resolve(a).then(function(d){
-        if(want!==a) return;
-        if(!d||!d.term){ hide(); return; }
-        if(owner&&owner!==a) owner.removeAttribute('aria-describedby');
-        if(!tip){
-          tip=document.createElement('div'); tip.id='term-preview'; tip.className='term-preview'; tip.setAttribute('role','tooltip');
-          tip.addEventListener('mouseenter',function(){ clearTimeout(hideT); });
-          tip.addEventListener('mouseleave',function(){ hideT=setTimeout(hide,150); });
-          document.body.appendChild(tip);
-        }
-        tip.textContent='';
-        var t=document.createElement('strong'); t.textContent=d.term; tip.appendChild(t);
-        if(d.text){ var s=document.createElement('span'); s.textContent=' '+d.text; tip.appendChild(s); }
-        if(d.meta){ var m=document.createElement('span'); m.className='term-preview-meta'; m.textContent=d.meta; tip.appendChild(m); }
-        tip.hidden=false;
-        owner=a; a.setAttribute('aria-describedby','term-preview');
-        place(a);
-      });
-    };
-    var hover=window.matchMedia('(hover: hover) and (pointer: fine)');
-    links.forEach(function(a){
-      a.addEventListener('mouseenter',function(){ if(hover.matches){ prime(a); hideT=setTimeout(function(){ show(a); },250); } });
-      a.addEventListener('mouseleave',function(){ clearTimeout(hideT); hideT=setTimeout(hide,150); });
-      a.addEventListener('focus',function(){ if(a.matches(':focus-visible')) show(a); });
-      a.addEventListener('blur',function(){ hideT=setTimeout(hide,150); });
-    });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&tip&&!tip.hidden) hide(); });
-    window.addEventListener('scroll',function(){ if(tip&&!tip.hidden&&owner&&!owner.matches(':focus')) hide(); },{passive:true});
-  })();
+  });
   // Copy buttons on code blocks
   if(!navigator.clipboard) return;
   var said=document.createElement('span');
@@ -309,92 +178,5 @@
     box.classList.add('has-copy');
     box.appendChild(b);
   });
-  // "Copy link to quote": select text in a post (mouse/trackpad) to get a link that opens the post
-  // scrolled to and highlighting that passage (URL text fragment). Phones have this built in.
-  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var ql=document.createElement('button');
-  ql.type='button'; ql.className='quote-link'; ql.hidden=true; ql.textContent='Copy link to quote';
-  document.body.appendChild(ql);
-  var frag='', qt;
-  var enc=function(t){ return encodeURIComponent(t).replace(/-/g,'%2D').replace(/,/g,'%2C'); };
-  var hideQ=function(){ clearTimeout(qt); ql.hidden=true; frag=''; ql.textContent='Copy link to quote'; };
-  var check=function(){
-    var sel=window.getSelection(); hideQ();
-    if(!sel||sel.isCollapsed||!sel.rangeCount) return;
-    var r=sel.getRangeAt(0), c=r.commonAncestorContainer;
-    if(c.nodeType!==1) c=c.parentNode;
-    if(!root.contains(c)||c.closest('pre, code, svg, .diagram, .post-toc, button')) return;
-    var w=sel.toString().replace(/\s+/g,' ').trim().split(' ');
-    if(w.join(' ').length<3||w.length>300) return;
-    var start=w.length<=8 ? w.join(' ') : w.slice(0,4).join(' ');
-    frag=w.length<=8 ? enc(start) : enc(start)+','+enc(w.slice(-4).join(' '));
-    // Browsers highlight the first match, so if the quote's opening words appear earlier in the post,
-    // add up to 3 words that precede it in the same paragraph as a prefix (`prefix-,start`).
-    try{
-      var pre=document.createRange(); pre.setStart(root,0); pre.setEnd(r.startContainer,r.startOffset);
-      var before=pre.toString().replace(/\s+/g,' ').toLowerCase();
-      if(before.indexOf(start.toLowerCase())>-1){
-        var sc=r.startContainer.nodeType===1 ? r.startContainer : r.startContainer.parentNode;
-        var blk=sc.closest('p, li, h2, h3, h4, h5, h6, blockquote, td, th, dd, dt, figcaption')||root;
-        var bp=document.createRange(); bp.setStart(blk,0); bp.setEnd(r.startContainer,r.startOffset);
-        var bt=bp.toString().replace(/\s+/g,' ');
-        if(/ $/.test(bt)||/^\s/.test(sel.toString())){
-          var pw=bt.trim().split(' ').filter(Boolean).slice(-3);
-          if(pw.length) frag=enc(pw.join(' '))+'-,'+frag;
-        }
-      }
-    }catch(err){}
-    var rects=r.getClientRects(), b=rects[rects.length-1]||r.getBoundingClientRect();
-    ql.hidden=false;
-    var x=Math.min(Math.max(8,b.right-ql.offsetWidth/2),document.documentElement.clientWidth-ql.offsetWidth-8);
-    ql.style.left=(x+window.scrollX)+'px';
-    ql.style.top=(b.bottom+window.scrollY+8)+'px';
-  };
-  document.addEventListener('mouseup',function(e){ if(e.target!==ql) setTimeout(check,10); });
-  document.addEventListener('keyup',function(e){ if(e.key==='Shift'||e.shiftKey) check(); });
-  document.addEventListener('mousedown',function(e){ if(e.target!==ql) hideQ(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideQ(); });
-  ql.addEventListener('mousedown',function(e){ e.preventDefault(); });
-  ql.addEventListener('click',function(){
-    if(!frag) return;
-    var u=location.origin+location.pathname+'#:~:text='+frag;
-    navigator.clipboard.writeText(u).then(function(){
-      ql.textContent='Link copied'; say('Link to quote copied');
-      qt=setTimeout(hideQ,1200);
-    },function(){ window.prompt('Copy this link:',u); });
-  });
-  // Video facades (.video-embed > a.video-play): swap in the YouTube iframe only on click,
-  // so the page makes no YouTube requests until the reader asks for the video.
-  root.querySelectorAll('a.video-play[data-embed]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
-      e.preventDefault();
-      var f=document.createElement('iframe');
-      f.src=a.dataset.embed+'?autoplay=1';
-      f.title=a.dataset.title||'Video';
-      f.referrerPolicy='strict-origin-when-cross-origin';
-      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen=true;
-      a.replaceWith(f); f.focus();
-    });
-  });
-  // Reaching the end of a post marks it read in this browser only (localStorage, never sent anywhere);
-  // /blog/ and /paper-tldr/ then show a small "Read" tag on it (_includes/read-marks.html).
-  (function(){
-    var RD='posts_read', done=false, t=null;
-    var check=function(){
-      if(done||root.getBoundingClientRect().bottom>window.innerHeight+40) return;
-      done=true; window.removeEventListener('scroll',onScroll);
-      try{
-        var m=JSON.parse(localStorage.getItem(RD))||{}; m[location.pathname]=Date.now();
-        var keys=Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }).slice(0,200), k2={};
-        keys.forEach(function(k){ k2[k]=m[k]; });
-        localStorage.setItem(RD,JSON.stringify(k2));
-      }catch(e){}
-    };
-    var onScroll=function(){ clearTimeout(t); t=setTimeout(check,300); };
-    window.addEventListener('scroll',onScroll,{passive:true});
-    setTimeout(check,15000); // a short post that fits the screen counts once it has been open a while
-  })();
 })();
 </script>

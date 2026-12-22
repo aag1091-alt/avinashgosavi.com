@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: default
 title: Conferences & Community
 permalink: /events/

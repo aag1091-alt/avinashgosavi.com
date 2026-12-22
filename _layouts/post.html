@@ -3,11 +3,11 @@ layout: default
 ---
 
 <article class="post h-entry">
+  <a class="journal-back" href="/blog/">← All posts</a>
   <data class="u-url" value="{{ page.url | absolute_url }}"></data>{% if page.description %}<data class="p-summary" value="{{ page.description | strip_html | escape }}"></data>{% endif %}
   <header class="post-header">
     <h1 class="post-title p-name">{{ page.title }}</h1>
     <div class="post-meta">
-      <span class="post-author p-author h-card"><data class="p-name" value="{{ site.author.name | escape }}"></data><data class="u-url" value="{{ '/' | absolute_url }}"></data>{{ site.author.username }}</span>
       <time class="post-date dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
       {%- if page.last_modified_at %}{% assign pub_s = page.date | date: "%s" | plus: 0 %}{% assign mod_s = page.last_modified_at | date: "%s" | plus: 0 %}{% assign mod_gap = mod_s | minus: pub_s %}{% if mod_gap >= 604800 %}
       <span class="post-updated">Updated <time class="dt-updated" datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%b %d, %Y" }}</time></span>
@@ -15,27 +15,25 @@ layout: default
        <span class="post-read-time">{% include read-time.html content=content %}</span>
     </div>
     <p class="post-print-source">{{ page.url | absolute_url }}</p>
-    {% if page.tags.size > 0 %}<ul class="post-tags">{% for t in page.tags %}<li><a class="p-category" href="{{ '/blog/' | relative_url }}#{{ t | slugify }}">{{ t }}</a></li>{% endfor %}</ul>{% endif %}
   </header>
-  {% include series-box.html %}
   {% assign toc_words = content | strip_html | number_of_words %}
   {%- comment -%} Built here, not by JS, so the box is in place at first paint (no layout shift) and works without JS. Reads the id from each <h2 …> tag wherever it sits, so kramdown IAL headings (<h2 class="x" id="slug">) are listed too; an h2 without an id is skipped. {%- endcomment -%}
   {% assign toc_parts = content | split: '<h2' %}
   {% capture toc_items %}{% for part in toc_parts offset: 1 %}{% assign toc_tag = part | split: '>' | first %}{% unless toc_tag contains ' id="' %}{% continue %}{% endunless %}{% assign toc_id = toc_tag | split: ' id="' | last | split: '"' | first %}{% assign toc_text = part | split: '</h2>' | first | remove_first: toc_tag | remove_first: '>' | strip_html | strip %}<li><a href="#{{ toc_id }}">{{ toc_text }}</a></li>{% endfor %}{% endcapture %}
   {% assign toc_count = toc_items | split: '<li>' | size | minus: 1 %}
   {% if toc_words >= 1200 and page.toc != false and toc_count >= 3 %}
-  <details class="post-toc" open>
+  <details class="post-toc">
     <summary>On this page</summary>
     <ol class="post-toc-list">{{ toc_items }}</ol>
   </details>
-  <script>matchMedia('(min-width: 700px)').matches||(document.currentScript.previousElementSibling.open=false)</script>
   {% endif %}
   <div class="post-content e-content">
     {{ content | replace: '<table>', '<div class="table-scroll"><table>' | replace: '</table>', '</table></div>' }}
   </div>
-  {% if page.series %}{% include series-box.html position="bottom" %}{% include read-marks.html items=".series-box-list li" meta="self" %}{% endif %}
-  {% include share.html %}
-  {% include suggest-edit.html %}
-  {% include read-next.html %}
+  {% assign more = page.next | default: page.previous %}
+  <footer class="journal-end">
+    {% if more %}<a href="{{ more.url | relative_url }}">{% if page.next %}Next{% else %}Previous{% endif %} article · {{ more.title | escape }} →</a>{% endif %}
+    <a href="/feed.xml">Subscribe via RSS</a>
+  </footer>
 </article>
 {% include post-tools.html %}

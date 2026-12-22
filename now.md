@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: default
 title: Now
 permalink: /now/
