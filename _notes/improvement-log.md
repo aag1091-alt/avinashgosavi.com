@@ -26580,3 +26580,7 @@ Engineer backlog additions:
   or not worthwhile to force this shift — a quiet shift beats a
   forced change.
 - 2026-12-22 09:30 PT — DESIGNER — No changes (checks only).
+
+## Dec 22, 2026 — Analytics preference confirmed by Avinash
+
+Avinash asked to restore the Google Analytics property removed on Nov 1 and to keep the separate anonymous counter for comparison. Preserve both during maintenance. GA4 is optional on www.avinashgosavi.com and slm.aag1091.com. Compare page views by hostname and page path. Compare nc_engaged, nc_file_click, nc_file_received and nc_outbound with the independent report on the same pages and dates. Consent, browser blocking and differences in bot filtering affect coverage. Keep the offline snapshot offline.

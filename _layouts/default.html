@@ -67,6 +67,7 @@
   {% if page.url == '/projects/' %}{% include projects-jsonld.html %}{% endif %}
   {% if page.url == '/blog/' %}{% include blog-jsonld.html kind="blog" %}{% elsif page.url == '/paper-tldr/' %}{% include blog-jsonld.html kind="tldr" %}{% endif %}
   <noscript><style>.theme-toggle{display:none}</style></noscript>
+  <script defer src="{{ '/assets/optional-ga4.js' | asset_version | relative_url }}"></script>
   {% if page.collection == 'posts' or page.url == '/netconfig/' %}
   <script defer src="{{ '/assets/readership.js' | asset_version | relative_url }}" data-page="{% if page.collection == 'posts' %}post/{{ page.url | remove_first: '/post/' | remove: '/' | escape }}{% else %}netconfig{% endif %}"></script>
   {% endif %}
