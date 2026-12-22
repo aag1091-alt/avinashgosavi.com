@@ -25,18 +25,22 @@ leaves Upcoming on time even before an editor flips its status in events.yml.
   <p id="empty-current">Available for judging and reviewer invitations.</p>
   <ul class="event-list" id="current-list"></ul>
 
-  {% if upcoming.size > 0 %}
   <h2 id="upcoming">Upcoming</h2>
+  {% for role in site.data.review_roles %}
+    {% unless role.closed %}<p><strong>{{ role.venue | escape }}</strong> · Artifact Evaluation Committee</p>{% endunless %}
+  {% endfor %}
+  {% if upcoming.size > 0 %}
   <ul class="event-list" id="upcoming-list">
     {% for e in upcoming %}{% include event-row.html e=e %}{% endfor %}
   </ul>
   <p class="events-ics" id="events-ics"><a href="{{ '/events.ics' | relative_url }}" type="text/calendar">Add upcoming events to your calendar</a> <span>(.ics — subscribe to the link and new ones appear on their own)</span></p>
-  {% else %}
-  <h2 id="upcoming">Upcoming</h2>
-  <p>No upcoming events are scheduled at the moment.</p>
+
   {% endif %}
 
   <h2 id="past">Past events</h2>
+  {% for role in site.data.review_roles %}
+    {% if role.closed == true %}<p><strong>{{ role.venue | escape }}</strong> · Artifact Evaluation Committee{% if role.topic %} · {{ role.topic | escape }}{% endif %}</p>{% endif %}
+  {% endfor %}
   <p>I judged HackUMass XIV and mentored teams at Cal Hacks 13.0. Earlier, I helped organize meetups for Mumbai.rb in Mumbai and 757.rb in Norfolk, Virginia. While studying at Old Dominion University, I organized hackathons for other ODU students.</p>
   <ul class="event-list" id="past-list">
     {% for e in past %}{% include event-row.html e=e %}{% endfor %}
@@ -76,8 +80,7 @@ leaves Upcoming on time even before an editor flips its status in events.yml.
   });
   if (!up.children.length) {
     up.hidden = true;
-    var h = document.getElementById("upcoming");
-    if (h) h.hidden = true;
+
     var ics = document.getElementById("events-ics");
     if (ics) ics.hidden = true;
   }

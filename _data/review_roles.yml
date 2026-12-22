@@ -1,0 +1,5 @@
+# Only confirmed public roles. Add a broad topic only after verified closure.
+- venue: HPCA 2027
+  closed: false
+- venue: SenSys 2027
+  closed: false
