@@ -9,7 +9,7 @@ tags: ["AI", "Networking", "Open source"]
 
 Two vendors at a night market are trying to take orders. Their tablets have been fighting over the same IP address. You've picked the right fix. Before you leave, one tablet can ping itself. Would you close the ticket?
 
-My model would. I shuffled the answers and ran the test three times. It chose the self-ping every time.
+I gave my model the same choices in three different orders. Every time, it picked the self-ping as evidence that service was back.
 
 I built [NetConfig OpenEnv](/netconfig/) to test decisions a network administrator makes on a shift. The most revealing question came after the diagnosis and the fix. **What would convince you the service was back?**
 

@@ -1,7 +1,10 @@
 ---
 layout: default
 ---
-<div class="journal">
+<div class="journal h-card">
+  <data class="p-name" value="{{ site.author.name | escape }}"></data>
+  <data class="u-url u-uid" value="{{ '/' | absolute_url }}"></data>
+  <data class="u-photo" value="{{ site.logo | absolute_url }}"></data>
   <h1>Hi, I’m Avinash.</h1>
   <p>I build AI systems, experiment with small language models, and write about what I learn along the way.</p>
   <p class="journal-links"><a href="{{ site.social_links.github }}" rel="me">GitHub</a> · <a href="{{ site.social_links.linkedin }}" rel="me">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
