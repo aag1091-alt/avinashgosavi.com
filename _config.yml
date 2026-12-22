@@ -29,6 +29,10 @@ social:
     - https://x.com/aag1091
 defaults:
   - scope:
+      path: "google3b896caae39656b8.html"
+    values:
+      sitemap: false
+  - scope:
       path: ""
     values:
       image: /assets/images/about.jpg
