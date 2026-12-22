@@ -1,5 +1,15 @@
 # Featured projects shown on the homepage and /projects.
 # `featured: true` items appear on the homepage (first 4).
+- name: NetConfig OpenEnv
+  category: Agents & voice
+  tagline: Would your agent close the ticket too soon?
+  description: Test incident response across 12 simulated networks. Compare four models and inspect the evidence behind 432 decisions.
+  tags: [Python, OpenEnv, Networking]
+  github: https://github.com/aag1091-alt/netconfig-openenv
+  demo: /netconfig/
+  post: /post/netconfig-recovery-verification/
+  featured: false
+
 - name: VaultMem
   category: Memory & privacy for AI
   tagline: Encrypted memory for AI agents

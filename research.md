@@ -11,6 +11,7 @@ description: "Topics Avinash Gosavi researches and builds around — private mem
 
   <h2 id="topics-i-follow">Topics I follow</h2>
   <ul class="interest-list">
+    <li><strong>Network incident response.</strong> <a href="/netconfig/">NetConfig OpenEnv</a> tests how agents diagnose faults, choose a fix and verify recovery. <a href="/post/netconfig-recovery-verification/">Read the comparison of four models</a>.</li>
     <li><strong>Private, user-owned memory for AI agents.</strong> If an agent remembers your life, the platform running it shouldn't be able to read that memory. <a href="{{ '/series/' | relative_url }}#vaultmem">VaultMem</a>, <a href="{{ '/post/daylog-security-architecture/' | relative_url }}">daylog</a>.</li>
     <li><strong>Brain-inspired retrieval.</strong> Associative memory, attractor dynamics and consolidation as alternatives to plain vector search. <a href="{{ '/post/attractor-memory-engine/' | relative_url }}">Attractor</a>.</li>
     <li><strong>Local-first AI.</strong> Running useful models on hardware you own — transcription, embeddings and chat without sending data to third parties. <a href="{{ '/post/live-audio-transcription-whisper/' | relative_url }}">Whisper on a $0 server</a>, <a href="{{ '/uses/' | relative_url }}">my setup</a>.</li>

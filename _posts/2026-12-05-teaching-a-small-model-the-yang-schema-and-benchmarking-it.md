@@ -70,3 +70,6 @@ Schema-valid is not device-accepted. These scores grade schema- and spec-level j
 ## What's next
 
 The corpus keeps growing; coverage of the schema is at 97.5% of paths and the remaining families are being worked through. The longer arc is what I call **plans, not payloads**: instead of the model emitting a finished config, it proposes a small typed change plan, and deterministic code validates that plan before anything touches a device. A model that can be checked is worth more than a model that merely sounds right — that was the bet in the prework post, and the numbers above are the first real evidence for it.
+
+
+Next in [NetConfig](/netconfig/) · [How four models chose recovery checks across 12 incidents](/post/netconfig-recovery-verification/)

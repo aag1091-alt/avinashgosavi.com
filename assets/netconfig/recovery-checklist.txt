@@ -1,0 +1,26 @@
+# Recovery verification | Operator checklist
+
+Use this before closing a ticket. Record the affected service and the symptom first. A blank required check keeps the ticket open.
+
+| Evidence | Record |
+|---|---|
+| Affected scope | Which users, devices, segment and path failed? Which were unaffected? |
+| Original failure conditions | What load, packet size, duration, concurrency or route reproduced the fault? |
+| Fresh measurement | What changed during a timed retest? Record the baseline, result, time window and acceptance criterion. |
+| User task | Which affected client completed which transaction over the intended path? Record the result for each required client group. |
+| Remaining risk | Which checks are pending? Who owns them and when will they be repeated? |
+
+**Decision** Choose verified, still failing, or insufficient evidence. Only mark verified when the evidence covers the original symptom and required service under relevant conditions. Keep unaffected devices, fallback readiness and historical counters as supporting context.
+
+## Examples from the audit
+
+- **Festival grounds** Confirm a new guest gets a lease and loads the ordering page. A staff tablet uses a different network.
+- **Night market** Confirm the two tablets have distinct addresses while online together. Complete a test order on each. A self-ping never tests the ordering service.
+- **Riverside arena** Recreate contention. Check that live queue drops stop while replay continues to advance. A sync deadline alone misses the live traffic symptom.
+- **City museum** During a controlled test of the repaired path, check the change in CRC errors and sustain a display session. Keep fallback readiness separate.
+
+## Suggested verification prompt for future use
+
+> Identify the affected user, original task, relevant path and failure conditions. For each proposed check, state what it proves and what failure could still be present even if the check passes. Select complementary checks covering the original symptom and the user outcome. If required evidence is absent, list the missing test and leave recovery unconfirmed.
+
+This is an untested workflow recommendation. The saved benchmark measures selection of checks, not execution of tests. Keep this checklist and the example answers outside scored prompts for the original benchmark.

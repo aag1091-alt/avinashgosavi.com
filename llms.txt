@@ -7,6 +7,8 @@ sitemap: false
 
 > Staff Software Engineer at Cisco Meraki in the San Francisco Bay Area. Writes about memory for AI agents (privacy-preserving, brain-inspired retrieval), plain-language summaries of research papers, distributed systems and API design, Ruby on Rails, and local-first AI. Builds open-source tools such as VaultMem (zero-knowledge encrypted memory for AI agents) and Attractor (Hopfield-inspired memory engine).
 
+[NetConfig OpenEnv]({{ "/netconfig/" | absolute_url }}) is an open network incident benchmark by Avinash Gosavi (aag1091). [Recovery verification analysis]({{ "/post/netconfig-recovery-verification/" | absolute_url }}).
+
 Full text of every post in one file: {{ "/llms-full.txt" | absolute_url }}
 
 Every post is also available as plain Markdown: add `.md` to its URL in place of the trailing slash (e.g. {{ "/post/agent-memory-glossary.md" | absolute_url }}).

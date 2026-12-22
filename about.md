@@ -1,12 +1,14 @@
 ---
 layout: about
-description: "About Avinash Gosavi — Staff Software Engineer at Cisco Meraki, Rubyist since 2011, based in the San Francisco Bay Area."
+description: "About Avinash Gosavi — Staff Software Engineer at Cisco Meraki, creator of NetConfig OpenEnv and open-source contributor under the handle aag1091."
 title: About
 ---
 
 # About Avinash Gosavi
 
 Hi, I'm Avinash Gosavi! I live in the San Francisco Bay Area and work as a Staff Software Engineer at Cisco Meraki. My journey in software development started in 2011 with Ruby, a language that has remained my favorite ever since. In 2014, I moved to the U.S. to pursue my Master's in Computer Science at Old Dominion University—Go Monarchs! I've called the Bay Area home since 2019.
+
+I publish [NetConfig](/netconfig/) as [aag1091 on Hugging Face](https://huggingface.co/aag1091). It's my independent research into small models for network configuration and incident response. You can [read my analysis of 432 decisions](/post/netconfig-recovery-verification/) or [test an agent on GitHub](https://github.com/aag1091-alt/netconfig-openenv).
 
 Outside of work, I'm an avid Arsenal fan and love exploring coffee and food spots in the area. Lately, I've also developed an interest in Lego and board games.
 
