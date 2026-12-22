@@ -10,7 +10,7 @@ image: /assets/og/building-a-purpose-built-small-model-the-prework.png
 
 ## Why build a small model at all
 
-I'm building a small, open-source model that does one thing: turn a plain-English request ("add VLAN 20 on these three switches and trunk it to the core") into a correct network configuration. It starts with Cisco, and grows to other vendors later.
+“Add VLAN 20 on these three switches and trunk it to the core.” I want a small, open-source model that can take a request like that and produce a correct network configuration. I’m starting with Cisco.
 
 A big chat model can already do a rough version of this. So why bother?
 
@@ -88,7 +88,7 @@ The dataset and the training scripts get published too, so anyone can repeat the
 
 ## So, the plan
 
-Writing this down changed how I see the project. The hard part is not the model. It's the dataset, and the checker that can say, cheaply and automatically, "this config is correct." Build that, and the model almost follows on its own.
+Writing this down changed my priorities. Before I train a model, I need a dataset I trust and a cheap, repeatable way to check each configuration. Otherwise, how will I know whether the next model is any better?
 
 First milestone: a few thousand checked request → config pairs for everyday Cisco tasks. Then the Qwen3-4B fine-tune. Then the step down to 1.7B and 0.6B. I'll write up each step here as I go, including the parts that don't work.
 

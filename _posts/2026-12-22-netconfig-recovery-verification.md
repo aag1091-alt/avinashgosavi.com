@@ -9,13 +9,13 @@ tags: ["AI", "Networking", "Open source"]
 
 Two vendors at a night market are trying to take orders. Their tablets have been fighting over the same IP address. You've picked the right fix. Before you leave, one tablet can ping itself. Would you close the ticket?
 
-My model would have picked that check. I moved the answers around three times. It picked the self-ping every time.
+My model would. I shuffled the answers and ran the test three times. It chose the self-ping every time.
 
-I'm Avinash Gosavi (aag1091). I built [NetConfig OpenEnv](/netconfig/) to put small models in front of the kinds of decisions a network administrator makes on a shift. The question I found most revealing was **what would convince you the fix worked?**
+I built [NetConfig OpenEnv](/netconfig/) to test decisions a network administrator makes on a shift. The most revealing question came after the diagnosis and the fix. **What would convince you the service was back?**
 
 ## A one-decision lead hid a weakness
 
-NetConfig Qwen3-4B picked the right answer 86 times out of 108. Qwen2.5-1.5B Instruct got 85. Split those scores by stage and you can see where the smaller model earned its keep.
+NetConfig Qwen3-4B got 86 of 108 decisions right. Qwen2.5-1.5B Instruct got 85. The smaller model pulled ahead on the last step, checking whether service had recovered.
 
 | Model | Diagnose | Respond | Verify | Total |
 |---|---:|---:|---:|---:|

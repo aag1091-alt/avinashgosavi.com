@@ -1,22 +1,22 @@
 ---
 layout: post
 date: 2026-12-21 12:30:00 -0800
-title: "Training a model with Tinker: the steps, the code, and why anyone can do this"
+title: "Training a model with Tinker"
 permalink: /post/training-a-model-with-tinker/
 description: "How I actually train and publish the NetConfig model on Thinking Machines' Tinker — no GPU of my own, $0 on the free tier, LoRA on Inkling 2 Mini — with the real training recipe, the publish steps, a starter repo, and the honest limits."
 tags: ["AI", "Networking", "Open source"]
 image: /assets/og/training-a-model-with-tinker.png
 ---
 
-This is the third post in this series. The [prework post](/post/building-a-purpose-built-small-model-the-prework/) laid out the plan, and the [YANG schema post](/post/teaching-a-small-model-the-yang-schema-and-benchmarking-it/) covered the data and the first benchmarks. This one is the part people ask me about most, and the part that turned out to be simplest: **how do you actually train the model, and then publish it?**
+I trained NetConfig from my laptop. A Python script ran on my machine, and [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/sdk-cheatsheet/index.md) ran the model on GPUs at Thinking Machines Lab. The runs I describe here cost me **$0** on the free tier.
 
-Short answer: I don't own a training GPU, I didn't rent one for this line of work, and the runs in this post cost **$0**. I train on [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/sdk-cheatsheet/index.md), the hosted training service from Thinking Machines Lab. My laptop runs a Python loop; Tinker's GPUs run the model. If you can write Python and make a JSONL file, you can do the same thing. This post walks through every step we took, with the real numbers and code, plus a small starter repo so you can copy the shape of it.
+The surprise came when I more than doubled the training set. The model trained on 105,406 records still held its own against one trained on 239,132. I’ll walk through how I trained, tested, and published both, building on the [original plan](/post/building-a-purpose-built-small-model-the-prework/) and the [YANG dataset](/post/teaching-a-small-model-the-yang-schema-and-benchmarking-it/).
 
 ## The pipeline, in one picture
 
 {% include diagrams/netconfig-publish-pipeline.html %}
 
-Notice where training sits: step 3 of 6, in the middle. It is neither the first thing nor the hard thing. The hard things are verified data before it (steps 1–2) and honest benchmarking after it (step 4). Training itself is a recipe you run.
+Training is step three. I spent most of my time on the steps around it, checking the labels before each run and comparing the results afterward.
 
 ## What Tinker actually is
 
@@ -129,7 +129,7 @@ checkpoint_path = training.save_state("netconfig-v1").result().path
 
 That's the "anyone can do this" part, honestly stated: the training code is about a page. The months of work in this project are in the dataset and the graders around that page.
 
-What a run looks like in practice: the v71 run — still our default — trained on a snapshot of 105,406 records in one epoch and its loss fell from 4.01 to 0.096. Later runs trained on much more data (141,884 records for v143; 195,635 for v270; the full 239,132-record final snapshot for v371). None of them clearly beat v71 on the full benchmark suite. That is one of the most useful findings in the project so far: **mixture composition is the lever, not scale.** A natural mixture at 2× the size made envelope discipline *worse*, not better. Bigger is a hypothesis, not a plan.
+In one pass over 105,406 records, v71’s loss fell from 4.01 to 0.096. I then trained v143 on 141,884 records, v270 on 195,635, and v371 on 239,132. None clearly beat v71 across the full benchmark suite. With the larger, naturally distributed dataset, the model actually got worse at following the required output format. That’s why I kept v71 as the default.
 
 ## Step 4: Bench before you publish
 
@@ -195,10 +195,10 @@ You do not need: a GPU, a Kubernetes cluster, a teacher model, or a budget. You 
 - **The free tier is rate-limited.** Runs pause and throttle; that's expected, not an error. Periodic checkpoints also expire (ours were set to 30 days), so download anything you care about.
 - **The adapter is not a standalone model.** It loads on top of the public Inkling 2 Mini base — and that base is large in bf16 (~53 GB), so local serving wants 32 GB+ RAM-class hardware. That's exactly why the demo samples the hosted checkpoints on Tinker instead.
 - **Schema-valid is not device-accepted** — repeated here because it's the caveat that matters most for networking. Closing that gap, with real device readback, is later work.
-- **More data did not beat a better mixture.** v71, trained on about 105k records, is still the default over checkpoints trained on more than twice that. Anyone who tells you scaling the dataset is the whole job hasn't run the second experiment.
+- **The mix of examples mattered.** Before adding more records, I’d check which tasks those records represent and which failures they might fix.
 
 ## What's next
 
-The longer arc is still **plans, not payloads**: the model proposes a small typed change plan, deterministic code validates it, and only then does anything approach a device. And the open question I'm now chasing is the opposite direction from v371 — how *small* a model can still configure a device correctly, down through 270M and 135M models that could plausibly run on the device itself. Those experiments are already humbling (a 135M adapter that learned to always ask for clarification, on every single case, is in the record too), and they'll get their own post.
+I want the model to propose a small, typed change plan that code can validate before it reaches a device. Now I’m testing how small that model can be. Could a 270M or 135M model run on the device itself? One 135M adapter found a way to avoid making a bad change. It asked for clarification on every single case.
 
-If you train something with this recipe, I'd genuinely like to hear what your version of "mixture is the lever" turns out to be.
+If you try this recipe, I’d love to hear which examples made the biggest difference in your runs.

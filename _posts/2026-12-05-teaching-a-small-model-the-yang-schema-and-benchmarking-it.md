@@ -8,15 +8,15 @@ tags: ["AI", "Networking", "Open source"]
 image: /assets/og/teaching-a-small-model-the-yang-schema-and-benchmarking-it.png
 ---
 
-This is a follow-up to my [prework post](/post/building-a-purpose-built-small-model-the-prework/), where I laid out the plan for a small, open model for network configuration. This round is about the layer underneath it: teaching a model the *schema* itself — the rules that decide whether a config is even valid.
+Can a model learn which settings a network device accepts by studying the rules that describe them? That was my first experiment after [sketching out the project](/post/building-a-purpose-built-small-model-the-prework/).
 
 ## The problem
 
-A large language model will happily generate a network config that looks perfect and is wrong. Wrong range, wrong type, a value the device would reject on sight. And until now there was no good test data to prove a generated config really works against the YANG schema — the formal model that describes every setting a device accepts. You can't scrape that data. It has to be made, and every label in it has to be earned.
+A generated configuration can look convincing even when a single value is out of range or has the wrong type. The IOS XE YANG schema spells out those constraints. I wanted a test set where I could trace every answer back to a specific rule.
 
 ## How the data is made
 
-So I generate the training data *from* the schema, not from examples found online:
+I used the schema itself to generate training examples. Here’s how it works.
 
 - **Facts come from the schema itself.** A tool called pyang extracts them from the native YANG modules for IOS XE 26.2.1 on the Catalyst 9300 family — every path, type, and range the device actually defines.
 - **Five task families.** Path-meaning (what does this schema path mean?), instance-validity (is this config valid?), state reconstruction (rebuild the state from a description), typed edits (change this value, correctly), and range satisfiability (can these constraints all hold at once?).
@@ -72,4 +72,4 @@ Schema-valid is not device-accepted. These scores grade schema- and spec-level j
 The corpus keeps growing; coverage of the schema is at 97.5% of paths and the remaining families are being worked through. The longer arc is what I call **plans, not payloads**: instead of the model emitting a finished config, it proposes a small typed change plan, and deterministic code validates that plan before anything touches a device. A model that can be checked is worth more than a model that merely sounds right — that was the bet in the prework post, and the numbers above are the first real evidence for it.
 
 
-Next in [NetConfig](/netconfig/) · [How four models chose recovery checks across 12 incidents](/post/netconfig-recovery-verification/)
+I also tested [how four models checked whether a network had recovered](/post/netconfig-recovery-verification/) across 12 simulated incidents.
