@@ -16,6 +16,6 @@ Away from the keyboard, I follow Arsenal, play board games, build Lego sets, and
 
 ## Work and community
 
-I'm an IEEE Senior Member and have served as a hackathon judge. You can browse my [work history](/experience/), [achievements](/achievements/), [talks I recommend](/talks/), and [tools I use](/uses/).
+I'm an IEEE Senior Member. I helped organize meetups for Mumbai.rb in Mumbai and 757.rb in Norfolk, Virginia. As a student at Old Dominion University, I organized hackathons for fellow students. Today I welcome [judging and reviewing invitations](/events/). You can browse my [work history](/experience/), [achievements](/achievements/), [talks I recommend](/talks/), and [tools I use](/uses/).
 
 Find me on [GitHub](https://github.com/aag1091-alt) or [LinkedIn](https://www.linkedin.com/in/aag1091/).

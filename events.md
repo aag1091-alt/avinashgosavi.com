@@ -1,9 +1,8 @@
 ---
-sitemap: false
 layout: default
-title: Conferences & Community
+title: Judging, reviewing and community
 permalink: /events/
-description: Conferences, hackathons and community events Avinash Gosavi has attended, hacked at, judged or mentored at, going back to RubyConf India 2013.
+description: Invite Avinash Gosavi to judge a hackathon or review research. See past, current and upcoming community events.
 ---
 
 {%- comment -%}
@@ -19,11 +18,12 @@ leaves Upcoming on time even before an editor flips its status in events.yml.
 {%- if e_end < ev_cutoff -%}{%- assign ended = ended | push: e -%}{%- else -%}{%- assign upcoming = upcoming | push: e -%}{%- endif -%}
 {%- endfor -%}
 {%- assign past = site.data.events | where: "status", "past" | concat: ended | sort: "date" | reverse -%}
-{%- assign confs = past | where: "role", "attended" -%}
-{%- assign hacks = past | where: "role", "hacker" -%}
 <div class="events-page">
-  <h1>Conferences &amp; Community</h1>
-  <p class="page-lede">I've been showing up to Ruby conferences since RubyConf India 2013 — {{ confs.size }} conferences and {{ hacks.size }} hackathons so far, plus regular SF Ruby and East Bay Ruby meetups (including the ones hosted at Cisco Meraki). Where I wrote up what I learned, it's linked — and my favorite recordings are on <a href="{{ '/talks/' | relative_url }}">talks worth watching</a>.</p>
+  <h1>Judging &amp; reviewing</h1>
+  <p class="page-lede">I welcome invitations to judge student hackathons and review research. I work on network automation, AI systems, and developer tools. <a href="{{ site.social_links.linkedin }}">Get in touch on LinkedIn</a>.</p>
+  <h2 id="current">Now</h2>
+  <p id="empty-current">Available for judging and reviewer invitations.</p>
+  <ul class="event-list" id="current-list"></ul>
 
   {% if upcoming.size > 0 %}
   <h2 id="upcoming">Upcoming</h2>
@@ -36,7 +36,8 @@ leaves Upcoming on time even before an editor flips its status in events.yml.
   <p>No upcoming events are scheduled at the moment.</p>
   {% endif %}
 
-  <h2 id="past">Past</h2>
+  <h2 id="past">Past events</h2>
+  <p>I judged HackUMass XIV and mentored teams at Cal Hacks 13.0. Earlier, I helped organize meetups for Mumbai.rb in Mumbai and 757.rb in Norfolk, Virginia. While studying at Old Dominion University, I organized hackathons for other ODU students.</p>
   <ul class="event-list" id="past-list">
     {% for e in past %}{% include event-row.html e=e %}{% endfor %}
   </ul>
@@ -58,6 +59,8 @@ leaves Upcoming on time even before an editor flips its status in events.yml.
     } else if (row.dataset.start <= today && today <= row.dataset.end) {
       var live = row.querySelector(".event-live");
       if (live) live.hidden = false;
+      document.getElementById("current-list").appendChild(row);
+      document.getElementById("empty-current").hidden = true;
     } else if (today < row.dataset.start) {
       /* Not started yet: say how far off it is ("tomorrow", "in 5 days"), by calendar days. */
       var s = row.dataset.start.split("-");
