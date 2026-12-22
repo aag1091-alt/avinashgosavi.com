@@ -16,7 +16,7 @@ Can an agent tell when it's safe to close a network ticket? Take a shift at a fe
 
 ## Four models, 12 incidents, 432 decisions
 
-<div class="table-scroll" markdown="1">
+<div class="table-scroll" tabindex="0" role="region" aria-label="NetConfig scores by model and stage" markdown="1">
 
 | Model | Overall | Diagnose | Respond | Verify recovery |
 |---|---:|---:|---:|---:|
