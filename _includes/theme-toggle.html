@@ -1,9 +1,9 @@
 <div class="theme-toggle" role="group" aria-label="Color theme">
-  <span class="theme-toggle-label">Sepia</span>
+  <button type="button" class="theme-toggle-label" data-theme="sepia">Sepia</button>
   <button type="button" class="theme-slider" role="switch" aria-checked="false" aria-label="Dark mode">
     <span class="theme-slider-thumb"></span>
   </button>
-  <span class="theme-toggle-label">Dark</span>
+  <button type="button" class="theme-toggle-label" data-theme="dark">Dark</button>
 </div>
 
 <script>
@@ -30,6 +30,10 @@
     var scheme = document.querySelector('meta[name="color-scheme"]');
     if (scheme) scheme.setAttribute('content', isDark ? 'dark' : 'light');
   }
+
+  SLIDER.parentNode.querySelectorAll('[data-theme]').forEach(function(button) {
+    button.addEventListener('click', function() { apply(button.dataset.theme); });
+  });
 
   var stored = getStored();
   if (stored === 'dark' || stored === 'sepia') {
