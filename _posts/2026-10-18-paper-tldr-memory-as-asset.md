@@ -13,9 +13,9 @@ image: /assets/og/paper-tldr-memory-as-asset.png
 
 **Paper:** Yanqi Pan, Qinghao Huang & Weihao Yang, [*Memory as Asset: From Agent-centric to Human-centric Memory Management*](https://arxiv.org/abs/2603.14212) (arXiv, March 2026)
 
-**One-line TL;DR:** the memory an AI keeps about you is designed today as the agent's internal resource; this paper argues it should be *your* asset — owned by you, shared only under your permissions, and able to grow over time.
+**TL;DR:** The authors argue that you should be able to take your memories from one assistant to another and decide what each one can see.
 
-This is the paper that reshaped [VaultMem](/series/#vaultmem). I found it while I was stuck on a vague feeling that something about agent memory was backwards, and it gave that feeling a name.
+If I switch assistants tomorrow, do I have to explain everything about myself all over again? That question changed how I thought about [VaultMem](/series/#vaultmem).
 
 ## The problem: agent-centric memory
 
@@ -43,7 +43,7 @@ Notably, the paper doesn't insist everything stays on your device. If a provider
 
 ## How it shaped what I built
 
-That last point is where VaultMem lives. I treat it as an implementation of the **first layer**: the platform stores your memories, but they're encrypted with a key only you hold, so the operator cryptographically can't read them. Everything in [the VaultMem series](/series/#vaultmem) — client-side encryption, encrypted search, [keeping PII away from the model provider](/post/vaultmem-part-3-pii-sanitizer/) — follows from taking "memory in hand" literally.
+I started with the first layer in [VaultMem](/series/#vaultmem). The storage backend gets encrypted data. Where you unlock it matters. If you run VaultMem locally, the data stays encrypted until it reaches your machine. Once you send text to a model, that's a separate privacy question. That's why I worked on [keeping PII away from the model provider](/post/vaultmem-part-3-pii-sanitizer/).
 
 ## Caveats worth knowing
 

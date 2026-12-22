@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "How daylog Keeps Your Diary Private (Even from Itself)"
+title: "How daylog searches an encrypted diary"
 permalink: /post/daylog-security-architecture/
 read_time: 8
 tags: ["Privacy", "Local-first"]
 image: /assets/og/daylog-security-architecture.png
-description: "How daylog, a voice diary, keeps entries and its semantic search index encrypted, with nothing leaving the device to answer a query."
+description: "How daylog encrypts entries and search vectors on disk, what the vault service reads in memory, and what happens when you request a summary."
 ---
 
 daylog is a voice diary. You open it, tap the mic, say what's on your mind, and it saves. You can search your entries semantically — type "frustrated" and it surfaces the day you wrote *"couldn't make progress, everything felt blocked"* even though that exact word never appears.
 
-That search working at all, while keeping your diary private, requires a few things to be true simultaneously: the content must be encrypted at rest, the search index must also be encrypted, and nothing should leave the device to answer a query. This post explains how each of those holds.
+The part I had to think through was the search index. I could encrypt every diary entry and still leave a second, searchable copy of its meaning on disk. Here's how I handled that in daylog.
 
 ---
 
@@ -20,7 +20,7 @@ The diagram traces a single entry from your mouth to disk, and back to your eyes
 
 {% include diagrams/daylog-entry-path.html %}
 
-Your words are readable on your device and readable back in your browser. Everything in between — transit, storage — is ciphertext. Notice the saving path says *"text + vector encrypted"*: the search index is encrypted too, not just the content. More on that below.
+HTTPS protects the entry on its way to the server. The vault service needs the text to build a search vector, then encrypts both together before saving them. That means I still have to trust the server while the vault is open.
 
 ---
 
@@ -51,7 +51,7 @@ This vector is how search finds relevant entries later. It is stored alongside t
 
 The entry object — text, classification, timestamp, and embedding vector — is serialised to JSON, compressed with zlib, and encrypted with AES-256-GCM using the master encryption key (MEK). The result is appended to a `.vmem` file on disk as `IV + length + ciphertext + GCM tag`.
 
-**The embedding is encrypted.** The search index — the thing that makes semantic search work — is not sitting in a plaintext index somewhere. It is inside the same ciphertext block as your diary entry. Nobody can search your vault without your key.
+**The embedding is encrypted too.** There isn't a separate plaintext index sitting next to the diary.
 
 ---
 
@@ -93,7 +93,7 @@ vaultmem stores entries at three granularity levels:
 - **COMPOSITE** — an auto-generated aggregation of related atoms. A weekly summary, or a cluster of entries about the same topic. Not yet used in daylog but the foundation is there.
 - **AFFINITY** — a detected standing pattern. If the vault notices you mention sleep problems every week, it could surface that as a persistent affinity. This is where it starts to feel less like a diary and more like a memory that knows you.
 
-Search queries all three tiers in priority order — AFFINITY first, then COMPOSITE, then ATOM — so a standing pattern surfaces above any individual entry that mentions the same thing.
+For now, daylog searches the individual entries. The other two levels describe what I'd like it to find once I start generating summaries and patterns.
 
 ---
 
@@ -106,11 +106,11 @@ When you tap **Summarise this day**, the browser's already-decrypted entries for
 08:30 PM: Good session, finally fixed that bug.
 ```
 
-Time + text for one day. No name, no metadata, nothing from other days. The summary is returned and displayed — it's never saved back into the vault.
+I send the time and text for that day. The app leaves out account details, but anything you wrote in the entry, including names, goes with it. The summary is displayed without being saved to the vault.
 
-Everything else — adding entries, browsing, searching — is vault-only. No external API. Summarise is the one feature that trades privacy for convenience, and it's a button you tap deliberately.
+Adding, browsing, and searching entries use the vault service. I only send the day's entries to Groq when you ask for a summary.
 
-If that trade-off isn't right for you, remove `GROK_API_KEY` from the Rails API config and everything else works unchanged.
+If you'd rather keep those entries off Groq, you can skip the summary and still search your diary.
 
 ---
 
@@ -128,12 +128,12 @@ If that trade-off isn't right for you, remove `GROK_API_KEY` from the Rails API 
 
 ## The short version
 
-- **Voice input**: transcribed on-device by Apple's neural engine. Nothing leaves your phone at this step.
+- **Voice input** uses browser speech recognition. [Where the audio is processed](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) depends on the browser and its settings.
 - **Saving**: entry is classified, embedded, then encrypted. Text and search vector hit disk together, both as ciphertext.
 - **Searching**: vault decrypts embeddings in RAM, runs cosine similarity, returns matching plaintext. No external API.
 - **Summarising**: sends that day's entries to Groq. Optional, explicit, one day at a time.
 
-The encrypted search index is the part most people don't expect. Normally if you want full-text or semantic search, you need a plaintext index somewhere — Elasticsearch, pgvector, whatever. vaultmem stores the vectors encrypted alongside the content, so you get semantic search without giving the index to anyone.
+The trade-off is how much work each search takes. I decrypt the vectors in memory and compare the query with every entry. That's fine for my diary. A much bigger vault would make me revisit that choice.
 
 ---
 

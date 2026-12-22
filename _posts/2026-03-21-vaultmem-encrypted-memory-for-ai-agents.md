@@ -7,14 +7,14 @@ series_order: 1
 read_time: 8
 tags: ["Agent memory", "Privacy"]
 image: /assets/og/vaultmem-encrypted-memory-for-ai-agents.png
-description: "Why I built VaultMem, an encrypted memory library for AI agents where the platform running the agent cryptographically cannot read what users store."
+description: "How I built VaultMem to keep memories encrypted in storage and searchable in an unlocked session."
 ---
 
-While building [Rena](/post/building-rena-ai-health-companion-gemini-live/) ([code](https://github.com/aag1091-alt/rena)) — a voice AI health agent I submitted for the Google Gemini Live Agent Challenge — I needed persistent memory. Something that could build a user profile from conversations across sessions and recall it the next time you speak to the agent. Libraries like mem0 or Zep would have worked fine for that use case.
+I wanted [Rena](/post/building-rena-ai-health-companion-gemini-live/) ([code](https://github.com/aag1091-alt/rena)) to remember what you'd told her the last time you spoke. Libraries like mem0 or Zep could handle that.
 
-But the more I thought about it, the more a different question started bothering me: what if I wanted a *truly* private agent — one where the platform running it genuinely cannot read my conversations? And beyond that, how do you store raw conversations as structured memory in the first place?
+Then I started wondering why I'd need access to your health history just to store it for you. Could I make those conversations searchable on your device and keep only encrypted data on the server?
 
-I couldn't find anything that answered both. So I spent a few days building it: a memory library for AI agents where the platform developer cryptographically **cannot read what the user stores**.
+I spent the next few days building a Python library to try it out.
 
 > **Install:** `pip install vaultmem` · **Code:** [github.com/aag1091-alt/vaultmem-sdk](https://github.com/aag1091-alt/vaultmem-sdk) · **Preprint:** [doi.org/10.5281/zenodo.19154079](https://doi.org/10.5281/zenodo.19154079)
 
@@ -22,11 +22,9 @@ I couldn't find anything that answered both. So I spent a few days building it: 
 
 ## The problem
 
-Every AI memory library I looked at — mem0, Zep, LangMem, Letta — stores user memories in plaintext on the platform's servers. The platform operator can read everything their users have ever told the agent. This isn't a privacy policy failure; it's a structural one. When the key lives with the operator, the guarantee lives with the operator.
+I kept coming back to one question. If someone had a copy of the database and access to every key on the server, could they read my memories?
 
-This matters more than it sounds. The deepest use case for persistent AI memory isn't task management — it's candor. An agent that remembers across sessions only becomes genuinely useful when you can be completely honest with it. A person working through a difficult decision. Someone with early-stage dementia building a longitudinal record of their life. A user who just wants their preferences remembered without those preferences living in a corporate database.
-
-For that to work, the privacy guarantee has to be mathematical, not a privacy policy.
+I'd be happy to have an assistant remember how I take my coffee. I'd think a lot harder before talking through a difficult decision with it. Who holds the key changes what I'm willing to share.
 
 ---
 
@@ -34,7 +32,7 @@ For that to work, the privacy guarantee has to be mathematical, not a privacy po
 
 While digging into how existing systems handle memory, I stumbled on a paper: [Memory as Asset](https://arxiv.org/abs/2603.14212) by Pan, Huang & Yang (2026) ([plain-language TL;DR](/post/paper-tldr-memory-as-asset/)). It formalizes something I'd been circling around informally — that personal memory isn't just data to be stored; it's an asset that belongs to the user, with ownership, permissions, and portability as first-class concerns.
 
-The paper defines a layered architecture. Layer 1 is personal storage: encrypted, user-owned, portable. Layer 2 is cross-session intelligence. Layer 3 is collaborative memory between agents. No existing library implements even Layer 1 with real cryptographic guarantees.
+The paper defines a layered architecture. Layer 1 is personal storage: encrypted, user-owned, portable. Layer 2 is cross-session intelligence. Layer 3 is collaborative memory between agents. I started with Layer 1.
 
 What the paper gave me more than anything was vocabulary. Before reading it, I was thinking vaguely about "storing conversations." After, I was thinking about episodic memory, semantic memory, significance decay, and granularity hierarchies. That shift changed what I built — instead of a simple key-value store with embeddings, VaultMem ended up with a proper memory model grounded in the framework. The paper became the specification.
 
@@ -42,9 +40,9 @@ What the paper gave me more than anything was vocabulary. Before reading it, I w
 
 ## What VaultMem is
 
-VaultMem is an embeddable Python library. A platform developer adds it as a dependency, and their users get encrypted, portable, private memory — without the developer being able to read it.
+VaultMem is a Python library you can embed in an app. In the setup I had in mind, the app unlocks the vault on the user's device and the server stores the encrypted files.
 
-The analogy I keep coming back to: VaultMem is to AI memory what 1Password is to credentials. The library doesn't know what it's storing. The platform receives opaque ciphertext it can store, back up, and serve back — but cannot decrypt.
+The running app can read the memories it retrieves. The storage service only sees encrypted vault data as long as it never gets the key or the plaintext.
 
 ```python
 from vaultmem import VaultSession, OllamaEmbedder
@@ -90,7 +88,7 @@ The Master Encryption Key (MEK) is generated once at vault creation and stored o
 
 {% include diagrams/vaultmem-envelope-encryption.html %}
 
-A platform developer who integrates VaultMem receives encrypted blobs from their users. They can store them, back them up, sync them — but they cannot read them. The math makes this true regardless of what their privacy policy says.
+Where you run that session matters. If you unlock the vault on a server you control, that server is inside the trust boundary.
 
 Two things I'm particularly happy with:
 
@@ -124,7 +122,7 @@ Frequency drives the first factor (with diminishing returns), recency drives the
 
 ## Three-tier retrieval — and why it matters
 
-The retrieval model searches AFFINITY → COMPOSITE → ATOM and re-ranks results globally. On factual queries this behaves identically to flat cosine search — no regression. On pattern queries it's a different story.
+The retrieval model searches AFFINITY → COMPOSITE → ATOM and then ranks the results together. I wanted to see whether that helped with questions about habits without hurting searches for specific events.
 
 I ran a benchmark to verify this. Three topic clusters (coffee habits, Python usage, exercise routine), each with one AFFINITY atom and five ATOM-granularity memories including a deliberately tricky **decoy**: an episodic memory containing the exact query keywords, designed to fool flat cosine.
 
@@ -137,7 +135,7 @@ For the query *"my morning coffee habits"*, flat cosine ranks the decoy atom fir
 | [MRR](/post/agent-memory-glossary/#mrr) (pattern queries) | 0.50 | **1.00** | **+0.50** |
 | MRR (specific queries) | 1.00 | 1.00 | 0.00 |
 
-Pattern queries: AFFINITY surfaced first every time. Specific queries: no regression. The significance weight isn't a heuristic — it's a correction for a systematic bias in pure cosine retrieval.
+In this small test the pattern came first on every habit query, and the scores on specific questions stayed the same. Eighteen handpicked memories were enough to show me how the ranking worked. I wanted a larger test before drawing a broader conclusion.
 
 ---
 
@@ -183,7 +181,7 @@ class MyEmbedder:
 
 ## The research angle
 
-The work turned into a paper. VaultMem is the first implementation of Layer 1 of the [Memory-as-Asset framework](https://arxiv.org/abs/2603.14212) — the paper I stumbled on during the initial research that ended up shaping the entire design. The paper formalizes the threat model, scores ten existing AI memory systems against a four-dimension privacy taxonomy (no prior system achieves all four properties simultaneously), and specifies the `.vmem` format as a portable standard.
+I wrote up the threat model, the file format, and a comparison of ten AI memory systems in a preprint. It describes how I implemented the personal storage layer of the [Memory-as-Asset framework](https://arxiv.org/abs/2603.14212).
 
 The preprint is live on Zenodo and I'm targeting ACM CCS 2026 for the full paper.
 

@@ -10,7 +10,7 @@ description: "Cleaning up after deprecating the first Catalyst Cloud Monitoring:
 
 We recently deprecated the initial version of Cisco Catalyst Cloud Monitoring. That means the code that drove it — onboarding flows, device-specific paths, integrations that only existed for those devices — needed to go.
 
-In the old world, this kind of cleanup almost never happens on schedule. It's not that people don't want to do it. It's that the cost is high: you're touching interconnected parts, there's real risk of breaking something unrelated, and the work has to fit around ongoing feature development. So it gets triaged below the line. Unused code paths don't disappear — they just quietly accumulate. Every engineer knows the feeling of working around code that should have been deleted six months ago.
+I know how this usually goes. You open a file to delete one thing and find three other places that depend on it. There's a feature to ship, so the cleanup waits. Six months later you're still working around code you meant to delete.
 
 This time was different.
 
@@ -20,7 +20,7 @@ I split the cleanup into 20-25 focused work streams. A few people helped with sp
 
 {% include diagrams/right-thing-fast-cycle.html %}
 
-The Meraki developer tools team's **jira-to-PR skill** made the pipeline from ticket to code review almost frictionless. I wasn't fighting process — I was just doing the work.
+I used the Meraki developer tools team's **jira-to-PR skill** to get each ticket ready for review. That saved time on every pass.
 
 That work is now fully deployed to production. No errors. The legacy load is gone.
 
@@ -28,21 +28,15 @@ That work is now fully deployed to production. No errors. The legacy load is gon
 
 Codex handled the mechanical side of each stream — finding the right call sites, generating the deletions, updating the ripple effects across the codebase. I've been here since inception, so I know this code well. That matters. A new person would have needed more time to build the mental model before they could trust what was being removed. My 4.5 years gave me the confidence to move fast without second-guessing.
 
-The way I verify is consistent: I do all my visual inspection in VS Code, diff by diff. When I wasn't sure what Codex had generated, I asked it to explain the change in plain terms. That became a reliable part of my review loop — not a crutch, just a check.
-
-*Takeaway: experience and AI compound. The codebase knowledge lets you set the right scope. Codex handles the execution. The combination is what made 2 weeks possible instead of 2 quarters.*
+I went through every diff in VS Code. When a deletion surprised me, I asked Codex to explain it in plain English, then checked that explanation against the code.
 
 ## The Shift I Keep Coming Back To
 
 What I used to put off, I now just do.
 
-Not because the work got trivial — the cleanup was real work, done the right way, with proper reviews and manual testing. But the overhead that used to make it not worth starting has collapsed. The cost of doing the right thing is now low enough that "we'll do it properly later" is no longer the default answer.
-
-That's the shift. You can do the right thing *and* do it fast. Not by cutting corners, but because the slow parts — finding call sites, writing boilerplate, generating consistent changes across files — aren't slow anymore.
+I still had to decide what was safe to remove, review each change, and test it by hand. The difference was how little time I spent finding the same pattern in yet another file.
 
 I'm writing less code than I used to. But I'm seeing more of my intentions land exactly as I wanted them to. That's a trade I'll take every time.
-
-I'm genuinely excited to see where this goes next.
 
 ---
 

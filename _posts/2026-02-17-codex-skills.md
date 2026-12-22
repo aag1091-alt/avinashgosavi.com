@@ -10,9 +10,7 @@ description: "How I stopped repeating the same instructions to my coding agent b
 
 *A follow-up to [I Fell in Love with Coding Again]({% post_url 2026-02-13-i-fell-in-love-with-coding-again %})*
 
-In that post I shared a simple workflow: know the system and ask precise questions, break tasks into steps, and use automation for the boring parts. What I didn't mention is how often I was *repeating* those same instructions. Once that pattern was clear, I started encoding it—that's when **Skills** in Codex became a big part of my day.
-
-Before diving in, it helps to be clear on the difference between the **agent** and a **skill**, and when to use which.
+I left something out of that post. Every time I asked Codex to create a Jira ticket, I had to explain our template, the fields we use, and where the ticket goes. After a few rounds of pasting the same instructions, I put them in a skill.
 
 ---
 
@@ -30,7 +28,7 @@ Before diving in, it helps to be clear on the difference between the **agent** a
 
 ## What I Actually Use Skills For
 
-Most of my skills are **local, day-to-day**—things that used to be manual or a wall of prompts. Two big buckets:
+I started with two chores I do almost every day.
 
 ### 1. Jira: From a few details to a real ticket
 
@@ -40,7 +38,7 @@ I give Codex a short description and maybe a doc link. The skill:
 - Sets the **fields** we care about: type, priority, board, assignee, labels, etc.
 - Creates the ticket and attaches it to the right board, assigned to the right team.
 
-**Before:** Copy template, fill fields, attach, assign. **After:** "Create a Jira ticket for &lt;brief description&gt;" and the skill does the rest. Huge reduction in busywork.
+Now I give it a short description and a link to the relevant doc. The template stays in one place.
 
 ### 2. Git: Housekeeping as a single flow
 
@@ -59,7 +57,7 @@ I can still run the small skills individually (e.g. "just create a commit messag
 
 ### 3. Next: Codebase-specific skills
 
-I'm now turning **recurring codebase prompts** into skills: "how we add a new API route," "how we update the schema and migrations," "how we add a component to the design system." Same idea—capture the steps and templates once, then invoke with a short prompt. That's the direction I want to expand: more repo-specific skills so my usual prompts become reliable, repeatable workflows.
+The next ones on my list are specific to our codebase. Where do we register an API route? Which files change with a migration? What goes into a new design system component? Those are instructions I'd like everyone on the team to be able to reuse.
 
 ---
 
@@ -95,7 +93,7 @@ Codex only *requires* a `SKILL.md` with **frontmatter** (`name`, `description`) 
 ```yaml
 ---
 name: skill-name
-description: One clear sentence: what this skill does and when Codex should use it.
+description: "One clear sentence describing what this skill does and when Codex should use it."
 ---
 ```
 
@@ -123,7 +121,7 @@ You don't need every section for every skill—use what fits. For a tiny skill, 
 ```markdown
 ---
 name: my-skill-name
-description: [What it does and when to use it. Codex uses this to select the skill.]
+description: "What the skill does and when to use it."
 ---
 
 # My Skill Name
@@ -204,7 +202,7 @@ Useful skills don't have to be perfect on day one. I've had the best results by:
 - Using it in real work, noting what's wrong or missing.
 - Refining the steps and templates over a few sessions—often while having a coffee.
 
-So: **agent** for open-ended work, **skill** for repeatable workflows. Start with day-to-day pain (tickets, git, one codebase task), use a simple framework to create and refine skills, and let them improve over multiple iterations. That's how skills have become one of the most useful parts of my setup—and how you can make them yours too.
+My favorite way to improve a skill is to wait until I have to correct it. If I'm going to make the same correction on the next ticket, it belongs in the skill.
 
 ---
 

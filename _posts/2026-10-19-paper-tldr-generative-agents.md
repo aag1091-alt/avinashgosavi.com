@@ -12,17 +12,17 @@ image: /assets/og/paper-tldr-generative-agents.png
 
 **Paper:** Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang & Michael S. Bernstein (Stanford, Google Research, Google DeepMind), [*Generative Agents: Interactive Simulacra of Human Behavior*](https://arxiv.org/abs/2304.03442) (UIST 2023)
 
-**One-line TL;DR:** Give an LLM a running log of everything it observes, a way to score which memories matter right now, and a habit of periodically writing down higher-level conclusions — and simulated characters start to behave believably over days, not just single replies.
+**TL;DR:** One character planned a Valentine's Day party. Word spread around town and five guests showed up. How did they remember to go?
 
 ## The setup
 
 The authors built **Smallville**, a small sandbox town populated by 25 characters. Each one is driven by an LLM (gpt-3.5-turbo in the paper) and starts from a single paragraph describing who they are: job, relationships, habits. From there the characters wake up, go to work, chat, form opinions of each other and make plans — all generated, step by step, by the model.
 
-The interesting part isn't the town. It's the memory design that keeps each character consistent over time, which the paper splits into three pieces: a **memory stream**, **reflection** and **planning**.
+I wanted to see how an invitation made it from a conversation into someone's plans. The paper breaks that down into three parts.
 
 ## 1. The memory stream
 
-Every character keeps a **memory stream**: a plain list of memories, each written in natural language with a creation time and a "last accessed" time. The basic memories are **observations** — things the character perceived, such as (to give an illustrative example) "a neighbor is watering the garden."
+Each character keeps a **memory stream**, a list of short notes like "a neighbor is watering the garden." Each note records when the character first noticed it and when they last used it.
 
 The stream grows far too large to fit into a prompt, so each time a character needs to act, it retrieves only the most useful memories. Each memory gets three scores:
 
@@ -55,7 +55,7 @@ To keep behavior coherent across a day, each character drafts a rough plan (abou
 ## Why it matters for builders
 
 1. **Rank memories on more than similarity.** Recency + importance + relevance is a simple, readable scoring rule, and variations of it show up across agent memory systems. [VaultMem](/post/vaultmem-encrypted-memory-for-ai-agents/), for example, re-ranks on cosine similarity plus a significance score that decays over time.
-2. **Store conclusions, not just events.** Reflections are cheap summaries the agent can retrieve later, and keeping links back to the source memories makes them auditable.
+2. **Keep the evidence behind a conclusion.** If an agent says a neighbor cares about research, I want to see the observations that led it there. Maybe she just likes a quiet place to read.
 3. **Memory and planning are the same store.** Writing plans into the memory stream means "what am I doing next?" is answered by the same retrieval as "what happened?"
 
 ## Honest caveats

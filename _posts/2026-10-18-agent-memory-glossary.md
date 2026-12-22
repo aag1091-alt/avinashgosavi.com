@@ -8,11 +8,11 @@ tags: ["Agent memory", "Explainers"]
 image: /assets/og/agent-memory-glossary.png
 ---
 
-The vocabulary around AI agent memory borrows from neuroscience, databases, search and cryptography all at once, which makes it easy to talk past each other. This is a working glossary — short, plain definitions, with links to where each idea shows up in my own projects. I'll keep adding to it.
+I kept running into the same words while building VaultMem and Attractor. Some came from neuroscience, others from databases and search. Here's what I mean when I use them.
 
 ## Kinds of memory
 
-**Context window (working memory).** What the model can see right now: the prompt, the recent conversation and anything retrieved for this turn. Fast and precise, but limited in size and gone when the session ends. Everything else on this list exists because of that limit.
+**Context window (working memory).** How much the model can take into account at once. The instructions, conversation, and any memories you add to the prompt all take up space.
 {: #context-window .glossary-term}
 
 **Episodic memory.** Specific events: *what happened, when, with whom.* "On Tuesday you said the demo slipped to Friday." In [VaultMem](/post/vaultmem-encrypted-memory-for-ai-agents/) these are one of the memory types the agent can store and retrieve.
@@ -38,7 +38,7 @@ The vocabulary around AI agent memory borrows from neuroscience, databases, sear
 **Semantic search.** Finding memories by meaning instead of exact words: embed the query, then return the stored memories whose embeddings are closest.
 {: #semantic-search .glossary-term}
 
-**Top-k retrieval.** Returning the *k* closest matches (say, the top 10) and putting them into the context window. Simple and effective; also where most retrieval mistakes start.
+**Top-k retrieval.** Keep the *k* highest-ranked results. With *k* set to 10, an entry in eleventh place won't make it into the prompt.
 {: #top-k-retrieval .glossary-term}
 
 **Retrieval-augmented generation (RAG).** Search first, then write: fetch the passages most relevant to the input and have the model generate its answer from them, instead of relying only on what's stored in its weights. The term comes from a 2020 paper that also showed you can update what the system knows by swapping the search index — see the [RAG TL;DR](/post/paper-tldr-retrieval-augmented-generation/).
@@ -73,7 +73,7 @@ The vocabulary around AI agent memory borrows from neuroscience, databases, sear
 **Decay (forgetting).** Letting memories that are never used fade in importance, so old noise doesn't crowd out what matters. Forgetting is a feature.
 {: #decay .glossary-term}
 
-**Event time vs. write time.** Two different timestamps for one memory: when the thing happened, and when it was saved. A photo from 2019 imported today should come back for "what did I do in 2019?", not for "what did I add today?". [VaultMem Part 2](/post/vaultmem-part-2-multimodal-temporal-backends/#temporal-search) keeps them as separate fields (`captured_at` and `created_at`) for exactly this reason.
+**Event time vs. write time.** Two different timestamps for one memory: when the thing happened, and when it was saved. A photo from 2019 imported today can answer both “What did I do in 2019?” and “What did I add today?” Each question uses a different timestamp. [VaultMem Part 2](/post/vaultmem-part-2-multimodal-temporal-backends/#temporal-search) keeps them as separate fields (`captured_at` and `created_at`) for exactly this reason.
 {: #event-time .glossary-term}
 
 **Versioned facts (temporal state).** Keeping every value a fact has had — "lives in Boston", then "lives in Seattle" — as a list of versions linked to where each came from, instead of overwriting the old one. The newest version answers "where does she live?", while the older ones still answer "where did she live before?". The [TEM paper](https://www.emergentmind.com/papers/2610.21900) adds one more step: older versions are marked as historical before the model sees them, and the authors report that this label alone gave large gains on questions about repeatedly updated facts.
@@ -98,10 +98,10 @@ The vocabulary around AI agent memory borrows from neuroscience, databases, sear
 
 ## Measuring it
 
-**Recall@k.** Of the questions asked, how often the right memory appears somewhere in the top *k* results. Measures "did we find it at all."
+**Recall@k.** The fraction of all relevant items that appear in the first *k* results. If four entries answer my question and two make the top ten, my recall@10 is 50%.
 {: #recall-at-k .glossary-term}
 
-**MRR (mean reciprocal rank).** Rewards putting the right memory near the top: 1 if it's first, ½ if second, ⅓ if third, averaged over all questions.
+**MRR (mean reciprocal rank).** Look at the first relevant result for each question. Score 1 for first place, ½ for second, ⅓ for third, and zero for no match. Average those scores across the questions.
 {: #mrr .glossary-term}
 
 **LoCoMo.** A benchmark of very long, multi-session conversations with questions across single-hop, multi-hop, temporal, open-domain and adversarial categories. See the [LoCoMo TL;DR](/post/paper-tldr-locomo-long-term-memory-benchmark/).

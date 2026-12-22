@@ -12,11 +12,11 @@ image: /assets/og/paper-tldr-memgpt.png
 
 **Paper:** Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica & Joseph E. Gonzalez (UC Berkeley), [*MemGPT: Towards LLMs as Operating Systems*](https://arxiv.org/abs/2310.08560) (arXiv, 2023)
 
-**One-line TL;DR:** Instead of waiting for bigger context windows, MemGPT treats the prompt like a computer's RAM and lets the model itself move information between that small fast space and larger external storage, using function calls.
+**TL;DR:** MemGPT lets the model decide what to keep in the prompt and what to look up later.
 
 ## The problem
 
-An LLM can only "see" what fits in its context window. Long chats and big document collections don't fit, so something has to decide what stays in view. Operating systems solved a version of this decades ago: programs act as if they have lots of memory, while the OS quietly pages data between fast RAM and slower disk. The paper calls its version **virtual context management**.
+If you mentioned your hometown six chats ago, how does an assistant find it today? Keeping every message in the prompt only works until the prompt fills up. MemGPT borrows an idea from operating systems. Keep a small working set handy and fetch the rest as needed. The authors call this **virtual context management**.
 
 ## How it works
 
@@ -35,7 +35,7 @@ MemGPT splits memory into two places.
 
 {% include diagrams/memgpt-virtual-context.html %}
 
-The clever part is who moves things around: **the model does**. Its output is parsed as function calls (search recall, write to archival, edit working context), and the results are fed back in. A few mechanics make this work:
+The model can search old messages, save a note or edit its scratchpad. It calls a function and gets the result back in the prompt. Here's what happens as the conversation grows.
 
 - **Memory pressure warnings.** When the prompt gets close to full (the paper's example uses 70%), the system adds a warning so the model can save what matters before it's lost.
 - **Eviction with summaries.** When the prompt is full, a chunk of the oldest messages is evicted and folded into the running summary. Evicted messages aren't deleted — they stay in recall storage.
@@ -53,7 +53,7 @@ Two settings, each with a "can it really remember?" task:
 
 1. **Memory can be a set of tools, not just a bigger prompt.** Giving the model explicit read/write/search functions makes memory something you can inspect and log.
 2. **Separate "always in view" from "look it up."** A small working context of key facts plus searchable history is a pattern that shows up again and again in agent memory designs.
-3. **Plan for overflow.** Warning before the window fills, and summarizing instead of silently truncating, is a simple idea worth copying.
+3. **Plan for overflow.** I'd log what gets summarized when the prompt fills up. If the assistant forgets my hometown, I can check whether the summary dropped it or the search missed it.
 
 ## Honest caveats
 

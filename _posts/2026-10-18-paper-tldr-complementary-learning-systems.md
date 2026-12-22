@@ -13,7 +13,7 @@ image: /assets/og/paper-tldr-complementary-learning-systems.png
 
 **Paper:** McClelland, McNaughton & O'Reilly, [*Why there are complementary learning systems in the hippocampus and neocortex*](https://doi.org/10.1037/0033-295X.102.3.419), Psychological Review (1995)
 
-**One-line TL;DR:** the brain learns with two systems on purpose — a fast one that grabs specific experiences and a slow one that gradually extracts general knowledge — because a single system can't do both without wrecking what it already knows.
+**TL;DR:** Remembering what happened at Tuesday's meeting is different from learning how our meetings usually go. The authors argue that the brain uses a fast learner for the first and a slow one for the second.
 
 It's a 1995 psychology paper, and it's one of the most useful things I've read about designing memory for AI agents.
 
@@ -38,9 +38,9 @@ The paper backs this with evidence from people with hippocampal damage, who stru
 
 ## Why it matters for AI agents
 
-Read with agents in mind, the paper is basically a design doc:
+Here's how I'd apply that idea to an agent.
 
-1. **Keep an episodic store separate from the model.** Fine-tuning a model on every conversation is the "learn fast in shared weights" mistake. A separate, fast-writing memory — a log or vector store of specific events — is the hippocampus.
+1. **Keep a log of individual events.** If I tell an agent we moved Tuesday's meeting, it can save that change right away. I don't need to retrain the model.
 2. **Consolidate on a schedule, not on every write.** Periodically summarize or distill many episodes into durable facts and preferences, mixing in what's already known instead of overwriting it.
 3. **Let memories change over time.** Things that keep getting recalled should get stronger; one-off details can fade. A store that treats every memory as equally permanent forever is missing half the design.
 

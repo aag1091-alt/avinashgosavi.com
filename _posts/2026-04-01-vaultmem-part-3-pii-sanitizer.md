@@ -8,7 +8,7 @@ series_order: 3
 read_time: 8
 tags: ["Agent memory", "Privacy"]
 image: /assets/og/vaultmem-part-3-pii-sanitizer.png
-description: "VaultMem v0.3: a PII sanitizer that keeps personal details away from the LLM provider — the gap that encryption at rest doesn't close."
+description: "How I mask personal details before sending a prompt to a model, and what a lowercase name taught me about pseudonyms."
 ---
 
 [Part 1](/post/vaultmem-encrypted-memory-for-ai-agents/) covered the core encryption model. [Part 2](/post/vaultmem-part-2-multimodal-temporal-backends/) covered multi-modal ingestion and pluggable backends. This post covers v0.3.x — a new layer of privacy that addresses a problem encryption at rest cannot solve.
@@ -19,9 +19,9 @@ description: "VaultMem v0.3: a PII sanitizer that keeps personal details away fr
 
 ## The gap encryption at rest doesn't close
 
-VaultMem stores every memory atom encrypted with AES-256-GCM. Your passphrase never leaves your device. The platform operator cryptographically cannot read your vault. The threat model comes from the Memory-as-Asset framework (Pan, Huang & Yang, [arXiv:2603.14212](https://arxiv.org/abs/2603.14212); [plain-language TL;DR](/post/paper-tldr-memory-as-asset/)): memory is a personal asset, not a platform resource.
+I built VaultMem around the idea that you should control your own memories ([Memory as Asset](https://arxiv.org/abs/2603.14212), [plain-language TL;DR](/post/paper-tldr-memory-as-asset/)). In a local session, your device holds the key and the storage service gets encrypted files.
 
-But there is a second exposure point I hadn't fully addressed: the moment you decrypt a memory and inject it into an LLM prompt.
+Then I looked at the prompt I was about to send to a hosted model.
 
 Say your vault contains:
 
@@ -30,9 +30,7 @@ I met Sarah Chen at the NeurIPS conference. She works on ML infra at Google.
 My accountant James Park can be reached at james@parkaccounting.com.
 ```
 
-When you ask your assistant "what do I know about Sarah?", VaultMem retrieves those memories, decrypts them, and sends them as context to the LLM provider — Groq, OpenAI, Anthropic, whoever you're using. At that point, Sarah's name, her employer, and James's email address are all sitting in plaintext in an HTTP request to a third-party cloud.
-
-Encryption at rest doesn't help here. The data is decrypted before it goes out the door.
+Ask “What do I know about Sarah?” and the app retrieves those memories. If I put them straight into the prompt, the model provider gets Sarah's name, her employer, and James's email address.
 
 ---
 
@@ -66,9 +64,9 @@ I met Jordan at the NeurIPS conference. She works on ML infra at Globex.
 My accountant Casey can be reached at [EMAIL_1].
 ```
 
-It reasons about this correctly, responds naturally, and VaultMem restores the real values client-side before the answer is shown to the user.
+When the answer comes back, VaultMem swaps the pseudonyms for the original values on the client.
 
-The provider never sees the real names, companies, or contact details.
+This only works for details the sanitizer catches. I run it on both the question and the retrieved text.
 
 {% include diagrams/vaultmem-sanitizer-round-trip.html %}
 
@@ -134,7 +132,7 @@ The same release fixed two spaCy-specific label mismatches: spaCy reports organi
 
 ## A subtle bug: case-insensitive deduplication
 
-During testing I hit a bug that's easy to miss until you actually run the system with real queries.
+I managed to turn one person into two just by typing her name in lowercase.
 
 The memory stored `"Sarah Chen"` (title case). The user asked `"who is sarah chen?"` (lowercase). Presidio detected `"sarah chen"` as a PERSON — but the forward map looked it up with an exact string match. `"sarah chen" != "Sarah Chen"`, so it was treated as a new entity and assigned a fresh pseudonym: Casey.
 
@@ -157,9 +155,9 @@ def _assign(self, real: str, entity_type: str) -> str:
 
 The Sanitizer addresses what leaves your device. It doesn't address what the LLM infers or reconstructs. If your memory says "I grew up two blocks from the Eiffel Tower", stripping names doesn't prevent the LLM from inferring something about where you're from.
 
-The complete solution is TEE-based inference — running the model inside a trusted execution environment so the provider's infrastructure never sees plaintext at all. That's the direction the research is heading (see the arXiv paper above), but it's not production-ready for general-purpose models yet.
+I'd also like to explore running inference inside a trusted execution environment. That would change where the model processes the prompt and what infrastructure I'd have to trust.
 
-PII stripping is the practical near-term answer. It's not perfect, but it meaningfully shrinks the surface area of personal data your LLM provider sees on every query.
+For now I treat the sanitizer as a way to send fewer personal details. I still have to decide whether the rest of the story is safe to share.
 
 ---
 

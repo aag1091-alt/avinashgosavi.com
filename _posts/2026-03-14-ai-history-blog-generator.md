@@ -8,9 +8,9 @@ image: /assets/og/ai-history-blog-generator.png
 description: "Building an agent that turns any historical topic into a Jekyll blog, milestone by milestone, using local models through Ollama."
 ---
 
-I was curious how AI had evolved over the years — not just the big headline moments but the smaller steps in between that actually moved things forward. I wanted something I could browse casually, not a research paper or a Wikipedia rabbit hole. Just a clean walkthrough: milestone by milestone, a bit of context, who was involved, when it happened.
+I wanted to read about the history of AI a little at a time. Pick a year, see what happened, find out who was involved, and follow the next interesting thread.
 
-I couldn't find exactly that, so I started building it. Around the same time I was also exploring what local models could actually do — running Ollama, trying different models, seeing how far you could get without sending everything to an API. That combination clicked: use a local model to do the writing, keep costs low, and let it run as long as needed. And somewhere while putting that together I thought — wait, this doesn't have to be about AI. It could be about anything with a history. That's how [AI History Blog Generator](https://github.com/aag1091-alt/AI-History-Blog-Generator) came about — an autonomous agent that turns any historical topic into a fully-functioning Jekyll blog, one milestone at a time.
+I was already playing with Ollama, so I tried having a local model write up one milestone at a time. Somewhere along the way I thought, wait, what happens if I give it the Golden Gate Bridge instead? That's how I ended up with [AI History Blog Generator](https://github.com/aag1091-alt/AI-History-Blog-Generator).
 
 **Live examples:**
 - Default (AI history): [aag1091-alt.github.io/AI-History-Blog](https://aag1091-alt.github.io/AI-History-Blog/)
@@ -43,7 +43,7 @@ Each post goes through a four-stage LangGraph pipeline:
 
 **Milestone selection** uses Claude (or OpenAI as fallback) via API — this is the "thinking" layer that picks what to write about. **Post writing** is entirely local via Ollama, so you're not paying per token for every paragraph.
 
-Before any of this starts, the agent checks two things to avoid covering the same ground twice: an exact slug match against `state.json`, and a semantic check — if the proposed milestone shares >40% keyword overlap with something already written in the same year, it's rejected and a different one is picked.
+Before writing, the agent checks `state.json` for the same slug. It also skips a milestone if more than 40% of its keywords overlap with another entry from the same year.
 
 ---
 
@@ -75,7 +75,7 @@ Here's how the models I tested compare on RAM footprint and post quality:
 
 ## Try It Yourself
 
-You'll need [Ollama](https://ollama.com) running locally and an Anthropic API key. The model is local so the only API cost is milestone selection (one call per post).
+I run [Ollama](https://ollama.com) locally and use an Anthropic API key for planning and milestone selection. The longer job, writing each post, runs on my machine.
 
 ```bash
 # 1. Clone and install
@@ -109,7 +109,7 @@ The `--new` command clones a Jekyll template (layouts, CSS, dark/light theme, er
 
 ## What Surprised Me
 
-The self-critique loop was the most interesting part to build. Early versions would occasionally write posts with no dates, or refer to people without naming them, or include made-up Wikipedia URLs. The critique node catches all of that with Pydantic-enforced checks and sends the post back for a rewrite with a specific list of issues. Most posts pass on the first try; the rewrite loop rarely triggers more than once.
+My favorite part to build was the rewrite loop. Early drafts sometimes left out dates, referred to people without naming them, or made up Wikipedia URLs. The critique step returns a list of issues in a format I validate with Pydantic. Most drafts needed at most one rewrite in my tests. I still wouldn't trust a date or a link without checking the source.
 
 The other thing that exceeded my expectations was the image pipeline. Wikimedia Commons has an enormous archive, and the relevance filtering (matching image title keywords against the milestone title) produces surprisingly good results. The NSFW filter — checking filenames, metadata restrictions, and category labels — has never let anything through in my testing.
 

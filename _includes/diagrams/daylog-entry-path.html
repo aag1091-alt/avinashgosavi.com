@@ -1,7 +1,7 @@
 <figure class="diagram">
 <svg viewBox="0 0 336 432" role="img" aria-labelledby="dl-path-title dl-path-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="dl-path-title">How a daylog entry travels to disk and back</title>
-  <desc id="dl-path-desc">Saving goes down five layers and reading comes back up the same layers. You speak, for example "went for a run today". The browser transcribes it on-device, so nothing is sent yet. HTTPS carries it encrypted in transit by TLS. The vault embeds the entry and encrypts text and vector together with AES-256-GCM using your key; when reading, it decrypts with your key only, in memory, not logged. On disk the entry is stored as ciphertext such as 7f3a a4c8 e12d, unreadable. Reading reverses the path: the vault decrypts, HTTPS carries it back, the browser shows plain text and you see it.</desc>
+  <desc id="dl-path-desc">Saving goes down five layers and reading comes back up the same layers. You speak, for example "went for a run today". The browser receives a transcript from speech recognition. HTTPS carries it encrypted in transit by TLS. The vault embeds the entry and encrypts text and vector together with AES-256-GCM using your key; when reading, it decrypts with your key only, in memory, not logged. On disk the entry is stored as ciphertext such as 7f3a a4c8 e12d, unreadable. Reading reverses the path: the vault decrypts, HTTPS carries it back, the browser shows plain text and you see it.</desc>
   <defs>
     <marker id="dl-path-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
@@ -18,7 +18,7 @@
 
   <rect class="dg-box" x="44" y="108" width="248" height="54" rx="8"/>
   <text class="dg-strong" x="168" y="130" text-anchor="middle">Browser</text>
-  <text class="dg-note" x="168" y="151" text-anchor="middle">transcribed on-device · plain text</text>
+  <text class="dg-note" x="168" y="151" text-anchor="middle">transcript · plain text</text>
 
   <rect class="dg-box dg-muted" x="44" y="184" width="248" height="54" rx="8"/>
   <text class="dg-strong" x="168" y="206" text-anchor="middle">HTTPS</text>
@@ -34,5 +34,5 @@
   <text class="dg-note dg-mono" x="168" y="393" text-anchor="middle">7f3a·a4c8·e12d·…</text>
   <text class="dg-note" x="168" y="411" text-anchor="middle">text + vector encrypted</text>
 </svg>
-<figcaption>Readable only at the top two layers. In transit and on disk it's ciphertext, and only the vault, with your key, turns it back into words.</figcaption>
+<figcaption>The browser and the unlocked vault service can read the entry. It travels over HTTPS and stays encrypted on disk.</figcaption>
 </figure>

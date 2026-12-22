@@ -21,7 +21,7 @@ I didn't start with papers. I started building, got stuck, and went looking for 
 
 [*Neural networks and physical systems with emergent collective computational abilities*](https://www.pnas.org/doi/10.1073/pnas.79.8.2554) · PNAS · [Full TL;DR](/post/paper-tldr-hopfield-1982/)
 
-**TL;DR:** Wire up simple on/off neurons with symmetric connections and the network gets an "energy" that can only go down as it updates. Stored memories sit at the bottoms of valleys in that landscape. Give it a partial or noisy pattern and it slides downhill into the full memory. You don't look memories up by key — you fall into them.
+**TL;DR:** Start with a noisy pattern and update one neuron at a time. If you're close enough to a stored pattern, the network can fill in the missing pieces.
 
 **What I took from it:** this was the "oh" moment behind [Attractor](/post/attractor-memory-engine/). Recall from partial cues feels much closer to how I actually remember things than a database lookup does.
 
@@ -29,9 +29,9 @@ I didn't start with papers. I started building, got stuck, and went looking for 
 
 [*Hopfield Networks is All You Need*](https://arxiv.org/abs/2008.02217) · arXiv · [Full TL;DR](/post/paper-tldr-hopfield-networks-is-all-you-need/)
 
-**TL;DR:** A "modern" Hopfield network with continuous states can store exponentially many patterns and usually retrieves one in a single step. And that single update step is mathematically the same operation as transformer attention.
+**TL;DR:** A modern Hopfield network can retrieve a well-separated pattern in a single step. You can write that update as dot-product attention.
 
-**What I took from it:** the 1982 idea isn't a museum piece — it's sitting inside every LLM. That made me take attractor-style retrieval seriously as a design for agent memory, not just a curiosity.
+**What I took from it:** I knew attention from transformers. Seeing the same math turn up here made me want to try associative recall in an agent.
 
 ## 3. McClelland, McNaughton & O'Reilly (1995) — two learners, not one
 
@@ -45,7 +45,7 @@ I didn't start with papers. I started building, got stuck, and went looking for 
 
 [*Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*](https://arxiv.org/abs/1908.10084) · arXiv · [Full TL;DR](/post/paper-tldr-sentence-bert/)
 
-**TL;DR:** Plain BERT has to compare sentences two at a time, which is painfully slow for search. Training it in a "siamese" setup gives every sentence its own embedding you can compare with cosine similarity, so finding the closest match among thousands takes seconds instead of hours.
+**TL;DR:** Sentence-BERT encodes each sentence once. You can then compare the vectors without running BERT again for every pair.
 
 **What I took from it:** the unglamorous workhorse. The sentence-transformers models behind semantic search in Attractor, VaultMem and [daylog](/post/daylog-security-architecture/) all come from this line of work.
 
@@ -61,13 +61,13 @@ I didn't start with papers. I started building, got stuck, and went looking for 
 
 [*Memory as Asset: From Agent-centric to Human-centric Memory Management*](https://arxiv.org/abs/2603.14212) · arXiv · [Full TL;DR](/post/paper-tldr-memory-as-asset/)
 
-**TL;DR:** Argues that agent memory today is built for the agent rather than the person, and proposes treating the memory an AI keeps about you as an asset you own, share under your own permissions, and grow over time.
+**TL;DR:** If I switch assistants, I should be able to take my history with me and choose which parts to share.
 
 **What I took from it:** this one reshaped [VaultMem](/series/#vaultmem) entirely. It gave words to the feeling that an agent's memory of your life shouldn't be readable by whoever runs the agent. VaultMem ended up implementing its first layer.
 
 ## What ties them together
 
-Reading these in a row, I keep landing on the same picture: good memory is **found by meaning and context**, **changes over time**, and **belongs to the person it's about**. Most systems today nail the first, ignore the second, and get the third backwards.
+I keep coming back to three questions when I work on VaultMem. Can I find a memory if I use different words? What happens when a fact changes? And can I take my memories with me if I switch tools?
 
 All six live on my [papershelf](/research/#papershelf) with the rest of what I'm reading. If any of the vocabulary here is new, the [agent memory glossary](/post/agent-memory-glossary/) has short definitions. If there's a paper on memory or agents you think I should read next, I'd genuinely love to hear about it.
 

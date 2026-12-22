@@ -8,9 +8,9 @@ image: /assets/og/live-audio-transcription-whisper.png
 description: "Near real-time audio transcription on my own server with faster-whisper — no third-party APIs — and the open-source service I extracted from daylog."
 ---
 
-While building daylog — a private voice diary app — I needed a way to transcribe audio from a phone in near real-time, running entirely on my own server. No OpenAI API, no Google, no third-party services. Just a microphone, a chunk of audio, and text back.
+The first five seconds of my voice diary transcribed just fine. The next five came back blank. I spent an embarrassing amount of time looking at Whisper before I looked at the audio I was sending it.
 
-Here's how I built it, what I learned, and the open-source service I extracted from it.
+I was building daylog and wanted live transcription from my phone using a server I controlled. Here's what went wrong and how I turned the fix into a small service.
 
 ---
 
@@ -20,7 +20,7 @@ The browser's [MediaRecorder API](https://developer.mozilla.org/en-US/docs/Web/A
 
 The tricky parts:
 
-1. **WebM chunks are not standalone files.** The first chunk from `MediaRecorder` contains the WebM file header. Every subsequent chunk is raw audio data with no header. If you send chunk #2 to ffmpeg on its own, it can't decode it — it has no context for what codec, sample rate, or format to expect. I spent an embarrassing amount of time debugging silent transcriptions before I found this.
+1. **WebM chunks are not standalone files.** The first chunk from `MediaRecorder` contains the WebM file header. Every subsequent chunk is raw audio data with no header. If you send chunk #2 to ffmpeg on its own, it can't decode it — it has no context for what codec, sample rate, or format to expect.
 
 2. **Whisper is slow on CPU.** The original `openai-whisper` package uses PyTorch and takes 15–30 seconds to transcribe a 5-second chunk on a shared CPU VM. That's not a live transcription experience — that's watching paint dry.
 
@@ -54,7 +54,7 @@ recorder.ondataavailable = async (e) => {
 
 {% include diagrams/whisper-webm-chunks.html %}
 
-The trade-off: each request sends more data than the last. For a 60-second recording with 5-second chunks, the last request sends all 60 seconds. Acceptable for a personal tool, worth optimising for production.
+The catch is how much audio I keep sending. For a minute of speech in five-second chunks, I send 5 seconds, then 10, then 15, all the way to 60. That's 390 seconds of audio for a one-minute recording. I'd change that before using it for long meetings.
 
 ### Whisper performance
 
@@ -94,7 +94,7 @@ file: <audio file>
 → { "transcript": "what you said" }
 ```
 
-That's it. No auth, no database, no state. Drop it behind your existing API or deploy it standalone.
+The endpoint doesn't handle authentication. I put it behind an API that does.
 
 The full `main.py` is under 60 lines:
 
@@ -132,7 +132,7 @@ fly launch --name my-transcribe-service
 fly deploy --local-only
 ```
 
-Total cost: **$0/month** on Fly's free tier (1 shared-cpu-1x VM). The 1GB RAM config handles the model (~150MB for tiny + runtime overhead) with room to spare.
+I paid **$0/month** for this test on my account. Check [Fly's current pricing](https://docs.fly.io/about/pricing) before deploying. I used one `shared-cpu-1x` machine with 1 GB of RAM.
 
 ---
 
@@ -152,15 +152,15 @@ For a live transcription experience `tiny` is the right call. The accuracy is go
 
 ## What I ended up doing instead
 
-After shipping this for daylog, I replaced it with the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) — `webkitSpeechRecognition` on iOS Safari uses Apple's on-device neural engine. Results are truly instant, word-by-word as you speak, and nothing leaves the device.
+I later switched daylog to the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API). On my iPhone I could watch the words appear as I spoke. That tells me how fast it felt. It doesn't tell me [where the browser processed the audio](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition).
 
 But the server-side approach is still the right choice when:
 - You need it to work in non-Safari browsers
-- Privacy requires avoiding Google's servers (Chrome's Web Speech API sends audio to Google)
+- You need to choose exactly which server processes the audio
 - You're building a native app without browser APIs
 - You want to run a different language model or fine-tune for a specific domain
 
-The service is sitting open-source on GitHub if you want to use it. Swap in `base` or `small` for better accuracy, or point it at a GPU and `large-v3` for near-perfect transcription.
+If you try the service, I'd start with `tiny` and a few recordings of your own. Listen for names and technical terms, then compare the same clips with `base` or `small`.
 
 ---
 

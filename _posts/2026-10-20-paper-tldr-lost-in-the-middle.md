@@ -12,11 +12,11 @@ image: /assets/og/paper-tldr-lost-in-the-middle.png
 
 **Paper:** Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni & Percy Liang (Stanford, UC Berkeley, Samaya AI), [*Lost in the Middle: How Language Models Use Long Contexts*](https://arxiv.org/abs/2307.03172v3) (arXiv, 2023)
 
-**One-line TL;DR:** Give a model a long prompt with one useful passage in it, and how well it answers depends on *where* that passage sits: best at the very start or very end, noticeably worse in the middle — even for models built for long contexts.
+**TL;DR:** In these tests, models often missed an answer in the middle of a long prompt even when they could find it at either end.
 
 ## The question
 
-Retrieval-augmented generation and agent memory both work the same way at the last step: fetch some passages, paste them into the prompt, and hope the model reads them. Bigger context windows make it tempting to paste in more. This paper asks a simple question first: does the model actually use everything in a long prompt equally well?
+Say my search returns 20 passages and the tenth one has the answer. The search worked. Would the model give me a better answer if I moved that passage to the top?
 
 ## How they tested it
 
@@ -39,7 +39,7 @@ They ran open models (MPT-30B-Instruct, LongChat-13B) and API models (GPT-3.5-Tu
 
 ## Why it matters for builders
 
-1. **Order is part of retrieval.** Ranking isn't just about *which* passages make the cut but *where* they land. Putting the best matches first (and not burying them under weaker ones) is cheap and directly addresses this. A [re-ranking](/post/agent-memory-glossary/#re-ranking) pass earns its keep here.
+1. **Look at the final prompt.** After [re-ranking](/post/agent-memory-glossary/#re-ranking), where did the strongest match actually end up? I'd try moving it to the top and compare answers.
 2. **Fewer, better passages beat more passages.** The case study suggests a tighter [top-k](/post/agent-memory-glossary/#top-k-retrieval) can be nearly as accurate and a lot cheaper. It also connects to the idea of [sufficient evidence](/post/agent-memory-glossary/#sufficient-evidence): the goal is enough context, not all of it.
 3. **Test position, not just recall.** A memory system can retrieve the right fact and still fail if the fact lands mid-prompt. Benchmarks like [LoCoMo](/post/paper-tldr-locomo-long-term-memory-benchmark/) measure the end answer; this paper's trick of moving the gold passage around is an easy extra check to run on your own pipeline.
 4. **Keep the important stuff at the edges.** Designs like [MemGPT](/post/paper-tldr-memgpt/) keep a small, always-visible working context near the top of the prompt. This paper is one reason that kind of layout makes sense.

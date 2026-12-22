@@ -12,11 +12,11 @@ image: /assets/og/paper-tldr-retrieval-augmented-generation.png
 
 **Paper:** Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel & Douwe Kiela (Facebook AI Research, University College London, New York University), [*Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401v4) (arXiv, 2020; revised 2021)
 
-**One-line TL;DR:** Instead of hoping a language model memorized the right fact, give it a search step: look up a few relevant Wikipedia passages, generate the answer from them, and train the search and the writer together.
+**TL;DR:** The authors trained a model to search Wikipedia and write an answer using the passages it found.
 
 ## The question
 
-By 2020, large language models clearly stored a lot of facts in their weights. But the paper points out the downsides: that knowledge is hard to expand or revise, the model can't show where an answer came from, and it can hallucinate. Earlier hybrid models that paired a language model with a retriever (REALM and ORQA) had only been tried on *extractive* question answering — pulling answer spans out of passages rather than writing new text. This paper asks whether one general recipe can combine the two: a model that retrieves documents *and* generates free-form answers, fine-tuned end to end for many different tasks.
+My favorite experiment in this paper is the one where the authors swap out Wikipedia. Ask who's in office and the answer can change depending on which year's index you use. The model stays the same.
 
 ## How it works
 
@@ -47,8 +47,8 @@ One practical shortcut: only the query encoder and the generator are trained. Th
 ## Why it matters for builders
 
 1. **It's the template most "chat with your docs" systems still follow.** Embed chunks, search by meaning, paste the top results into the prompt, generate. Agent memory systems do the same thing with memories instead of Wikipedia pages — the [glossary's "Storing and finding memories" section](/post/agent-memory-glossary/#storing-and-finding-memories) walks through each piece.
-2. **Updating knowledge is a data problem, not a training problem.** The hot-swap experiment is the cleanest argument for keeping facts outside the weights: if something changes, you change the index. The same idea is why memory systems store facts with timestamps and [versions](/post/agent-memory-glossary/#versioned-facts) rather than hoping the model "knows" the latest.
-3. **Provenance comes for free.** Because the answer is conditioned on specific passages, you can show where it came from — useful for debugging and for trust.
+2. **Keep changing facts easy to update.** If someone moves, I'd [keep a date on both addresses](/post/agent-memory-glossary/#versioned-facts). That way I can answer "Where do you live?" and "Where did you live last year?"
+3. **Check the sources.** I can inspect the passages the model saw. I still have to check whether they support the answer it gave me.
 4. **Retrieval quality still caps everything.** The retriever here is learned only through the final answer, and the paper reports it can fail badly (see caveats). Later work in this series picks up from there: [Lost in the Middle](/post/paper-tldr-lost-in-the-middle/) shows that even good passages help less when they land mid-prompt, and [MemGPT](/post/paper-tldr-memgpt/) treats the context window as something to manage rather than fill.
 
 ## Honest caveats

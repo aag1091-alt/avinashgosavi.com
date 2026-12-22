@@ -13,9 +13,9 @@ image: /assets/og/paper-tldr-locomo-long-term-memory-benchmark.png
 
 **Paper:** Maharana et al., [*Evaluating Very Long-Term Conversational Memory of LLM Agents*](https://arxiv.org/abs/2402.17753) (ACL 2024)
 
-**One-line TL;DR:** LoCoMo is a benchmark of very long, multi-session conversations with questions that probe whether a system really remembers — and even strong long-context models and retrieval setups fall well short of people on it.
+**TL;DR:** LoCoMo tests what an assistant remembers across months of conversation. Some questions need a single detail. Others need clues from several different chats.
 
-If you're building memory for an agent, this is the paper that keeps you honest.
+Say I mention moving to Norfolk in one chat and starting a new job in another. If I ask whether I moved before I started the job, the assistant needs both dates.
 
 ## What's in the benchmark
 
@@ -37,7 +37,7 @@ Even with long context windows or [retrieval-augmented generation](/post/paper-t
 
 ## How I used it
 
-When I built [VaultMem](/series/#vaultmem), my first benchmark was 18 synthetic memories I wrote myself. It looked great — which was the problem. LoCoMo gave me a test I didn't design. [On a sample of its questions](/post/vaultmem-part-2-multimodal-temporal-backends/), retrieval was strong for single-hop facts and weakest for multi-hop, which needs pieces that weren't individually asked about. That's a retrieval problem before it's a model problem, and it changed what I worked on next.
+My first test for [VaultMem](/series/#vaultmem) used 18 memories I'd written myself. It did well. I wanted to see what happened when somebody else wrote the questions. [On a sample of LoCoMo questions](/post/vaultmem-part-2-multimodal-temporal-backends/), VaultMem did best when it had to find one fact. It struggled most when it had to find several clues. If the search only turns up the move, there's no way to tell which came first.
 
 ## The takeaway for builders
 

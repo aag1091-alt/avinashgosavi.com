@@ -11,7 +11,7 @@ image: /assets/og/vaultmem-part-2-multimodal-temporal-backends.png
 description: "VaultMem v0.2: multi-modal memory, temporal search, pluggable storage backends, and a first evaluation against the LoCoMo benchmark."
 ---
 
-[Part 1](/post/vaultmem-encrypted-memory-for-ai-agents/) covered why I built VaultMem, how the encryption works, and the core memory model. This post covers what came next in v0.2.0 and v0.2.1 — the parts that took the library from a solid foundation to something that can handle real-world agent use cases: multi-modal memory ingestion, time-aware retrieval, production-grade storage backends, O(log N) ANN search, and a pluggable query normalizer.
+Say I import a photo from a 2019 trip today. If I ask my agent what I did in 2019, will it find the photo? That question gets at two things I wanted after [Part 1](/post/vaultmem-encrypted-memory-for-ai-agents/). The vault needed to handle more than text, and it needed to know when something happened.
 
 > **Install:** `pip install vaultmem` · **Code:** [github.com/aag1091-alt/vaultmem-sdk](https://github.com/aag1091-alt/vaultmem-sdk) · **Live demo:** [vaultmem-demo.streamlit.app](https://vaultmem-demo.streamlit.app)
 
@@ -19,7 +19,7 @@ description: "VaultMem v0.2: multi-modal memory, temporal search, pluggable stor
 
 ## Multi-modal memory
 
-Text-only memory is a significant limitation for a personal AI agent. The moments that matter most — a photo from a trip, a voice note recorded mid-commute, a scanned medical document — aren't text.
+I started with the things I already had on my phone, like photos, voice notes, and scans.
 
 VaultMem v0.2.0 added `add_media()`, which ingests an image, audio file, PDF, or video and stores it as a fully encrypted memory atom. The raw bytes go into `vault/media/{uuid}.enc` (AES-256-GCM, same key architecture as text atoms). The extracted content becomes the searchable atom.
 
@@ -78,7 +78,7 @@ This required two new timestamp fields on `MemoryObject`:
 - `created_at` — when the atom was written to the vault (set automatically, immutable)
 - `captured_at` — when the real-world event happened (set manually or from EXIF/metadata)
 
-These are deliberately separate. A photo taken in 2019 but added to the vault today has `captured_at` in 2019 and `created_at` today. The distinction matters for any use case involving retroactive journaling or importing old media.
+For that trip photo, `captured_at` points to 2019 and `created_at` points to today.
 
 ### Browse by time window
 
@@ -169,7 +169,7 @@ migrate_vault(
 
 At small scale, exact cosine search over all atoms in RAM is fine. At 10,000 atoms it becomes the bottleneck — the benchmark showed ~148ms per query, all of it in the embedding comparison loop.
 
-`HNSWVectorIndex` wraps [hnswlib](https://github.com/nmslib/hnswlib) and plugs into the same `VectorIndex` ABC. The HNSW graph is built incrementally as atoms are added and serialized encrypted to `vault/vector_index.hnsw.enc` on flush. At session open it's loaded once into RAM. Search then runs in O(log N):
+`HNSWVectorIndex` wraps [hnswlib](https://github.com/nmslib/hnswlib) and plugs into the same `VectorIndex` ABC. The HNSW graph is built incrementally as atoms are added and serialized encrypted to `vault/vector_index.hnsw.enc` on flush. At session open it's loaded once into RAM. Here's how the approximate search compared with scanning every atom in my tests.
 
 | Atoms | Exact cosine | HNSW |
 |-------|:------------:|:----:|
@@ -189,7 +189,7 @@ pip install "vaultmem[ann]"   # hnswlib
 
 A subtler problem surfaced while building the [interactive demo](https://vaultmem-demo.streamlit.app): the question framing users naturally type — "What do I know about Sarah Chen?" — dilutes the embedding. A bag-of-words or hash-projection embedder assigns equal weight to "what", "do", "i", "know", "about" and "Sarah", "Chen". The meaningful terms are swamped by question scaffolding.
 
-Sentence-transformers handle this natively through attention — they learn that "Sarah Chen" carries the semantic weight in the sentence. But not every deployment uses a 22M-parameter ML model.
+A sentence transformer can learn which words matter in context. I also wanted something that worked with a simpler embedder.
 
 v0.2.1 introduced a `QueryNormalizer` Protocol:
 
@@ -253,7 +253,7 @@ VaultMem has three data classes, set at vault creation:
 | `MEDICAL` | Health data | 128 MiB + mlock | 0.002 | ~12 months |
 | `ARCHIVAL` | Long-term records | 64 MiB | 0.0007 | ~3 years |
 
-`MEDICAL` doubles the Argon2id memory cost, making brute-force twice as expensive. `ARCHIVAL` slows the significance decay so memories stay surfaced for years rather than months — appropriate for journals, legal records, or anything you want to last.
+`MEDICAL` doubles the memory setting for Argon2id. `ARCHIVAL` slows the drop in a memory's significance score, which is useful if you want an old journal entry to keep turning up in searches.
 
 ```python
 VaultSession.create("./health_vault", passphrase, owner="alice", data_class="MEDICAL")
@@ -282,7 +282,7 @@ Multi-hop is the hardest — it requires reasoning across atoms that weren't ind
 
 The fastest way to see all of this in action is the [live demo](https://vaultmem-demo.streamlit.app). It runs a pre-seeded vault with 36 memories across all four types — enough variety to demonstrate the retrieval model without you having to type anything first.
 
-Every retrieved result shows its relevancy score, memory type, and retrieval tier. The right panel shows the raw encrypted bytes of `current.vmem` and `current.atoms` — what the platform operator actually sees. Each browser tab gets an isolated vault; your data can't be seen by or contaminated by other visitors.
+Each result shows its score, type, and retrieval tier. The panel on the right shows the encrypted vault files. This is a hosted demo, so I recommend sticking to the sample memories and using made-up queries.
 
 Some things worth trying:
 

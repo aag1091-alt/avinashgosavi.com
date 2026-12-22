@@ -12,11 +12,11 @@ image: /assets/og/paper-tldr-hnsw.png
 
 **Paper:** Yu. A. Malkov & D. A. Yashunin, [*Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs*](https://arxiv.org/abs/1603.09320) (arXiv, first posted March 2016; later published in IEEE Transactions on Pattern Analysis and Machine Intelligence, [DOI 10.1109/TPAMI.2018.2889473](https://doi.org/10.1109/TPAMI.2018.2889473))
 
-**One-line TL;DR:** Stack a few neighbor graphs on top of each other — sparse ones with long jumps at the top, a dense one with every item at the bottom — and you can find the closest vectors to a query by hopping down the stack instead of checking everything.
+**TL;DR:** HNSW takes long jumps to get near the right group of vectors, then follows shorter links to find close matches. It can miss a match, but it saves a lot of comparisons.
 
 ## The question
 
-Every memory or [RAG](/post/agent-memory-glossary/#rag) system eventually asks the same thing: *which stored [embeddings](/post/agent-memory-glossary/#embedding) are closest to this query vector?* Checking every vector works, but the cost grows linearly with the collection. Exact shortcuts like k-d trees stop helping once vectors have hundreds of dimensions. So practical systems use *approximate* nearest neighbor (ANN) search: accept that you'll occasionally miss a true neighbor, and measure how often you don't with [recall](/post/agent-memory-glossary/#recall-at-k).
+With a few hundred memories in VaultMem, I can compare a query against every stored [embedding](/post/agent-memory-glossary/#embedding). Double the collection and I've doubled the work. At some point it makes sense to try approximate nearest neighbor search. For a [RAG](/post/agent-memory-glossary/#rag) system, I'd compare the results with an exact search and measure [recall](/post/agent-memory-glossary/#recall-at-k). How many of the closest matches did I get back?
 
 One family of ANN methods builds a *proximity graph* — each item linked to its near neighbors — and searches by greedily walking toward the query. The authors' own earlier method, Navigable Small World (NSW), did this but had two problems: search cost grew faster than logarithmically as the data grew, and on low-dimensional or tightly clustered data the greedy walk could get stuck in a "false" local minimum. HNSW is their fix.
 
@@ -31,7 +31,7 @@ The paper describes the idea as a [skip list](https://en.wikipedia.org/wiki/Skip
 
 {% include diagrams/hnsw-layered-search.html %}
 
-The knobs the paper discusses are few: `M` (links per item; it suggests roughly 5–48, higher for high-recall or high-dimensional data), `efConstruction` (build quality) and `ef` (search effort). The graph links cost roughly 60–450 bytes per item on top of the vectors themselves.
+I'd start by adjusting `ef`. You can change it for each search. The other two settings, `M` and `efConstruction`, affect how you build the graph. The authors estimate the links alone take about 60–450 bytes per item.
 
 ## What they found
 

@@ -9,25 +9,21 @@ image: /assets/og/vaultmem-your-ai-agent-shouldnt-read-your-diary.png
 description: "A plain-language case for AI memory the platform can't read: if your assistant remembers your life, who else gets to see it?"
 ---
 
-Imagine you have a personal AI assistant. Over months, you tell it everything — your health worries, your relationship friction, your career anxieties, the habits you're trying to break. It remembers. It helps.
+Say you keep a diary and use an AI assistant to look back through it. You ask when your migraines got worse. It remembers a conversation about a medication change months ago.
 
-Now ask yourself: who else can read that?
+That's useful. But who else can read that entry?
 
-The honest answer, with every AI memory product that exists today, is: the company running it.
+It depends on where the diary is unlocked and who has the key.
 
 ---
 
 ## The problem isn't the AI. It's where the memory lives.
 
-When you use an AI agent with persistent memory — whether that's a health companion, a journaling assistant, a personal coach, or a productivity tool — your conversations get stored somewhere. That "somewhere" is a server owned by the platform. And the platform can read it.
+If I build an app that saves your entries as plain text in my database, I can read them. Encrypting that database still leaves me with access if my server has the key.
 
-This is true even when there's a privacy policy. A privacy policy is a promise. It can be broken, subpoenaed, acquired, or quietly changed. A cryptographic guarantee cannot.
+I wanted to be able to store a backup for you without being able to open it myself.
 
-I spent a few weeks building something that fixes this at the foundation:
-
-**[VaultMem](https://github.com/aag1091-alt/vaultmem-sdk)** — a Python library that gives AI agents encrypted, persistent, portable memory where the platform operator mathematically cannot read what users store.
-
-Not "we promise not to look." Not "we anonymize your data." The key never leaves your session. The math makes it true regardless of what the policy says.
+That's why I built **[VaultMem](https://github.com/aag1091-alt/vaultmem-sdk)**, a Python library for storing and searching encrypted memories.
 
 ---
 
@@ -35,14 +31,14 @@ Not "we promise not to look." Not "we anonymize your data." The key never leaves
 
 Say you're building a personal health AI — the kind of agent a person with a chronic condition might use to track symptoms, medications, and how they're feeling day to day.
 
-Without VaultMem, your architecture probably looks like this:
+Here's how a simple version might work.
 
 - User tells agent "my migraines have been worse since I started the new medication"
 - Agent stores that in a database you control
 - You — the developer — can query that database
-- So can anyone who compromises it, or a legal subpoena, or your future acquirer
+- Anyone who gets a copy of that plaintext database can read the same entry
 
-With VaultMem, it looks like this:
+Here's how I'd set it up with VaultMem on Alice's device.
 
 ```python
 from vaultmem import VaultSession, LocalEmbedder
@@ -56,7 +52,7 @@ with VaultSession.open("./alice_vault", passphrase="alice_secret",
     results = s.search("recent health concerns", top_k=3)
 ```
 
-You — the developer — receive an encrypted blob you cannot open. Alice holds the key. Her memories are hers.
+Alice unlocks her diary on her device. My storage server gets an encrypted copy. If her assistant sends an entry to a hosted model, that provider can still see what she sends. That's a separate decision.
 
 {% include diagrams/vaultmem-who-can-read.html %}
 
@@ -92,7 +88,7 @@ This is a work in progress. The library is usable and the core is solid, but I'm
 
 **Try the interactive demo** (no install needed): [vaultmem-demo.streamlit.app](https://vaultmem-demo.streamlit.app)
 
-It runs a pre-seeded vault with 36 example memories and shows you both sides — what you see (meaningful memories retrieved by your question) and what the platform sees (encrypted bytes that reveal nothing).
+Try asking about the 36 sample memories. You can compare what the app retrieves with the encrypted bytes it saves. Keep your own diary entries out of the hosted demo.
 
 **Install the SDK:**
 ```bash

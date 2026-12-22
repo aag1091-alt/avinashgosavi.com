@@ -8,7 +8,7 @@ image: /assets/og/building-your-website-with-jekyll-and-github-pages.png
 description: "A practical guide to building a personal site with Jekyll and GitHub Pages using an AI-assisted editor: what to ask for, what to configure, where to read more."
 ---
 
-A static site on Jekyll + GitHub Pages is fast, free to host, and works great with an AI-assisted editor. This post assumes you're using something like Cursor, Codex, or Copilot to generate most of the code—so we'll focus on **what to ask for**, **what to configure**, and **where to read more** instead of typing everything by hand.
+This blog runs on Jekyll and GitHub Pages. If you're building your own, I'd start with one post. Get it working locally, publish it, and check the links on the live site. You can do the rest a piece at a time with Cursor, Codex, or Copilot.
 
 ---
 
@@ -56,7 +56,7 @@ That gives you a repo with `_config.yml`, `_layouts`, `_includes`, `_posts`, and
 
 ## 3. Themes and Styling
 
-**Out of the box:** Jekyll doesn’t ship a “default theme” in the same way in Jekyll 4; you use a gem-based theme or your own CSS. Gem themes (e.g. Minimal Mistakes) give you a full look and many options; your AI can help you override a single layout or add a custom CSS variable.
+A theme gem gives you layouts and styles you can override. For this blog I wanted control over the colors, right down to the code samples.
 
 **Custom look:** If you’re building your own (like a simple blog with one `assets/css/style.css`), you can ask for:
 
@@ -92,7 +92,7 @@ read_time: 4
 
 {% include diagrams/jekyll-pages-deploy.html %}
 
-**Docs (use these instead of re-explaining everything):**
+**GitHub's guides**
 
 - [GitHub Pages: Configuring a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
 - [Securing your GitHub Pages site with HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
@@ -113,8 +113,8 @@ read_time: 4
 
 ## Summary
 
-Use your AI to scaffold a minimal Jekyll site, then refine with prompts about config, themes, and content. Rely on **official Jekyll and GitHub docs** for deep dives; use this post as a map to *what* to configure and *what* to ask for so you spend less time on boilerplate and more on content and design.
+Before you call it done, open a post directly on your live domain. Click back to the homepage, check that the stylesheet loaded, and open the RSS feed. If everything works locally but the links break online, check `baseurl` first.
 
 **Further reading:** [Jekyll docs](https://jekyllrb.com/docs/), [GitHub Pages docs](https://docs.github.com/en/pages), [Liquid](https://shopify.github.io/liquid/).
 
-*This site runs on the same setup — the [changelog](/changelog/) lists what's changed on it lately. For a Jekyll blog that an agent writes for you, see [AI History Blog Generator]({% post_url 2026-03-14-ai-history-blog-generator %}). And if you catch yourself pasting the same instructions into your coding agent every time, [Codex Skills: Baking Your Workflow Into the Tool]({% post_url 2026-02-17-codex-skills %}) covers turning them into reusable skills.*
+*For a Jekyll blog that an agent writes for you, see [AI History Blog Generator]({% post_url 2026-03-14-ai-history-blog-generator %}). And if you catch yourself pasting the same instructions into your coding agent every time, [Codex Skills: Baking Your Workflow Into the Tool]({% post_url 2026-02-17-codex-skills %}) covers turning them into reusable skills.*

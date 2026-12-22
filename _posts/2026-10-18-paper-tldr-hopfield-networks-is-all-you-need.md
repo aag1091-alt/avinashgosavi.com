@@ -13,7 +13,7 @@ image: /assets/og/paper-tldr-hopfield-networks-is-all-you-need.png
 
 **Paper:** Ramsauer, Schäfl, Lehner et al., [*Hopfield Networks is All You Need*](https://arxiv.org/abs/2008.02217) (2020)
 
-**One-line TL;DR:** a continuous version of the 1982 Hopfield network can store exponentially many memories, usually retrieves one in a single step — and that single step is exactly the attention operation inside every transformer.
+**TL;DR:** The update in a modern Hopfield network can be written as dot-product attention. In the example below, one update is enough to recover all 64 bits.
 
 This is the paper that made me stop thinking of Hopfield networks as history. Here's the idea in plain language, plus a tiny demo you can run.
 
@@ -43,7 +43,7 @@ Now look at transformer attention:
 output = V · softmax(Kᵀ · q / √d)
 ```
 
-Set the **query** `q` to the current state, use the stored patterns as both **keys** `K` and **values** `V`, and pick `β = 1/√d`. It's the same equation. Every attention head in an LLM is doing a one-step associative memory lookup: compare the query against everything stored, softmax the similarities, return a weighted blend that's usually dominated by the best match.
+Use the current state as the **query** `q`, the stored patterns as both **keys** `K` and **values** `V`, and set `β = 1/√d`. Now the equations match. The query gives each pattern a score, softmax turns those scores into weights, and the result is a weighted average of the patterns.
 
 The paper goes further, showing how different heads and layers behave like different retrieval regimes — some settle on one memory, some average over many — but the core equivalence is the part that stuck with me.
 
@@ -74,7 +74,7 @@ print("overlap before:", int(noisy @ target), "/", d)       # 14 / 64
 print("overlap after: ", int(np.sign(out) @ target), "/", d) # 64 / 64
 ```
 
-One step takes a pattern that's only loosely related to the target back to a perfect copy. The softmax weights tell the story: about 0.97 on the right memory and crumbs on the rest — exactly what an attention map looks like.
+I flipped 25 of the 64 bits. After one update, taking the sign of each number gives me all 64 original bits back. That's one run with a fixed seed. Try changing the seed or flipping a few more bits.
 
 {% include diagrams/modern-hopfield-one-step.html %}
 

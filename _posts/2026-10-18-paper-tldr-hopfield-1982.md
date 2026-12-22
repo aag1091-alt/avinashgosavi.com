@@ -13,9 +13,9 @@ image: /assets/og/paper-tldr-hopfield-1982.png
 
 **Paper:** J. J. Hopfield, [*Neural networks and physical systems with emergent collective computational abilities*](https://www.pnas.org/doi/10.1073/pnas.79.8.2554), PNAS 79(8), 1982
 
-**One-line TL;DR:** connect lots of simple on/off neurons with symmetric weights and the network gets an energy that only goes down as it runs — so stored memories become stable valleys, and a partial or noisy cue rolls downhill into the full memory.
+**TL;DR:** Give a Hopfield network a noisy version of a pattern it has stored. By updating one neuron at a time, it can recover the original.
 
-Almost everything I've built around memory started here. It's also one of the most readable classic papers I know: five pages, very little math, a physicist explaining computation.
+I like how much Hopfield gets across in five pages. You can see the idea at work with a few lines of Python.
 
 ## The setup
 
@@ -28,7 +28,7 @@ Almost everything I've built around memory started here. It's also one of the mo
 
 Hopfield's move was to define an **energy** for the whole network's state and show that, with symmetric weights and one-at-a-time updates, every update either lowers the energy or leaves it unchanged. The network can't cycle forever; it has to settle.
 
-Stored patterns sit at the bottoms of valleys in that energy landscape. Start anywhere nearby — a corrupted photo, half a phone number — and the network slides down into the nearest stored memory. That's **content-addressable memory**: you retrieve by *what* you remember, not by *where* it's stored. It's also robust: knock out some neurons or connections and recall still mostly works.
+Think of the network's energy as a landscape. A memory can sit at the bottom of a valley. Start partway up the slope and the network can settle back into that memory. Start in another valley and you can end up somewhere else, even at a pattern you never stored.
 
 {% include diagrams/hopfield-store-recall.html %}
 
@@ -72,7 +72,7 @@ print(round(energy(noisy), 1), round(energy(out), 1))     # -8.6 -> -50.5
 - **Spurious memories.** The landscape also grows valleys nobody stored — blends of real memories — and a cue can get stuck in one.
 - **Similar memories interfere.** Patterns that overlap a lot blur into each other.
 
-Those limits are exactly what the 2020 follow-up fixes: [modern Hopfield networks](/post/paper-tldr-hopfield-networks-is-all-you-need/) sharpen the valleys so capacity grows exponentially — and their update turns out to be transformer attention.
+The [modern Hopfield network](/post/paper-tldr-hopfield-networks-is-all-you-need/) takes a different approach. It can store many more patterns if they're well separated. The part that surprised me was the connection to attention.
 
 ## Why it still matters to me
 

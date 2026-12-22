@@ -5,12 +5,12 @@ permalink: /post/attractor-memory-engine/
 read_time: 7
 tags: ["Agent memory", "Research"]
 image: /assets/og/attractor-memory-engine.png
-description: "Attractor, a memory engine inspired by how brains remember — Hopfield-style retrieval by partial cues and context instead of keys or nearest neighbors."
+description: "Why I built Attractor to search by topic and session as well as meaning, and what I want to try with Hopfield networks."
 ---
 
-I've been thinking about memory — not human memory, but how machines store and retrieve it. Most systems today are either key-value stores (fast, exact, dumb) or vector databases (semantic, but still just nearest-neighbour). Neither of them works the way a brain does.
+If I ask “Why did we change the way we handle auth?”, I probably have a particular refactor in mind. A search for similar text might find every conversation we've ever had about login.
 
-So I started building something different. I called it **Attractor**.
+I wanted to give the search a little more context. That's how I started building **Attractor**.
 
 ## The Problem with How Machines Remember
 
@@ -18,11 +18,11 @@ When you search a database, you give it a key and it returns a value. When you s
 
 Think about how you remember things. You don't retrieve memories by key. You retrieve them by *partial cues* — a smell, a phrase, a situation. And the retrieval is shaped by context: what you were doing, who you were with, what problem you were trying to solve. Two memories with identical content mean different things depending on when and why they were formed.
 
-Machines don't do this. And for AI agents that need to reason across long conversations or accumulated knowledge, this is a real limitation.
+For an agent, the missing cue might be as simple as which project I was working on.
 
 ## Hopfield Networks — The Intriguing Part
 
-In 1982, John Hopfield described a type of recurrent neural network that stores memories as **energy minima** [[1]](#references). The idea is elegant: each memory is a stable state — a basin of attraction — in an energy landscape. When you give the network a partial or noisy input, it doesn't search for the closest match. It *converges* — like a ball rolling downhill — to the nearest stable state.
+In 1982, John Hopfield described a type of recurrent neural network that stores memories as **energy minima** [[1]](#references). The idea is elegant: each memory is a stable state — a basin of attraction — in an energy landscape. When you give the network a partial or noisy input, it doesn't search for the closest match. It *converges* — like a ball rolling downhill — toward a stable state. Sometimes it settles on the wrong one.
 
 This is called **content-addressable memory**. You don't need the exact key. You need something close enough to fall into the right basin.
 
@@ -30,9 +30,9 @@ This is called **content-addressable memory**. You don't need the exact key. You
 
 The name Attractor comes directly from this. In dynamical systems, an attractor is a state that a system converges to over time. Hopfield memories are attractors. Retrieval is the process of finding which attractor your input belongs to.
 
-What makes this intriguing is that it mirrors something real about biological memory. Your brain isn't doing a database lookup when you remember something. It's doing something closer to energy minimisation — pattern completion from partial cues.
+What I like about that model is the idea of filling in a pattern from a fragment. It's a useful analogy for the kind of search I want.
 
-What's also interesting: in 2020, researchers showed that modern Hopfield networks with continuous states have exponentially higher storage capacity than the original binary version [[2]](#references) — and that the attention mechanism in transformers is mathematically equivalent to a single Hopfield update step. The architecture powering every LLM today is, at its core, a Hopfield retrieval operation.
+In 2020, researchers showed that a modern Hopfield update can be written as the attention operation used in transformers [[2]](#references). That's what got me interested in trying it for retrieval.
 
 ## What I Built — Phase 1
 
@@ -50,7 +50,7 @@ class ContextFrame(BaseModel):
     session_id: str | None # which session it came from
 ```
 
-This isn't metadata. It's a retrieval key. When you search, you can filter by context — "find memories from this topic" or "find memories from this session" — and combine that with semantic search over the content itself.
+I use those fields when I search. I can narrow the results to a topic or session and then rank the matching memories by meaning.
 
 **The storage layer** uses PostgreSQL with pgvector [[3]](#references). Each memory stores its content, context frame, tags, timestamps, access count, and a 384-dimensional embedding from a sentence-transformers model [[4]](#references). The embedding enables semantic search — retrieving by meaning rather than exact words.
 
@@ -70,7 +70,7 @@ attractor start    # starts the service on port 7747
 attractor connect  # verifies it's running
 ```
 
-Port 7747 is "loci" on a phone keypad — a nod to the method of loci, the memory palace technique [[5]](#references), which was the project's original name before I found a better one.
+I originally called the project *loci*, after the memory palace technique [[5]](#references). The name changed. The service still listens on port 7747.
 
 ## A Concrete Example
 
@@ -106,25 +106,19 @@ Phase 1 is the foundation. The more interesting work is ahead:
 
 ## Isn't This Already Being Done?
 
-Honestly — yes, in parts. Vector search with metadata filtering exists in Pinecone, Weaviate, and Qdrant. Memory layers for agents exist in LangChain and LlamaIndex. And the "Hopfield Networks is All You Need" paper already showed that transformer attention *is mathematically a Hopfield update* — so in a sense, every LLM is already doing content-addressable retrieval implicitly.
+Yes. Pinecone, Weaviate, and Qdrant already combine vector search with metadata filters. LangChain and LlamaIndex also have memory tools for agents.
 
-Phase 1 of Attractor is not novel. It's a clean, focused implementation of something that exists in various forms.
+What I'm curious about is how the results change when some memories fade and a partial cue can bring back a whole pattern.
 
-The bet is on Phases 3 and 4. Most agent memory systems don't implement decay — memories don't weaken over time unless reinforced, they don't consolidate the way biological memory does, and retrieval is always ranking rather than convergence. That's the gap Attractor is trying to close.
-
-Whether that gap matters in practice is an open question — and the honest answer is that it depends entirely on whether the difference shows up in real use. That's why I'm building **memlog** on top of Attractor as a daily-use testbed: log thoughts, decisions, and notes every day, and see whether context-aware retrieval with decay actually surfaces better results than a plain vector search would. If it does, the model is right. If it doesn't, the model needs revision.
-
-Theory is cheap. The feedback loop is the thing.
+I'm building **memlog** on top of Attractor so I can test this with my own daily notes and decisions. I'll run the same questions against plain vector search and see which version finds the note I was looking for.
 
 ## Why This Matters for AI Agents
 
-Most AI agents today are stateless between sessions or rely on crude [context windows](/post/agent-memory-glossary/#context-window). The ones that do have memory bolt it on as an afterthought — store the last N messages, embed them, retrieve by cosine similarity.
+An agent can retrieve five conversations about authentication and still miss the one where we decided to change it.
 
-Attractor is an attempt to do it properly. Not because the engineering is especially hard, but because the *model* of memory matters. If you treat memory as a lookup table, you get lookup-table behaviour. If you treat it as an energy landscape with context and decay, you get something closer to how intelligence actually works.
+That's the test I care about. Can it find the decision and the reason we made it?
 
 Phase 1 is live. `pip install attractor-engine` — start storing memories with context, retrieve by meaning.
-
-The interesting phases are coming.
 
 ---
 

@@ -5,24 +5,22 @@ permalink: /post/hobby-project-stack/
 read_time: 9
 tags: ["Tutorials", "Infrastructure"]
 image: /assets/og/hobby-project-stack.png
-description: "What to use for your next hobby project in 2025: the zero-cost stack I chose for daylog — Cloudflare Pages, Fly.io, Neon, Upstash — and why."
+description: "The stack I chose for daylog, what I paid at the time, and which decisions I'd make again."
 ---
 
-I recently built **daylog** — a personal diary app where you speak or type your thoughts and they get encrypted and stored privately, with AI transcription happening server-side using Whisper. The interesting technical core is [vaultmem](https://pypi.org/project/vaultmem/), a Python SDK for building encrypted memory vaults for AI apps. Daylog is essentially a live demo of it.
+I built **daylog** so I could speak a diary entry into my phone and find it later by searching for what I meant. It's also where I got to try [vaultmem](https://pypi.org/project/vaultmem/) in a real app.
 
-But the more interesting story — the one I keep getting asked about — is the stack. Because I built this with a hard constraint: **it should cost me nothing to run**, and I should be able to deploy it from my laptop to a URL I can test on my phone in under 10 minutes.
+I had two goals. Keep the monthly bill at zero and get from my laptop to a URL I could open on my phone in under ten minutes.
 
-Here's everything I learned about what's actually available in 2025, what's free, and what I'd pick if I were starting fresh today.
+Here's what worked for me. The prices are a snapshot of my setup. If you're starting today, check the current plans, especially [Fly's pricing](https://docs.fly.io/about/pricing).
 
 ---
 
 ## The constraints that shaped every decision
 
-Before comparing services, the constraints matter:
-
 1. **Zero fixed cost** — I'm not charging for this. It needs to run on free tiers or scale-to-zero infrastructure.
 2. **Phone-first** — I needed a real URL on day one, testable on mobile, installable as a PWA.
-3. **Privacy-first** — Audio diary. Nothing goes to third-party AI APIs. Transcription happens on my own server.
+3. **Keep transcription under my control.** In this first version I ran Whisper on my own server. The optional daily summary is a separate call to Groq.
 4. **Deploy from laptop** — No CI/CD setup in the first week. Just push and it works.
 
 ---
@@ -33,7 +31,7 @@ Before diving into each choice, here's how all the pieces connect:
 
 {% include diagrams/daylog-stack-architecture.html %}
 
-The key insight: the vault service is **never exposed to the internet**. Rails acts as the public face — it handles auth, verifies the JWT, and only then forwards requests to the vault service over Fly's private network. The vault service doesn't need its own auth layer, rate limiting, or TLS. That's what makes this setup so lean.
+Rails is the public entry point. It checks the JWT before forwarding a request to the vault service over Fly's private network. I didn't need to give the vault its own public URL.
 
 ---
 
@@ -44,15 +42,13 @@ The key insight: the vault service is **never exposed to the internet**. Rails a
 **Chose:** Cloudflare Pages
 **Also considered:** Vercel, Netlify, GitHub Pages
 
-Cloudflare Pages is the easy winner for hobby frontends. Free tier includes:
+I wanted a quick way to deploy a static Vite build. These were the features I used on Cloudflare Pages.
 - Unlimited requests
 - 500 builds/month
 - Global CDN
 - Custom domains with auto-SSL
 
 But the real reason I chose it over Vercel: **Cloudflare's ecosystem**. If you ever need edge functions, object storage (R2), or KV, they're right there in the same platform. Vercel's free tier is also generous, but it optimises for Next.js specifically — if you're not using Next.js (I'm using Vite + React), Cloudflare has less lock-in.
-
-**Netlify** is fine but feels like it's slowly losing the race. Their free tier has a 100GB bandwidth cap and slower build times.
 
 > **My pick for your next hobby frontend:** Cloudflare Pages, unless you're building a Next.js app — then Vercel.
 
@@ -63,20 +59,17 @@ But the real reason I chose it over Vercel: **Cloudflare's ecosystem**. If you e
 **Chose:** Fly.io
 **Also considered:** Railway, Render, Heroku (lol)
 
-For a backend that needs to actually run a persistent server process — not a serverless function — Fly.io is currently the best deal available:
+I needed a place to run two long-lived processes, Rails and the vault service. Here's what mattered to me.
 
-- **3 shared-cpu-1x VMs with 256MB RAM** completely free
 - **Persistent volumes** (I use this for encrypted vault files)
-- **Private networking** between apps via `.internal` DNS — no API keys needed between your services
+- **Private networking** between apps using `.internal` DNS
 - **Deploy from Docker** — no magic, no platform-specific config
 
-The private networking was the killer feature for daylog. My Rails API talks to the vault service at `http://daylog-vault-service.internal:8000`. Zero latency, zero egress cost, zero authentication surface area exposed to the internet.
+My Rails API reaches the vault at `http://daylog-vault-service.internal:8000`. That private address was the main reason I picked Fly.
 
-**Railway** is the other serious contender. Their developer plan gives you $5 of free credit per month, which is enough to run a small app. The UX is genuinely nicer than Fly's. But Railway doesn't give you persistent volumes on the free tier, and their private networking story is less mature.
+I liked Railway's UI. For daylog I cared more about how the two services would talk to each other and where the vault files would live.
 
-**Render** has a free tier but web services sleep after 15 minutes of inactivity. If your app gets a request after sleeping, the first one takes 30+ seconds to respond. For a production app this is a dealbreaker. Their paid plans are reasonable.
-
-**Heroku** effectively killed their free tier in 2022. Don't bother.
+I also wanted to avoid waiting for a sleeping web service to wake up every time I opened my diary.
 
 > **My pick:** Fly.io if you need persistent state, private networking between services, or Docker deploys. Railway if you want a nicer UI and don't need volumes.
 
@@ -87,18 +80,11 @@ The private networking was the killer feature for daylog. My Rails API talks to 
 **Chose:** Neon
 **Also considered:** Supabase, Railway Postgres, PlanetScale
 
-Neon is **serverless Postgres**. It scales to zero when idle, so you're not paying for compute when nothing's happening. Free tier:
-- 512MB storage
-- 1 project, 10 branches
-- Branches are perfect for testing schema changes
+Neon gave me Postgres with compute that could scale down while I wasn't using the app.
 
 The branch feature is genuinely underrated. You can spin up a copy of your database for a feature branch, test a migration, and delete it — all from the CLI.
 
-**Supabase** is the obvious alternative and it's excellent — you get Postgres, auth, real-time, and file storage in one package. Their free tier is a 500MB Postgres database. The catch: free tier projects pause after 7 days of inactivity. Fine if you're actively building, annoying if you step away for two weeks.
-
-**PlanetScale** had the best free tier in the business for a while — then they removed it entirely in 2024. Avoid for hobby projects unless you're paying.
-
-**Railway Postgres** is convenient if you're already on Railway, but pricier than Neon for the same storage.
+I'd look at Supabase if I wanted authentication and file storage alongside Postgres.
 
 > **My pick:** Neon for pure SQL, Supabase if you also need auth/file storage out of the box.
 
@@ -109,14 +95,7 @@ The branch feature is genuinely underrated. You can spin up a copy of your datab
 **Chose:** Upstash Redis
 **Also considered:** Railway Redis, Render Redis
 
-Upstash is serverless Redis. I use it for one thing: a distributed lock that prevents two vault service instances from opening the same encrypted vault simultaneously. Free tier:
-- 10,000 commands/day
-- 256MB storage
-- Pay-per-request above that
-
-For a hobby app this is effectively infinite. I've never come close to the limit.
-
-The key property: **it doesn't cost you anything when you're not using it**. Railway and Render both charge you for Redis even when idle. Upstash charges zero for zero activity.
+I use Redis for one thing, a lock to keep two instances of the vault service from opening the same vault at once.
 
 > **My pick:** Upstash Redis for anything ephemeral, rate-limiting, locking, or session state in a hobby project.
 
@@ -126,9 +105,9 @@ The key property: **it doesn't cost you anything when you're not using it**. Rai
 
 This is where daylog gets opinionated.
 
-The obvious path for audio transcription is the OpenAI Whisper API — $0.006 per minute, accurate, fast. For a diary app that's maybe 5 minutes of audio a day, that's $0.03/day — practically free.
+A hosted transcription API would have been cheap for a few minutes of audio a day.
 
-But I'm building a *private* diary. Audio of your thoughts shouldn't route through third-party APIs, even cheap ones. So I run Whisper locally on the vault service VM.
+I still didn't want to send diary recordings to another provider. In this version I ran Whisper on the vault service VM.
 
 The practical setup:
 - **faster-whisper** (Python, CTranslate2 backend) — 2-4x faster than the original openai-whisper package
@@ -136,8 +115,6 @@ The practical setup:
 - **Model baked into the Docker image** — no cold download on VM restart
 
 The tradeoff: it's slower than the API (3-5s per chunk vs instant), and `tiny` makes occasional errors. For a private diary that's fine. For a customer-facing product, you'd probably use the API. (The streaming setup itself is written up in [Live Audio Transcription on a $0 Server Using Whisper](/post/live-audio-transcription-whisper/).)
-
-**What this teaches you:** The "serverless AI API" path is usually the right default for hobby projects — OpenAI, Replicate, Together AI all have generous free tiers or pay-per-use pricing that rounds to zero at hobby scale. Only run models yourself if you have a specific reason (cost at scale, privacy, customisation).
 
 ---
 
@@ -149,11 +126,11 @@ This is the part I want to highlight because it's why daylog exists at all.
 
 For daylog, this means:
 - Your diary entries are encrypted on the server with a key derived from your passphrase
-- I (the server operator) can't read your diary
+- The service can read entries in memory while the vault is unlocked
 - The vault is a single `.vmem` file on a Fly volume — no database schema, no migrations
 - [Semantic search](/post/agent-memory-glossary/#semantic-search) ("what did I write about three weeks ago?") works out of the box
 
-The SDK handles all the hard parts: PBKDF2 key derivation, AES-256 encryption, sentence [embeddings](/post/agent-memory-glossary/#embedding) for search, flush/commit semantics. You write:
+The SDK handles key derivation, encryption, [embeddings](/post/agent-memory-glossary/#embedding), and writing changes to disk. Here's what the app code looks like.
 
 ```python
 session = vault.open(user_id, passphrase)
@@ -169,7 +146,7 @@ This is what makes the whole stack work at hobby scale — instead of a Postgres
 
 ## What everything costs
 
-Here's the actual bill:
+Here's what I paid for this setup at the time.
 
 | Service | What I use it for | Monthly cost |
 |---|---|---|
@@ -179,34 +156,32 @@ Here's the actual bill:
 | Upstash | Redis (vault locks) | **$0** (free tier) |
 | **Total** | | **$0** |
 
-The only way this crosses zero is if I add a persistent volume larger than 3GB (Fly charges $0.15/GB/month) or if my Neon database exceeds 512MB.
-
-For context: the same app on managed infrastructure — RDS, ElastiCache, EC2, CloudFront — would run $50-100/month minimum.
+If you're budgeting for your own version, start with the machines, storage, and outbound traffic. Fly's older free allowances don't apply to every account.
 
 ---
 
 ## My opinionated guide for your next hobby project
 
 **Static site / frontend only:**
-Cloudflare Pages. Nothing else comes close on the free tier.
+I'd use Cloudflare Pages again.
 
 **Full-stack app, no persistent state:**
 Cloudflare Pages (frontend) + Cloudflare Workers (API). Everything runs at the edge, free tier is very generous.
 
 **Full-stack app with a database:**
-Cloudflare Pages + Fly.io + Neon. This is the setup I'd start with today. All three have genuine free tiers with no sleeping, no credit card traps.
+I'd start with Cloudflare Pages, Fly.io, and Neon, then price out the sizes I actually need.
 
 **Need auth out of the box:**
-Add Supabase for the database and use their auth — or keep Neon and use Clerk (generous free tier for up to 10k MAU).
+I'd use Supabase for both the database and sign-in, or keep Neon and add Clerk.
 
 **Need background jobs or scheduled tasks:**
-Fly.io handles this natively — just run a separate machine. Or use Upstash QStash ($0 for low volume).
+I'd run a separate worker on Fly.io or use Upstash QStash for scheduled requests.
 
 **AI features:**
 Start with the API (OpenAI, Anthropic, Together, Replicate). Only run models yourself when you have a specific reason. CPU inference on Fly is possible (I'm doing it) but it's slow — GPU machines are still expensive even at hobby scale.
 
 **Encrypted, private AI memory:**
-vaultmem. That's the pitch.
+I'd start with VaultMem and decide where I'm comfortable unlocking the data.
 
 ---
 
@@ -216,17 +191,9 @@ I'd set up a simple CI/CD pipeline earlier. Deploying from the terminal (`fly de
 
 ---
 
-The broader point: the free tier ecosystem for hobby projects has genuinely never been better. In 2025 you can run a full-stack app with a real database, Redis, background jobs, and AI inference for exactly zero dollars a month — and none of these services are traps that will surprise you with a bill when a tweet goes viral.
-
-The days of "I can't afford to run this side project" are over. The only cost now is your time.
-
----
-
 ## What's next for daylog
 
-I'm putting the finishing touches on a proper demo — the full flow of opening the app, speaking a thought, watching it transcribe in real time, and searching back through weeks of entries with a natural language query. All encrypted, all on-device passphrase, running on the stack described above.
+I've since switched the phone demo to browser speech recognition. The [Whisper write-up](/post/live-audio-transcription-whisper/) covers what I learned from running transcription myself.
 
-If you want to see what a privacy-first, AI-powered personal knowledge tool looks like when it costs nothing to run — keep an eye out. Demo coming soon.
-
-*vaultmem is on PyPI. daylog is coming.*
+You can [try daylog](https://daylog-ds3.pages.dev) with the sample entries.
 

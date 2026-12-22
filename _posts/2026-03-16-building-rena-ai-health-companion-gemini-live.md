@@ -21,13 +21,13 @@ I built Rena for the **Gemini Live Agent Challenge 2026** — a personal AI heal
 
 ## The idea
 
-Most health apps fail because tracking is a chore. You have to open the app, find the right screen, tap in numbers — dozens of times a day. Rena flips this with voice-first interaction powered by Gemini Live:
+By the time I've found the right screen and tapped in everything I ate for lunch, I could have just said it out loud. That's what I wanted to do with Rena.
 
 - *"I had salmon, rice, and sparkling water for lunch"*
 - *"Add bodyweight squats to my workout plan"*
 - *"Plan my meals for tomorrow — I have a long run in the morning"*
 
-Rena listens, understands, and acts. The app also starts with one question: *"What are you working toward?"* You tell her in your own words — *"I want to feel confident at my friend's wedding in July"*, *"Beach trip in 10 weeks"* — and every recommendation she makes is filtered through that specific goal, not a generic calorie number.
+When you open Rena, she asks, *"What are you working toward?"* You might say, *"I want to feel confident at my friend's wedding in July."* That gives her a goal to keep in mind when you ask for a meal or workout plan.
 
 ---
 
@@ -121,9 +121,9 @@ Exercises with AI-generated videos available today: Bodyweight Squats, Plank, Wa
 
 ### 1. Getting Gemini Live to behave inside ADK
 
-The hardest part was making the voice agent *reliable* rather than just impressive in a demo. Gemini Live tends to interrupt itself, end turns prematurely, or stop responding after tool calls.
+The demo was the easy part. In a longer conversation, Gemini Live would sometimes interrupt itself, end a turn early, or go quiet right after saving a meal.
 
-The solution was treating prompts like software — versioned, tested, iterated. Every context (home logging, plan generation, history editing, scan) has its own system prompt stored in Firestore. Live-editable without a redeploy, meaning prompt changes could be tested in the running app within seconds.
+I gave each part of the app its own prompt in Firestore. That let me change one instruction, try the same conversation again, and hear the difference in seconds.
 
 Key prompt techniques:
 - **`[RENA MEMORY]` block** injected at session start — goal, today's calories, recent meals, workouts, weight trend — so Rena never has to ask what you've already told her
@@ -140,9 +140,9 @@ When Rena calls a tool there's a gap — the user doesn't know if something is h
 
 ### 4. Veo 2 audio matching
 
-First approach: record a trainer's voice reading the coaching script and mux with the Veo video. The timing never matched — the trainer audio was recorded independently of how the generated video moved.
+I first tried combining a trainer's recorded instructions with a video from Veo. The voice and the movement kept getting out of sync.
 
-Fix: use Rena's own TTS voice (`en-US-Neural2-F`) for the coaching audio. Unexpected upside — users are already familiar with Rena's voice, so hearing her coach them through an exercise feels natural and consistent.
+I switched to the same text-to-speech voice Rena uses in the app (`en-US-Neural2-F`). That gave me a familiar voice for the coaching clips. Getting each cue to line up with the movement was a separate problem.
 
 ### 5. Timezone-aware context
 

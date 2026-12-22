@@ -8,11 +8,11 @@ image: /assets/og/reviewing-ai-generated-tests-istqb-framework.png
 description: "A simple, repeatable way to review AI-generated tests, using ISTQB test-design ideas to spot the cases fast output tends to miss."
 ---
 
-I use AI to generate a lot of tests now. It saves time, but fast output can create false confidence.
+A password reset test passes. The endpoint returned 200. Did we actually send anyone a reset link?
 
-Even if AI-generated code is 99% accurate, we still need tests for the same reason as always: **catching regressions before users do.**
+That's the question I keep coming back to when I review AI-generated tests. What could break while this test stays green?
 
-From experience, I can usually spot missing cases during review. But while writing this down, I wanted more than instinct — I wanted a framework that is easy to explain and repeat. [ISTQB](https://istqb-glossary.page/) definitions align well with how I already think, so I use them as the foundation.
+I used to look for gaps by instinct. The [ISTQB glossary](https://istqb-glossary.page/) terms for test level and test type gave me a way to explain what I was looking for in a pull request.
 
 ---
 
@@ -71,7 +71,7 @@ it "creates a single-use token and sends reset email" do
 end
 ```
 
-The second test asserts *what* changed — token count, token state, email delivery — instead of only that the controller returned 200. That distinction matters when reviewing AI output: AI tends to generate the first kind because it is easier to write and harder to fail.
+The second test checks that we created an unused token and addressed the email to the right person. It still doesn't tell me what happens if the email provider fails. I'd test that separately.
 
 ---
 
@@ -90,7 +90,7 @@ When I review a PR with AI-generated tests, I run through this sequence:
    - DB side effects
    - Jobs and events
    - Third-party boundaries
-7. **Weight confidence:**
+7. **Decide which failures matter most for this change.** For this password reset, here's how I'd prioritize the checks.
    - *Highest:* system + acceptance + functional
    - *Medium:* integration + change-related regression
    - *Lower:* component-only checks
@@ -132,7 +132,7 @@ Use this when reviewing a PR that includes AI-generated tests:
 
 ---
 
-AI helps me generate tests faster. This framework helps me trust what I ship.
+My last question on this PR would be, “If we stopped sending reset emails tomorrow, which test would fail?”
 
 **Sources:**
 
