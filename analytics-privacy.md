@@ -11,6 +11,10 @@ description: "How Avinash Gosavi measures article and NetConfig activity, how op
 
 I use daily counts to learn which articles are useful and whether people try [NetConfig](/netconfig/). You can read, explore and download files with analytics blocked. Turn on Global Privacy Control or Do Not Track before loading a page to skip these counters. Offline copies send no analytics.
 
+## Exclude this browser
+
+You can turn off both counters for [this blog](/analytics-settings.html) and the [research log](https://slm.aag1091.com/analytics-settings.html). Choose **Exclude my visits** on each site. Each stores a yes/no preference in this browser. Repeat this on other devices or after clearing site data. Existing counts stay in the reports.
+
 ## Optional Google Analytics
 
 I also use Google Analytics 4 on www.avinashgosavi.com and slm.aag1091.com to compare visits and activity with my independent counts. Each site asks separately. **Allow** loads the Google tag and permits analytics cookies. **Decline** keeps Google Analytics off. You can change your choice using Google Analytics settings at the bottom of the page. If your browser sends Global Privacy Control or Do Not Track, both systems stay off and the prompt stays hidden.
