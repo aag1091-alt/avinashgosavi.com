@@ -2686,7 +2686,10 @@ html:has(> body.theme-dark) { --scroll-thumb: #81776a; }
 .pick-list span { display: block; margin-top: .35rem; font-size: .95rem; line-height: 1.5; color: var(--text-muted); }
 .home-heading { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); }
 .home-heading a { font-size: .94rem; }
-.project-card { scroll-margin-top: 9rem; }
+.home-heading a, .home .journal-links a { color: var(--accent-ink,var(--accent)); }
+@media (max-width: 54rem) {
+  .project-card[id] { scroll-margin-top: 8.5rem; }
+}
 @media(max-width: 44rem) {
   .home .hero { grid-template-columns: 1fr 4.6rem; column-gap: .65rem; padding: .65rem 0 1.7rem; }
   .home .hero picture { grid-area: 1 / 2; }
@@ -2696,8 +2699,20 @@ html:has(> body.theme-dark) { --scroll-thumb: #81776a; }
   .home .hero-links { gap: .45rem; }
   .home .hero-btn { padding: .45rem .75rem; font-size: .9rem; }
   .home .hero .icon-btn { width: 2rem; height: 2rem; }
+  .home .hero .icon-btn[href^="https://x.com/"] { display: none; }
   .pick-list { grid-template-columns: 1fr; gap: 1rem; }
   .pick-list a, .pick-list a + a { border: 0; padding-left: 2.4rem; }
   .pick-list svg { float: left; margin: 0 0 0 -2.4rem; }
   .pick-list span { margin-top: .15rem; }
+}
+
+@media (max-width: 28rem) {
+  .home .hero-kicker span { display: block; }
+  .home .hero-kicker b { display: none; }
+  .home .hero-links { gap: .35rem; }
+  .home .hero-btn { padding: .4rem .6rem; font-size: .85rem; }
+}
+@media (max-width: 22rem) {
+  .home .hero-links { display: grid; grid-template-columns: max-content max-content; justify-items: center; }
+  .home .hero-kicker { letter-spacing: .04em; }
 }
