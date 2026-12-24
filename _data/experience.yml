@@ -18,7 +18,7 @@
         - >-
           Three teams needed to show what changed on a network. I designed Config History so switching, wireless, and routing could share one component.
         - >-
-          I set the standards our teams use for public APIs. I also set response targets for Catalyst services and help troubleshoot major outages.
+          I set the standards our teams use for public APIs. I’m also on call for Catalyst services, where I defined our response targets and help troubleshoot major outages.
     - title: Technical Lead
       period: Mar 2023 – Apr 2026
       highlights:
@@ -27,12 +27,12 @@
         - >-
           I built the Global Overview API so customers could see all their organizations in one place. I fixed the timeouts that kept some of our largest customers from loading that view.
         - >-
-          I led and mentored a team of six to seven engineers, led design reviews across teams, and conducted more than 40 technical interviews.
+          I mentored a team of six to seven engineers, led design reviews across teams, and conducted more than 40 technical interviews.
     - title: Software Engineer
       period: Oct 2021 – Mar 2023
       highlights:
         - >-
-          Getting our first Catalyst switches into Meraki took a desktop app. I built it to read and update each switch’s configuration and enroll it in the cloud. When the firmware caught up, I helped switch to a direct connection so customers could skip the app.
+          I built the desktop app that connected our first Catalyst switches to Meraki. Later, I helped the switches connect directly to the cloud, so customers could skip the app entirely.
 
 - company: Handshake
   location: San Francisco, CA
