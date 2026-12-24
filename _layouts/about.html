@@ -5,7 +5,10 @@ layout: default
 <div class="about-page h-card">
   <data class="u-url u-uid" value="{{ '/' | absolute_url }}"></data><data class="p-name" value="{{ site.author.name }}"></data>
   <div class="about-content p-note">
-    {{ content }}
+    <p class="hero-kicker">San Francisco Bay Area</p>
+    <h1 id="about-avinash-gosavi">Hi, I’m Avinash.</h1>
+    <p>I’m a Staff Software Engineer at Cisco Meraki. I design distributed systems, lead projects across teams, and mentor engineers. I’m also one of the people who gets called when something breaks.</p>
+    <p><a href="/experience/">Work history</a> · <a href="{{ site.social_links.github }}" rel="me">GitHub</a> · <a href="{{ site.social_links.linkedin }}" rel="me">LinkedIn</a></p>
   </div>
   <div class="about-image">
     <picture>
@@ -15,5 +18,8 @@ layout: default
               srcset="{{ '/assets/images/about-280.webp' | relative_url }} 280w, {{ '/assets/images/about-560.webp' | relative_url }} 560w">
       <img class="u-photo" src="{{ '/assets/images/about.jpg' | relative_url }}" alt="{{ site.author.name }}" width="400" height="533" fetchpriority="high" decoding="async">
     </picture>
+  </div>
+  <div class="about-story">
+    {{ content }}
   </div>
 </div>

@@ -1354,62 +1354,39 @@ body.theme-dark .highlight .m, body.theme-dark .highlight .mi, body.theme-dark .
 body.theme-dark .highlight .gh, body.theme-dark .highlight .gu { color: #7ee787; font-weight: 600; }
 
 /* About page – content left, image right */
+.main:has(.about-page) { max-width: 52rem; }
 .about-page {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-start;
-  max-width: 52rem;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25%;
+  gap: 2rem 6%;
+  align-items: center;
+  padding-top: 1.6rem;
 }
-
-.about-content {
-  flex: 1;
-  min-width: 0;
-}
-
 .about-content h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin: 0 0 1.25rem;
-  letter-spacing: -0.02em;
-}
-
-.about-content p {
   margin: 0 0 1rem;
-  line-height: 1.7;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
 }
-
-.about-content p:last-child {
-  margin-bottom: 0;
+.about-page .about-content .hero-kicker { font-size: .8rem; margin: 0 0 .65rem; }
+.about-content p { margin: 0 0 1rem; line-height: 1.6; }
+.about-content p:last-child { margin: 0; font-size: 1rem; }
+.about-story { grid-column: 1 / -1; border-top: 1px solid var(--border); }
+.about-story h2 {
+  font-size: 1.38rem;
+  letter-spacing: -.03em;
+  margin: 1.9rem 0 .65rem;
+  scroll-margin-top: 8rem;
 }
-
-.about-content strong {
-  font-weight: 600;
-}
-
-.about-image {
-  flex-shrink: 0;
-}
-
-@media (min-width: 641px) {
-  /* Wider screens: the photo stays in view while the text column scrolls
-     past it (the page is about twice the photo's height). 5.5rem clears
-     the sticky header. Phones keep the static photo-first layout below. */
-  .about-image {
-    position: sticky;
-    top: 5.5rem;
-  }
-}
-
+.about-story p { max-width: 66ch; margin: 0 0 1rem; line-height: 1.72; }
+.about-page a { color: var(--accent-ink, var(--accent)); text-underline-offset: .18em; }
 .about-image img {
   width: 100%;
-  max-width: 280px;
   height: auto;
   display: block;
   border-radius: 12px;
   margin: 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: .45rem .45rem 0 var(--accent-soft);
 }
 
 body.theme-dark .about-image img {
@@ -1417,17 +1394,8 @@ body.theme-dark .about-image img {
 }
 
 @media (max-width: 640px) {
-  /* Phones: photo first, centered and cropped a little shorter, so the
-     page opens with a face instead of ending on one after five paragraphs */
-  .about-page {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.25rem;
-  }
-  .about-image {
-    order: -1;
-    align-self: center;
-  }
+  .about-page { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; padding-top: 0; }
+  .about-image { order: -1; align-self: center; }
   .about-image img {
     width: 176px;
     max-width: 100%;
