@@ -1,4 +1,4 @@
-# Work history shown on /experience (full) and the homepage (company, label, span, summary).
+# Work history for /experience/ and site search.
 - company: Cisco Meraki
   location: San Francisco, CA
   label: Staff Software Engineer
@@ -13,51 +13,26 @@
     - title: Staff Software Engineer
       period: Apr 2026 – Present
       highlights:
-        - Architected the topology data service for Cisco Cloud Control (C3),
-          Cisco's unified platform across networking, security, compute and
-          observability — combined Catalyst and Meraki inventory and topology
-          for all organizations via a pull REST API and a Kafka-backed push
-          path that sends delta-compressed topology changes by webhook.
-          Featured at Cisco Live 2026 as Cisco's unified topology platform.
-        - Set the API and integration standards for federation services, now
-          followed across their public APIs. Authored design docs for Config
-          History, StackWise Virtual formation and the Topology APIs; Config
-          History became a shared component adopted by all Network Platform
-          teams.
-        - Own on-call for Catalyst platform services — defined the responder
-          SLOs and serve as subject-matter expert during Sev1 incidents.
-        - Building an AI-assisted config discovery service that correlates
-          live device running config with telemetry and error logs to suggest
-          improvements to network operators.
+        - >-
+          I designed the service that shows how devices connect across Catalyst and Meraki networks in Cisco Cloud Control. Teams can fetch the map once and subscribe to changes instead of downloading the whole thing again.
+        - >-
+          Three teams needed to show what changed on a network. I designed Config History so switching, wireless, and routing could share one component.
+        - >-
+          I set the standards our teams use for public APIs. I also set response targets for Catalyst services and help troubleshoot major outages.
     - title: Technical Lead
       period: Mar 2023 – Apr 2026
       highlights:
-        - Designed the foundation for moving Cisco Catalyst from on-prem
-          management to the Meraki cloud — switches first, then wireless, and
-          advised the Meraki MX team on routers. Catalyst switching, wireless
-          and routing are now GA in the Meraki Dashboard, which manages
-          Catalyst switches and Catalyst wireless devices.
-        - Brought Catalyst wireless to Meraki from scratch — introduced the
-          wireless LAN controller as a new Dashboard device type and built
-          the onboarding path that brought those devices onto the Meraki
-          cloud in its first year.
-        - Designed and built the Meraki Global Overview API, a multi-shard
-          aggregator combining Catalyst Center and Meraki data for every
-          Meraki customer — launched Dec 2025 — and
-          fixed the large-organization response times that had been timing
-          out.
-        - Tech lead and mentor for 6–7 engineers; led cross-team design
-          reviews for Catalyst wireless and Global Overview; conducted 40+
-          technical interviews.
+        - >-
+          I led the work to bring Catalyst wireless into the Meraki Dashboard. Customers could manage their wireless controllers and access points alongside their switches.
+        - >-
+          I built the Global Overview API so customers could see all their organizations in one place. I fixed the timeouts that kept some of our largest customers from loading that view.
+        - >-
+          I led and mentored a team of six to seven engineers, led design reviews across teams, and conducted more than 40 technical interviews.
     - title: Software Engineer
       period: Oct 2021 – Mar 2023
       highlights:
-        - Built an Electron desktop app to onboard the first Catalyst
-          switches — reading and updating switch configuration directly and
-          driving onboarding through Meraki APIs — then supported switching's
-          migration to direct-to-cloud onboarding.
-        - Re-engineered Dashboard switch workflows (Rails/React) to support
-          Catalyst switching at enterprise scale.
+        - >-
+          Getting our first Catalyst switches into Meraki took a desktop app. I built it to read and update each switch’s configuration and enroll it in the cloud. When the firmware caught up, I helped switch to a direct connection so customers could skip the app.
 
 - company: Handshake
   location: San Francisco, CA
@@ -71,13 +46,10 @@
     - title: Software Engineer II
       period: Feb 2020 – Oct 2021
       highlights:
-        - Designed, optimized, and versioned high-traffic Rails APIs powering
-          mobile clients.
-        - Built Elasticsearch indexing and sync pipelines powering search and
-          API-driven experiences across the platform.
-        - Shipped Virtual Career Fair infrastructure, resume parser
-          integration, and external job apply flows; wrote the ADRs that
-          drove API and search/indexing changes.
+        - >-
+          I built the pipelines that kept job search results up to date. I also made the APIs behind Handshake’s mobile app faster and more reliable for millions of users.
+        - >-
+          I helped build virtual career fairs, integrated résumé parsing, and worked on the application flow for jobs that sent students to an employer’s site.
 
 - company: CoStar Group
   location: San Francisco & Norfolk, VA
@@ -92,16 +64,15 @@
     - title: Software Engineer II · BizBuySell
       period: May 2019 – Feb 2020
       highlights:
-        - Built .NET Core REST APIs and asynchronous background workloads
-          across BizBuySell, BizQuest, and FindaFranchise.
-        - Delivered revenue and data initiatives — stabilized the sales
-          forecasting pipeline, ingested analytics into MS SQL, and shipped
-          Logstash sync jobs into Elasticsearch.
+        - >-
+          I stabilized the pipeline the sales team used to forecast revenue and brought web traffic data into SQL Server for reporting.
+        - >-
+          I built APIs and background jobs for BizBuySell, BizQuest, and FindaFranchise, including jobs that kept the search index in sync.
     - title: Senior Software Engineer · Apartments Network
       period: Feb 2018 – May 2019
       highlights:
-        - Consolidated ForRent inventory into core CoStar systems after the
-          acquisition, aligning schemas for a unified source of truth.
+        - >-
+          After CoStar acquired ForRent, I matched up listing IDs and combined the two sets of apartment listings. Our APIs and web apps could use the same inventory.
 
 - company: Dominion Enterprises — ForRent Media Solutions
   location: Norfolk, VA
@@ -115,11 +86,10 @@
     - title: Web Developer Intern → Senior Software Engineer
       period: May 2015 – Feb 2018
       highlights:
-        - Modernized ForRent.com by migrating to an API-driven AngularJS
-          front end, decoupling rendering from direct SQL queries.
-        - Built Elasticsearch-backed reporting with Java/Spring ETL jobs, and
-          Kafka/Logstash ingestion pipelines for low-latency content
-          delivery.
+        - >-
+          I rebuilt the listing pages so they could get apartment details through an API instead of querying the database directly.
+        - >-
+          I also built the pipelines that kept search results and reports up to date as listings changed.
 
 - company: Old Dominion University
   location: Norfolk, VA
@@ -133,11 +103,8 @@
     - title: Teaching & Research Assistant
       period: Aug 2014 – May 2015
       highlights:
-        - Built components for an indoor localization prototype tracking
-          hospital staff using iPhone gyroscope readings and building layout
-          data.
-        - Supported an undergraduate course through grading, labs, and office
-          hours; maintained and ported the VSO Doves application to Heroku.
+        - >-
+          During my master’s, I helped build a prototype that combined iPhone motion data with floor plans to locate hospital staff indoors. I also ran labs and held office hours for undergraduates.
 
 - company: Freewave Tech Solutions
   location: Mumbai, India
@@ -151,11 +118,8 @@
     - title: Software Developer
       period: Jul 2013 – Jun 2014
       highlights:
-        - Owned database and feature design for YoWoTo.com, a parenting
-          advice platform — Rails backend with keyword and property-based
-          content search via pg_search.
-        - Shipped key engagement UX — infinite-scroll home feed, post
-          ratings, and a unified listing page across content types.
+        - >-
+          I built the database and search for YoWoTo, a parenting advice site. Parents could search by keyword, browse different kinds of posts in one feed, and rate what they found useful.
 
 - company: Indiavidual (via Neosoft Technologies)
   location: Mumbai, India
@@ -169,12 +133,8 @@
     - title: Ruby on Rails Developer
       period: Feb 2013 – Jun 2013
       highlights:
-        - Enhanced Embibe.com's quiz-authoring portal used by teachers to
-          build the question bank — rich academic content including math
-          equations, diagrams, and charts.
-        - Refactored and optimized a slow "next question" engine with complex
-          adaptive selection logic for choosing each student's optimal next
-          quiz question.
+        - >-
+          I sped up the part of Embibe that picked the next question based on a student’s answers. I also helped teachers add equations, diagrams, and charts to their questions.
 
 - company: Allerin Tech
   location: Navi Mumbai, India
@@ -188,8 +148,5 @@
     - title: Ruby on Rails Developer
       period: Sep 2011 – Jan 2013
       highlights:
-        - Built CCYware, a currency conversion platform with a
-          per-organization Oracle multi-tenancy model and Salesforce
-          integration for customer and transaction sync.
-        - Built Golf2Compete social features including score sharing and a
-          Facebook-style player wall backed by MongoDB.
+        - >-
+          I got my start with Ruby on Rails. For a currency exchange platform, I kept each organization’s data separate and synced customers and transactions with Salesforce. On a very different project, I built a way for golfers to share scores with friends.
