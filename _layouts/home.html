@@ -1,14 +1,52 @@
 ---
 layout: default
 ---
-<div class="journal h-card">
-  <data class="p-name" value="{{ site.author.name | escape }}"></data>
+<div class="home portfolio h-card">
   <data class="u-url u-uid" value="{{ '/' | absolute_url }}"></data>
-  <data class="u-photo" value="{{ site.logo | absolute_url }}"></data>
-  <h1>Hi, I’m Avinash.</h1>
-  <p>I build AI systems, experiment with small language models, and write about what I learn along the way.</p>
-  <p class="journal-links"><a href="{{ site.social_links.github }}" rel="me">GitHub</a> · <a href="{{ site.social_links.linkedin }}" rel="me">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
-  <h2>Writing</h2>
-  {% include writing-list.html count=7 %}
-  <a href="/blog/">All posts →</a>
+  <section class="hero">
+    <div class="intro-heading">
+      <p class="hero-kicker">Staff Software Engineer · Cisco Meraki</p>
+      <h1 class="hero-title p-name">Avinash Gosavi</h1>
+    </div>
+    <picture>
+      <source type="image/avif" srcset="/assets/images/about-280.avif 280w, /assets/images/about-560.avif 560w" sizes="(max-width: 640px) 80px, 190px">
+      <img class="u-photo" src="/assets/images/about-280.webp" alt="" width="280" height="373" fetchpriority="high">
+    </picture>
+    <p class="hero-intro p-note">I build APIs that bring Cisco devices into the Meraki cloud. After hours, I train small models to configure networks and build AI tools that keep my data private.</p>
+    <div class="hero-links">
+      <a class="hero-btn hero-btn-primary" href="/projects/">Projects</a>
+      <a class="hero-btn" href="/experience/">Experience</a>
+      {% include social-icons.html %}
+    </div>
+  </section>
+
+  <section class="home-picks">
+    <h2>What I’m working on</h2>
+    <div class="pick-list">
+      <a href="/projects/#netconfig-slm">
+        {% include project-icon.html cat="network-automation" %}
+        <strong>NetConfig SLM</strong>
+        <span>I’m training a small language model to turn plain English into network configurations.</span>
+      </a>
+      <a href="/post/vaultmem-encrypted-memory-for-ai-agents/">
+        {% include project-icon.html cat="memory-privacy-for-ai" %}
+        <strong>VaultMem</strong>
+        <span>I want to switch AI assistants without losing my history or handing over my diary.</span>
+      </a>
+      <a href="/events/">
+        {% include project-icon.html cat="community" %}
+        <strong>Judging &amp; reviewing</strong>
+        <span>I judge hackathons and review research. See upcoming events or invite me.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="journal">
+    <div class="home-heading">
+      <h2>Recent writing</h2>
+      <a href="/blog/">All posts →</a>
+    </div>
+    {% include writing-list.html count=5 %}
+    <p class="journal-links"><a href="/paper-tldr/">Paper summaries</a> · <a href="/research/">Research</a> · <a href="/feed.xml">RSS</a></p>
+  </section>
 </div>

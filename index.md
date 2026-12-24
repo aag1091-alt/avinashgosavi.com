@@ -1,5 +1,5 @@
 ---
 layout: home
 title: Home
-description: "Avinash Gosavi writes about small language models, networking, private AI tools, and software engineering."
+description: "Avinash Gosavi, Staff Software Engineer at Cisco Meraki. Explore NetConfig SLM, VaultMem, community work and writing on software engineering."
 ---

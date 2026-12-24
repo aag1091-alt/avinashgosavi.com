@@ -1,7 +1,17 @@
-# Featured projects shown on the homepage and /projects.
-# `featured: true` items appear on the homepage (first 4).
+# Displayed in category order on /projects/.
+- name: NetConfig SLM
+  category: Network automation
+  tagline: A small language model for network configuration
+  description: I trained a model to turn requests into network configurations. See how I built the training data from YANG schemas and tested what the model learned.
+  tags: [Python, YANG, Tinker]
+  github: https://github.com/aag1091-alt/netconfig-slm
+  demo: https://slm.aag1091.com/
+  demo_label: Research log
+  post: /post/training-a-model-with-tinker/
+  featured: true
+
 - name: NetConfig OpenEnv
-  category: Agents & voice
+  category: Network automation
   tagline: Would your agent close the ticket too soon?
   description: Test incident response across 12 simulated networks. Compare four models and inspect the evidence behind 432 decisions.
   tags: [Python, OpenEnv, Networking]
